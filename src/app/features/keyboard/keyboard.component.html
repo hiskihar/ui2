@@ -1,0 +1,34 @@
+<div class="keyboard">
+    
+    <div class="row special">
+
+        <button class="key option"  style="grid-area: option;"  (click)="press('option')" >option</button>
+        <button class="key back"    style="grid-area: back;"    (click)="press('back')"   >back</button>
+        <button class="key accept"  style="grid-area: accept;"  (click)="press('accept')" >accept</button>
+        <button class="key decline" style="grid-area: decline;" (click)="press('decline')">decline</button>
+        <div class="nav" style="grid-area: nav;">
+            <button class="key" style="grid-area: up;"     (click)="press('up')"    >▲</button>
+            <button class="key" style="grid-area: left;"   (click)="press('left')"  >◄</button>
+            <button class="key" style="grid-area: right;"  (click)="press('right')" >►</button>
+            <button class="key" style="grid-area: down;"   (click)="press('down')"  >▼</button>
+            <button class="key" style="grid-area: select;" (click)="press('select')">□</button>
+        </div>
+
+
+    </div>
+
+
+
+    @for (row of symbols | keyvalue; track row.key) {
+    <div class="row {{ row.key }}">
+        @for (button of row.value; track button.num; let i = $index) {
+            <button class="key" (click)="press(button.num)">
+                <div class="key-content" [class.reverse]="i === 2">
+                    <span class="num">{{ button.num }}</span>
+                    <span class="alt">{{ button.alt }}</span>
+                </div>
+            </button>
+        }
+    </div>
+    }
+</div>
