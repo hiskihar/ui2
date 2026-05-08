@@ -7,7 +7,7 @@ import { LongPressDirective } from './long-press.directive';
 	standalone: true,
 	templateUrl: './keyboard.component.html',
 	styleUrls: ['./keyboard.component.scss'],
-	imports: [LongPressDirective, KeyValuePipe],
+	imports: [LongPressDirective],
 })
 export class KeyboardComponent {
 	keyboardButtons = [
