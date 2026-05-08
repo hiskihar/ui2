@@ -24,12 +24,12 @@
     display: flex;
     flex-direction: column;
     
-    background-color: #bdf; /* Classic default background color */
+    background-color: #00f;
     font-family: 'Nokia Sans S60 Regular', sans-serif;
 }
 
 .status-bar {
-    /* flex: 0 0 auto prevents the status bar from squashing when apps fill the screen */
+    
     flex: 0 0 auto; 
     background-color: #000;
     color: #fff;
@@ -41,6 +41,10 @@
     padding: 0.125rem 0.5rem;
     font-size: 0.85rem; 
     z-index: 10;
+
+    span {
+        font-size: calc(var(--u) * 1.75);
+    }
 }
 
 .connection {
@@ -69,4 +73,19 @@
 .time {
     display: inline-block;
     font-variant-numeric: tabular-nums; 
+}
+
+.battery {
+    height: calc(var(--u) * 1);
+    width:  calc(var(--u) * 1.5);
+    display: flex;
+    align-items: center;
+    border: 1px solid #fff;
+
+    .juice {
+        margin: 1px;
+        width: calc(100% - 2px);
+        height: calc(100% - 2px);
+        background-color: #fff;
+    }
 }
