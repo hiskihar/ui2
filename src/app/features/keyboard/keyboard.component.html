@@ -11,7 +11,7 @@
             <button class="key" style="grid-area: left;"   (click)="press('left')"  >◄</button>
             <button class="key" style="grid-area: right;"  (click)="press('right')" >►</button>
             <button class="key" style="grid-area: down;"   (click)="press('down')"  >▼</button>
-            <button class="key" style="grid-area: select;" (click)="press('select')">□</button>
+            <button class="key" style="grid-area: select;" (click)="press('select')" (appLongPress)="onLongPress('select')">□</button>
         </div>
 
 

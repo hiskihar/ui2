@@ -1,30 +1,18 @@
 <div class="os">
     <div class="status-bar">
         <span class="signal">▟</span>
-        <span class="time">12:00</span>
+        <span class="time">{{ time() }}</span>
     </div>
-    <div class="main">
+    
 
 
 
         
-        @if (state() === 'home') {
-            <div class="home">
-                <h1>Home</h1>
-                
-            </div>
-        }
+    @if (state() === 'home') {
+        <app-home></app-home>
+    } @else if (state() === 'menu') {
+        <app-menu></app-menu>
+    }
 
-        <div class="nav-bar">
-            <div class="nav-label">
-                <span>Home</span>
-            </div>
-            <div class="nav-label">
-                <span>Menu</span>
-            </div>
-            <div class="nav-label">
-                <span>App</span>
-            </div>
-        </div>
-    </div>
+        
 </div>
