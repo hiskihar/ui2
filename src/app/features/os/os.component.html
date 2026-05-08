@@ -1,18 +1,25 @@
-<div class="os">
-    <div class="status-bar">
-        <span class="signal">▟</span>
-        <span class="time">{{ time() }}</span>
-    </div>
-    
+<div class="screen">
+    <div class="os">
+        <div class="status-bar">
+            <div class="connection">
+                @for (item of [].constructor(4); track $index) {
+                    <span 
+                        class="connection-bar" 
+                        [class.active]="$index < connection()">
+                    </span>
+                }
+            </div>
+            <div class="battery">
+                <div class="juice">
+                </div>
+            </div>
+            <span class="time">{{ time() }}</span>
+        </div>
 
-
-
-        
-    @if (state() === 'home') {
+        @if (state() === 'home') {
         <app-home></app-home>
-    } @else if (state() === 'menu') {
+        } @else if (state() === 'menu') {
         <app-menu></app-menu>
-    }
-
-        
+        }
+    </div>
 </div>

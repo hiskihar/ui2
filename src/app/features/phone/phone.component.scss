@@ -1,5 +1,39 @@
+:host {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100dvh;
+    width: 100vw;
+    background: #1a1a1a;
+    padding: 3dvh 3vw; 
+    box-sizing: border-box;
+    overflow: hidden;
+
+    --max-vh: calc(100dvh - 6dvh); 
+    --max-vw-ratio-height: calc((100vw - 6vw) * 7 / 3);
+    --phone-height: min(600px, var(--max-vh), var(--max-vw-ratio-height));
+    --phone-width: calc(var(--phone-height) * 3 / 7);
+    --u: calc(var(--phone-width) / 24)
+}
+
 .shell {
-    border-radius: 1rem;
-    padding: 20px;
-    background-color: #444;   
+    display: flex;
+    flex-direction: column;
+    background: #222;
+    
+    height: var(--phone-height);
+    width: var(--phone-width);
+
+    border: calc(var(--phone-width) * 0.04) solid #333; 
+    border-radius: calc(var(--phone-width) * 0.1);
+    
+    box-shadow: 0 
+                calc(var(--phone-width) * 0.05) 
+                calc(var(--phone-width) * 0.15) 
+                rgba(0,0,0,0.8);
+    
+    box-sizing: border-box;
+    overflow: hidden;
+    
+    aspect-ratio: 3 / 7; 
 }

@@ -1,68 +1,84 @@
+:host {
+    display: block;
+    width: 100%;
+    aspect-ratio: 5 / 4;
+    background: #222;
+    border-top: 2px solid #444;
+    box-sizing: border-box;
+}
+
 .keyboard {
+    height: 100%;
     user-select: none;
     font-family: 'Nokia Sans S60 Regular', sans-serif;
-    background-color: #666;
+    background-color: #555;
     display: flex;
     flex-direction: column;
-    justify-content: space-around;
-    gap: 0.125rem;
-    padding: 0.125rem;
+    gap: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 .row {
     width: 100%;
     display: flex;
     flex-direction: row;
-    gap: 0.125rem;
+    gap: 0.0;
     flex: 1; 
-    justify-content: space-around;
-
+    
     & > button.key {
-        flex: 1 1 0;
-        min-height: 1rem;
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
     }
 }
 
 .row.special {
     display: grid;
+    flex: 1.8;
     grid-template-columns: 1fr 1.5fr 1fr; 
     grid-template-rows: repeat(2, 1fr);
     grid-template-areas:
         "option nav back"
         "accept nav decline";
-    gap: 0.125rem;
+    gap: 0.25rem;
 
     & > .key {
-        flex: none; 
         width: 100%;
         height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
     }
 }
 
-
 .nav {
+    grid-area: nav;
     display: grid;
-    grid-template-columns: 1fr 2fr 1fr;
-    grid-template-rows: 1fr 2fr 1fr;
+    grid-template-columns: 1fr 1.2fr 1fr;
+    grid-template-rows: 1fr 1.2fr 1fr;
     grid-template-areas:
         ". up ."
         "left select right"
         ". down .";
-    gap: 1px;
+    gap: 2px;
     height: 100%;
-}
 
-.nav button.key {
-    flex: none;
-    width: 100%;
-    height: 100%;
-    padding: 0.125rem;
+    button.key {
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
 }
 
 .key-content {
     display: flex;
-    justify-content: center;
-    gap: 0.25rem;
+    align-items: baseline;
+    gap: 0.35rem;
     
     &.reverse {
         flex-direction: row-reverse;
@@ -70,23 +86,27 @@
 }
 
 .accept {
-    color: oklch(70% 0.2 150);
+    color: oklch(75% 0.15 150);
 }
 
 .decline {
-    color: oklch(70% 0.2 20);
+    color: oklch(75% 0.15 25);
 }
 
-button {
-    background: linear-gradient(170deg, #888, #666, #777);
-    border: 1px solid #aaa;
-    border-radius: 0.25rem;
+button.key {
+    cursor: pointer;
+    background: linear-gradient(177deg, #666, #444, #555);
+    border: 1px solid #222;
+    border-top: 1px solid #777;
+
     color: white;
-    font-size: 1rem;
+    font-size: 1.1rem;
     font-family: inherit;
+    transition: transform 0.05s;
     
     &:active {
-        background: linear-gradient(170deg, #444, #666, #888);
+        background: #222;
+        transform: scale(0.98);
+        border-top-color: #111;
     }
 }
-

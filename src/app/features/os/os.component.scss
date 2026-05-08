@@ -1,16 +1,71 @@
-.os {
+:host {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4; /* Maintains the physical screen shape */
+    overflow: hidden; /* Ensures apps/wallpapers don't bleed out of the screen */
+}
+
+.screen {
+    height: 100%;
+    width: 100%;
     display: flex;
     flex-direction: column;
+    align-items: center;
     user-select: none;
-    background-color: #bdf;
+    background-color: #000;
+    border-radius: calc(2 * var(--u));
+}
+
+.os {
+    width: 80%;
+    height: 80%;
+    margin-top: 21%;
+    display: flex;
+    flex-direction: column;
+    
+    background-color: #bdf; /* Classic default background color */
     font-family: 'Nokia Sans S60 Regular', sans-serif;
 }
 
 .status-bar {
+    /* flex: 0 0 auto prevents the status bar from squashing when apps fill the screen */
+    flex: 0 0 auto; 
     background-color: #000;
     color: #fff;
     display: flex;
     align-items: center;
+    
     justify-content: space-between;
-    padding: 0.25rem 0.5rem;
+    gap: 0.25rem;
+    padding: 0.125rem 0.5rem;
+    font-size: 0.85rem; 
+    z-index: 10;
+}
+
+.connection {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 0.125rem;
+    height: 10px;
+}
+
+.connection-bar {
+    display: inline-block;
+    background-color: #555;
+    width: 0.125rem;
+
+    &:nth-child(1) { height: 4px; }
+    &:nth-child(2) { height: 6px; }
+    &:nth-child(3) { height: 8px; }
+    &:nth-child(4) { height: 10px; }
+
+    &.active {
+        background-color: #fff;
+    }
+}
+
+.time {
+    display: inline-block;
+    font-variant-numeric: tabular-nums; 
 }
