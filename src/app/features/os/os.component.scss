@@ -1,8 +1,8 @@
 :host {
     display: block;
     width: 100%;
-    aspect-ratio: 3 / 4; /* Maintains the physical screen shape */
-    overflow: hidden; /* Ensures apps/wallpapers don't bleed out of the screen */
+    height: 100%;
+    overflow: hidden;
 }
 
 .screen {
@@ -11,15 +11,16 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: end;
     user-select: none;
     background-color: #000;
     border-radius: calc(2 * var(--u));
 }
 
 .os {
-    width: 80%;
-    height: 80%;
-    margin-top: 21%;
+    width: calc(var(--u)*18);
+    height: calc(var(--u)*24);
+    margin-bottom: calc(var(--u)*2);
     display: flex;
     flex-direction: column;
     

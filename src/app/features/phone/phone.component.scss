@@ -9,31 +9,49 @@
     box-sizing: border-box;
     overflow: hidden;
 
-    --max-vh: calc(100dvh - 6dvh); 
-    --max-vw-ratio-height: calc((100vw - 6vw) * 7 / 3);
-    --phone-height: min(600px, var(--max-vh), var(--max-vw-ratio-height));
-    --phone-width: calc(var(--phone-height) * 3 / 7);
-    --u: calc(var(--phone-width) / 24)
+    --max-available-w: calc(100vw - 6vw);
+    
+    --max-height-limited-w: calc((100dvh - 6dvh) * 3 / 7);
+
+    --phone-width: min(208px, var(--max-available-w), var(--max-height-limited-w));
+    
+    --phone-height: calc(var(--phone-width) * 488/208);
+    
+    --u: calc(var(--phone-width) / 26);
 }
 
 .shell {
     display: flex;
     flex-direction: column;
-    background: #222;
-    
-    height: var(--phone-height);
-    width: var(--phone-width);
+    background: #333;
+    gap: calc(var(--u) * 1);
 
-    border: calc(var(--phone-width) * 0.04) solid #333; 
-    border-radius: calc(var(--phone-width) * 0.1);
+    width: var(--phone-width);
+    height: var(--phone-height);
+    aspect-ratio: 3 / 7;
+
+    padding: calc(var(--u));
+    box-sizing: border-box;
+    border-radius: 
+        calc(var(--u) * 3) 
+        calc(var(--u) * 3) 
+        calc(var(--u) * 6) 
+        calc(var(--u) * 6) /
+        calc(var(--u) * 3)
+        calc(var(--u) * 3)
+        calc(var(--u) * 5)
+        calc(var(--u) * 3)
+        ;
     
     box-shadow: 0 
-                calc(var(--phone-width) * 0.05) 
-                calc(var(--phone-width) * 0.15) 
-                rgba(0,0,0,0.8);
+                calc(var(--u) * 3) 
+                calc(var(--u) * 6) 
+                rgba(0,0,0,0.2);
     
-    box-sizing: border-box;
+
     overflow: hidden;
-    
-    aspect-ratio: 3 / 7; 
+
+    border-bottom-left-radius: calc(var(--u) * 7) calc(var(--u) * 5);
+    border-bottom-right-radius: calc(var(--u) * 7) calc(var(--u) * 5);
+
 }
