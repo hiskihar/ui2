@@ -1,21 +1,23 @@
 <div class="keyboard">
-    
-    <button class="key special-key option"  style="grid-area: option;"  (click)="press('option')" ><span>―  </span></button>
-    <button class="key special-key back"    style="grid-area: back;"    (click)="press('back')"   ><span>—  </span></button>
-    <button class="key special-key accept"  style="grid-area: accept;"  (click)="press('accept')" ><span> ͡  </span></button>
-    <button class="key special-key decline" style="grid-area: decline;" (click)="press('decline')"><span> ͡  </span></button>
-    <div class="dpad" style="grid-area: dpad;">
-        <button class="key dpad-key up"     style="grid-area: up;"     (click)="press('up')"    ></button>
-        <button class="key dpad-key left"   style="grid-area: left;"   (click)="press('left')"  ></button>
-        <button class="key dpad-key select" style="grid-area: select;" (click)="press('select')" (appLongPress)="onLongPress('select')"></button>
-        <button class="key dpad-key right"  style="grid-area: right;"  (click)="press('right')" ></button>
-        <button class="key dpad-key down"   style="grid-area: down;"   (click)="press('down')"  ></button>
+    <div class="special">
+        <button class="key special-key option"  (click)="press('option')"><span>―  </span></button>
+        <button class="key special-key accept"  (click)="press('accept')"><span> ͡  </span></button>
+        <button class="key special-key back"    (click)="press('back')"><span>—  </span></button>
+        <button class="key special-key decline" (click)="press('decline')"><span> ͡  </span></button>
+        
+        <div class="dpad">
+            <div class="dpad-visuals">
+                <div class="select-visual"></div>
+            </div>
+            <div class="dpad-buttons">
+                <button class="key dpad-key up"     (click)="press('up')"></button>
+                <button class="key dpad-key left"   (click)="press('left')"></button>
+                <button class="key dpad-key select" (click)="press('select')" (appLongPress)="onLongPress('select')"></button>
+                <button class="key dpad-key right"  (click)="press('right')"></button>
+                <button class="key dpad-key down"   (click)="press('down')"></button>
+            </div>
+        </div>
     </div>
-
-
-
-
-
 
     @for (button of keyboardButtons; track button.num; let i = $index) {
         <button class="key number-key {{ i % 3 === 0 ? 'left-col' : i % 3 === 1 ? 'center-col' : 'right-col' }} {{ button.name }}" (click)="press(button.num)">

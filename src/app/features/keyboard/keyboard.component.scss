@@ -3,7 +3,6 @@
     width: 100%;
     aspect-ratio: 1;
     box-sizing: border-box;
-    
     font-family: 'Nokia Sans S60 Regular', sans-serif;
     user-select: none;
     color: white;
@@ -11,35 +10,64 @@
 
 .keyboard {
     height: 100%;
+    background-color: #222;
+    padding: 1px;
     display: grid;
+    gap: 1px;
     box-sizing: border-box;
     font-size: calc(var(--u) * 1.75);
     
     grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: 4fr 4fr 3.5fr 3.5fr 3.5fr 5.5fr;
-    grid-template-areas:
-        "option dpad  back"
-        "accept dpad  decline"
-        "one    two   three"
-        "four   five  six"
-        "seven  eight nine"
-        "star   zero  hash";
+    grid-template-rows: minmax(0, 9fr) repeat(3, minmax(0, 3.5fr)) minmax(0, 4.5fr);
+
+    border-radius:
+        calc(var(--u) * 2 + 1px) 
+        calc(var(--u) * 2 + 1px)
+        calc(var(--u) * 6 + 1px) 
+        calc(var(--u) * 6 + 1px) / 
+        calc(var(--u) * 2 + 1px) 
+        calc(var(--u) * 2 + 1px) 
+        calc(var(--u) * 4 + 1px) 
+        calc(var(--u) * 4 + 1px);
 }
+
+.special {
+    grid-column: span 3;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+        "option dpad back"
+        "accept dpad decline";
+    gap: 1px;
+    height: 100%;
+    background: #555;
+    border-radius: calc(var(--u) * 2) calc(var(--u) * 2) 0 0;
+
+    .key { background: none; }
+}
+
+.option  { grid-area: option; }
+.accept  { grid-area: accept; }
+.back    { grid-area: back; }
+.decline { grid-area: decline; }
+.up      { grid-area: up; }
+.down    { grid-area: down; }
+.left    { grid-area: left; }
+.right   { grid-area: right; }
+.select  { grid-area: select; }
 
 button.key {
     cursor: pointer;
     color: inherit;
     font: inherit;
     box-sizing: border-box;
-    
     background: linear-gradient(177deg, #666, #444, #555);
-    border: 1px solid #222;
-    border-top: 1px solid #777;
-    transition: transform 0.05s;
+    border: none;
     
     &:active {
-        background: #222;
-        transform: scale(0.98);
+        background: linear-gradient(177deg, #555, #333, #555);
+        transform: translateY(calc(0.125 * var(--u)));
         border-top-color: #111;
     }
 }
@@ -47,13 +75,72 @@ button.key {
 .dpad {
     grid-area: dpad;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    place-items: center; 
+
+    .dpad-buttons, .dpad-visuals {
+        grid-column: 1;
+        grid-row: 1;
+    }
+}
+
+.dpad-visuals {
+    aspect-ratio: 1;
+    width: 100%;
+    border-radius: 35%;
+    border: 1px solid #222;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+    box-sizing: border-box;
+    background: conic-gradient(
+        #222 0turn, 
+
+        #555 0.1turn,
+        #bbb 0.32turn,
+        #fff 0.34turn,
+
+        #777 0.4turn,
+        #666 0.5turn,
+        #777 0.6turn,
+
+        #fff 0.66turn,
+        #bbb 0.68turn,
+        #555 0.9turn,
+
+        #222 1turn
+    );
+    box-shadow: 
+        inset 0 calc(var(--u) * 0.0625) calc(var(--u) * 0.125) calc(var(--u) * 0.0625) #ddd,
+        inset 0 0 calc(var(--u) * 0.5) calc(var(--u) * 0.375) #555,
+    ;
+
+    .select-visual {
+        width: 65%;
+        height: 65%;
+        background: #555;
+        border: 1px solid #222;
+        border-radius: 28%;
+        box-shadow: 0 0 calc(var(--u) * 0.5) calc(var(--u) * 0.375) #444;
+    }
+}
+
+.dpad-buttons {
+    display: grid;
+    aspect-ratio: 1;
+    width: 100%;
     height: 100%;
+
     grid-template-columns: 1fr 2fr 1fr;
-    grid-template-rows: 1fr 2fr 1fr;
+    grid-template-rows:    1fr 2fr 1fr;
     grid-template-areas:
-        ".      up       ."
+        ".     up       ."
         "left select right"
-        ".     down      .";
+        ".    down      .";
 
     button.key {
         padding: 0;
@@ -68,43 +155,28 @@ button.key {
     align-items: baseline;
     gap: 0.35rem;
 
-    &.reverse {
-        flex-direction: row-reverse;
-    }
+    &.reverse { flex-direction: row-reverse; }
 }
 
 .alt { font-size: 0.75em; }
 
 .number-key { padding: 0 calc(var(--u) * 1.5); }
 
-.key.accept  { 
-    color: oklch(75% 0.15 150);
-    span {
-        display: inline-block;
-        font-size: calc(var(--u) * 2.5);
-        display: inline-block;
-        font-size: calc(var(--u) * 2.5);
-        transform: translate(calc(var(--u) * -0.75), calc(var(--u) * 0.5));
-    }
+.key.accept span, 
+.key.decline span {
+    display: inline-block;
+    font-size: calc(var(--u) * 2.5);
+    transform: translate(calc(var(--u) * -0.75), calc(var(--u) * 0.5));
 }
 
-.key.decline {
-    color: oklch(75% 0.15 25);
-    span {
-        display: inline-block;
-        font-size: calc(var(--u) * 2.5);
-        display: inline-block;
-        font-size: calc(var(--u) * 2.5);
-        transform: translate(calc(var(--u) * -0.75), calc(var(--u) * 0.5));
-    }
-}
-
-.option { border-top-left-radius:  calc(var(--u) * 2); }
-.back   { border-top-right-radius: calc(var(--u) * 2); }
+.key.accept { color: oklch(75% 0.15 150); }
+.key.decline { color: oklch(75% 0.15 25); }
 
 .star {
     border-bottom-left-radius: calc(var(--u) * 6) calc(var(--u) * 4);
     padding-left: calc(var(--u) * 3);
+    
+    span.num { font-size: calc(var(--u) * 2); }
 }
 
 .hash {
@@ -113,7 +185,7 @@ button.key {
 }
 
 .star, .zero, .hash {
-    padding-bottom: calc(var(--u) * 1.5);
+    padding-bottom: calc(var(--u) * 1);
 }
 
 .center-col {
