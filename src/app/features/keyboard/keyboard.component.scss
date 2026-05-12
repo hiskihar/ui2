@@ -65,6 +65,10 @@ button.key {
     background: linear-gradient(177deg, #666, #444, #555);
     border: none;
     
+    &:hover {
+        filter: brightness(0.9);
+    }
+
     &:active {
         background: linear-gradient(177deg, #555, #333, #555);
         transform: translateY(calc(0.125 * var(--u)));
@@ -85,6 +89,8 @@ button.key {
     }
 }
 
+
+
 .dpad-visuals {
     aspect-ratio: 1;
     width: 100%;
@@ -98,25 +104,47 @@ button.key {
     padding: 2px;
     box-sizing: border-box;
     background: conic-gradient(
-        #222 0turn, 
+        #777 0turn, 
 
-        #555 0.1turn,
+        #777 0.03turn,
+        #666 0.07turn,
+        #fff 0.08turn,
+        #bbb 0.14turn,
+        #333 0.15turn,
+        #444 0.18turn,
+        #aaa 0.20turn,
         #bbb 0.32turn,
-        #fff 0.34turn,
-
-        #777 0.4turn,
-        #666 0.5turn,
-        #777 0.6turn,
-
-        #fff 0.66turn,
+        #ddd 0.33turn,
+        #fff 0.38turn,
+        #777 0.39turn,
+        #777 0.40turn,
+        #fff 0.41turn,
+        #ddd 0.43turn,
+        #666 0.44turn,
+        #777 0.48turn,
+        #777 0.52turn,
+        #666 0.56turn,
+        #ddd 0.57turn,
+        #fff 0.59turn,
+        #777 0.60turn,
+        #777 0.61turn,
+        #fff 0.62turn,
+        #ddd 0.67turn,
         #bbb 0.68turn,
-        #555 0.9turn,
-
-        #222 1turn
+        #aaa 0.80turn,
+        #444 0.82turn,
+        #333 0.85turn,
+        #bbb 0.86turn,
+        #fff 0.92turn,
+        #666 0.93turn,
+        #777 0.97turn,
+        #777 1.00turn, 
     );
     box-shadow: 
-        inset 0 calc(var(--u) * 0.0625) calc(var(--u) * 0.125) calc(var(--u) * 0.0625) #ddd,
-        inset 0 0 calc(var(--u) * 0.5) calc(var(--u) * 0.375) #555,
+        inset 0 1px 1px 0.25px #ddd,
+        inset 0 calc(var(--u) * 0.25) calc(var(--u) * 0.125) calc(var(--u) * 0.125) #999,
+        inset 0 calc(var(--u) * -0.25) calc(var(--u) * 0.125) calc(var(--u) * 0.125) #444,
+        inset 0 0 0 calc(var(--u) * 0.5) #777,
     ;
 
     .select-visual {
@@ -125,7 +153,7 @@ button.key {
         background: #555;
         border: 1px solid #222;
         border-radius: 28%;
-        box-shadow: 0 0 calc(var(--u) * 0.5) calc(var(--u) * 0.375) #444;
+        box-shadow: 0 0 calc(var(--u) * 0.5) calc(var(--u) * 0.25) #999;
     }
 }
 
@@ -169,8 +197,39 @@ button.key {
     transform: translate(calc(var(--u) * -0.75), calc(var(--u) * 0.5));
 }
 
-.key.accept { color: oklch(75% 0.15 150); }
-.key.decline { color: oklch(75% 0.15 25); }
+.key.accept {
+    color: oklch(75% 0.15 150);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.key.decline {
+    color: oklch(75% 0.15 25);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.accept-visual, .decline-visual {
+    width: calc(var(--u) * 5);
+    height: calc(var(--u) * 1.5);
+    border-radius: calc(var(--u) * 1);
+    margin-top: calc(var(--u) * 0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: start;
+    border: 1px solid #222;
+    box-shadow: 
+        inset 0 0.25px 1px 0.25px #ddd,
+        0 calc(var(--u) * 0.25) calc(var(--u) * 0.5) 0 #444,
+    ;
+
+    span {
+        display: inline-block;
+        line-height: 0.9;
+    }
+}
 
 .star {
     border-bottom-left-radius: calc(var(--u) * 6) calc(var(--u) * 4);
