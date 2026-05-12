@@ -65,7 +65,7 @@ button.key {
     background: linear-gradient(177deg, #666, #444, #555);
     border: none;
     
-    &:hover {
+    &:not(.special-key):hover {
         filter: brightness(0.9);
     }
 
@@ -90,22 +90,35 @@ button.key {
 }
 
 
-
-.dpad-visuals {
+.dpad-visuals.outer {
     aspect-ratio: 1;
     width: 100%;
-    border-radius: 35%;
+    border-radius: 38%;
     border: 1px solid #222;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: calc(var(--u) * 0.5);
+    box-sizing: border-box;
+    background: linear-gradient(to bottom, #aaa, #777, #888);
+    box-shadow: inset 0 calc(var(--u) * -0.125) calc(var(--u) * 0.25) 0 #444;
+}
 
+.dpad-visuals.inner {
+    aspect-ratio: 1;
+    width: 100%;
+    border-radius: 36%;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     padding: 2px;
     box-sizing: border-box;
+
+    box-shadow: 0 -1px 2px 1px #fffa;
+
     background: conic-gradient(
         #777 0turn, 
-
         #777 0.03turn,
         #666 0.07turn,
         #fff 0.08turn,
@@ -140,20 +153,17 @@ button.key {
         #777 0.97turn,
         #777 1.00turn, 
     );
-    box-shadow: 
-        inset 0 1px 1px 0.25px #ddd,
-        inset 0 calc(var(--u) * 0.25) calc(var(--u) * 0.125) calc(var(--u) * 0.125) #999,
-        inset 0 calc(var(--u) * -0.25) calc(var(--u) * 0.125) calc(var(--u) * 0.125) #444,
-        inset 0 0 0 calc(var(--u) * 0.5) #777,
-    ;
 
     .select-visual {
-        width: 65%;
-        height: 65%;
+        width: 80%;
+        height: 80%;
         background: #555;
         border: 1px solid #222;
         border-radius: 28%;
-        box-shadow: 0 0 calc(var(--u) * 0.5) calc(var(--u) * 0.25) #999;
+        box-shadow: 
+            0 0 calc(var(--u) * 0.5) calc(var(--u) * 0.25) #999,
+            inset 0 0.5px 1px 0.5px #fff4,
+        ;
     }
 }
 
@@ -161,7 +171,7 @@ button.key {
     display: grid;
     aspect-ratio: 1;
     width: 100%;
-    height: 100%;
+    
 
     grid-template-columns: 1fr 2fr 1fr;
     grid-template-rows:    1fr 2fr 1fr;

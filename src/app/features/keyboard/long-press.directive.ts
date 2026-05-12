@@ -1,44 +1,43 @@
-import { Directive, EventEmitter, HostListener, Output, Input } from '@angular/core';
+import { Directive, Output, EventEmitter, HostListener } from '@angular/core';
 
 @Directive({
-  selector: '[appLongPress]',
-  standalone: true
+    selector: '[appLongPress]',
+    standalone: true
 })
 export class LongPressDirective {
-  @Output() appLongPress = new EventEmitter<Event>();
-  
-  @Input() pressDuration: number = 500;
+    @Output() shortPress = new EventEmitter<Event>();
+    @Output() longPress = new EventEmitter<Event>();
 
-  private timeoutId: ReturnType<typeof setTimeout> | null = null;
-  private isLongPressing = false;
+    private timeout: any;
+    private isLongPressing = false;
 
-  @HostListener('mousedown', ['$event'])
-  @HostListener('touchstart', ['$event'])
-  onPressStart(event: Event) {
-    this.isLongPressing = false;
-
-    this.timeoutId = setTimeout(() => {
-      this.isLongPressing = true;
-      this.appLongPress.emit(event);
-    }, this.pressDuration);
-  }
-
-  @HostListener('mouseup')
-  @HostListener('mouseleave')
-  @HostListener('touchend')
-  @HostListener('touchcancel')
-  onPressEnd() {
-    if (this.timeoutId) {
-      clearTimeout(this.timeoutId);
-      this.timeoutId = null;
+    @HostListener('mousedown', ['$event'])
+    @HostListener('touchstart', ['$event'])
+    onPress(event: Event) {
+        this.isLongPressing = false;
+        
+        this.timeout = setTimeout(() => {
+            this.isLongPressing = true;
+            this.longPress.emit(event);
+        }, 500);
     }
-  }
 
-  @HostListener('click', ['$event'])
-  onClick(event: Event) {
-    if (this.isLongPressing) {
-      event.preventDefault();
-      event.stopPropagation();
+    @HostListener('mouseup', ['$event'])
+    @HostListener('touchend', ['$event'])
+    @HostListener('mouseleave', ['$event'])
+    onRelease(event: Event) {
+        clearTimeout(this.timeout);
+        
+        if (!this.isLongPressing && event.type !== 'mouseleave') {
+            this.shortPress.emit(event);
+        }
+        
+        this.isLongPressing = false;
     }
-  }
+    
+    @HostListener('click', ['$event'])
+    onClick(event: Event) {
+        event.preventDefault();
+        event.stopPropagation();
+    }
 }

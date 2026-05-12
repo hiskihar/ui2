@@ -1,26 +1,33 @@
 <div class="keyboard">
     <div class="special">
-        <button class="key special-key option"  (click)="press('option')" ><span>―  </span></button>
-        <button class="key special-key accept"  (click)="press('accept')" ><div class="accept-visual"><span> ͡  </span></div></button>
-        <button class="key special-key back"    (click)="press('back')"   ><span>—  </span></button>
-        <button class="key special-key decline" (click)="press('decline')"><div class="decline-visual"><span> ͡  </span></div></button>
+        <button class="key special-key option"  appLongPress (shortPress)="onShortPress('option')"  (longPress)="onLongPress('option')"  ><span>―  </span></button>
+        <button class="key special-key accept"  appLongPress (shortPress)="onShortPress('accept')"  (longPress)="onLongPress('accept')"  ><div class="accept-visual"><span> ͡  </span></div></button>
+        <button class="key special-key back"    appLongPress (shortPress)="onShortPress('back')"    (longPress)="onLongPress('back')"    ><span>—  </span></button>
+        <button class="key special-key decline" appLongPress (shortPress)="onShortPress('decline')" (longPress)="onLongPress('decline')" ><div class="decline-visual"><span> ͡  </span></div></button>
         
         <div class="dpad">
-            <div class="dpad-visuals">
-                <div class="select-visual"></div>
+            <div class="dpad-visuals outer">
+                <div class="dpad-visuals inner">
+                    <div class="select-visual"></div>
+                </div>
             </div>
             <div class="dpad-buttons">
-                <button class="key dpad-key up"     (click)="press('up')"></button>
-                <button class="key dpad-key left"   (click)="press('left')"></button>
-                <button class="key dpad-key select" (click)="press('select')" (appLongPress)="onLongPress('select')"></button>
-                <button class="key dpad-key right"  (click)="press('right')"></button>
-                <button class="key dpad-key down"   (click)="press('down')"></button>
+                <button class="key dpad-key up"     appLongPress (shortPress)="onShortPress('up')"     (longPress)="onLongPress('up')"></button>
+                <button class="key dpad-key left"   appLongPress (shortPress)="onShortPress('left')"   (longPress)="onLongPress('left')"></button>
+                <button class="key dpad-key select" appLongPress (shortPress)="onShortPress('select')" (longPress)="onLongPress('select')"></button>
+                <button class="key dpad-key right"  appLongPress (shortPress)="onShortPress('right')"  (longPress)="onLongPress('right')"></button>
+                <button class="key dpad-key down"   appLongPress (shortPress)="onShortPress('down')"   (longPress)="onLongPress('down')"></button>
             </div>
         </div>
     </div>
 
     @for (button of keyboardButtons; track button.num; let i = $index) {
-        <button class="key number-key {{ i % 3 === 0 ? 'left-col' : i % 3 === 1 ? 'center-col' : 'right-col' }} {{ button.name }}" (click)="press(button.num)">
+        <button 
+            class="key number-key {{ i % 3 === 0 ? 'left-col' : i % 3 === 1 ? 'center-col' : 'right-col' }} {{ button.name }}" 
+            appLongPress 
+            (shortPress)="onShortPress(button.num)" 
+            (longPress)="onLongPress(button.num)">
+            
             <div class="key-content" [class.reverse]="i % 3 === 2">
                 <span class="num">{{ button.num }}</span>
                 <span class="alt">{{ button.alt }}</span>
