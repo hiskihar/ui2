@@ -16,10 +16,10 @@
             <span class="time">{{ time() }}</span>
         </div>
 
-        @if (state() === 'home') {
-        <app-home></app-home>
-        } @else if (state() === 'menu') {
-        <app-menu></app-menu>
+        @if (osState.activeApp() === 'home') {
+        <app-home #home></app-home>
+        } @else if (osState.activeApp() === 'menu') {
+        <app-menu #menu></app-menu>
         }
     </div>
 </div>

@@ -29,14 +29,23 @@
     min-height: 0;
 }
 
+.list-container {
+    display: flex;
+    flex: 1 1 auto;
+
+    .scroll-bar {
+        width: 0.5em;
+        background-color: #bbb;
+    }
+}
+
 .app-list {
     flex: 1 1 auto;
     min-height: 0;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 0.25em;
-    padding: 0.25em 0.25em 0.25em 0;
+    padding: 0.25em 0.5em 0.25em 0;
     box-sizing: border-box;
 
     .app-item {
@@ -49,7 +58,6 @@
         .app-icon {
             width: 3em;
             height: 3em;
-            background-color: #f0f;
         }
 
         span {

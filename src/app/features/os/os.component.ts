@@ -1,5 +1,6 @@
 import { Component, signal, OnInit, OnDestroy, inject } from '@angular/core';
 import { KeyboardService } from '../../services/keyboard.service';
+import { OsStateService } from '../../services/os-state.service';
 import { PhoneKey, KeyEvent } from '../../models/keypress.models';
 import { Subscription } from 'rxjs';
 import { HomeComponent } from './home/home.component';
@@ -12,16 +13,16 @@ import { MenuComponent } from './menu/menu.component';
 	imports: [HomeComponent, MenuComponent],
 })
 export class OsComponent implements OnInit, OnDestroy {
-	state = signal('home');
+
+	private keyboardService = inject(KeyboardService);
+	public osState = inject(OsStateService);
 
 	time = signal(this.getFormattedTime());
 	connection = signal(3);
 	
 	private clockId: any;
 	private connectionId: any;
-
-	private keyboardService = inject(KeyboardService);
-    private keySub!: Subscription;
+	private keySub!: Subscription;
 
 	ngOnInit() {
 		this.clockId = setInterval(() => {
@@ -36,14 +37,17 @@ export class OsComponent implements OnInit, OnDestroy {
 		}, 5000);
 
 		this.keySub = this.keyboardService.keyEvents$.subscribe((event) => {
-            this.handleHardwareInput(event);
+            if (event.id === PhoneKey.Decline) {
+                // Global "Back to Home" button
+                this.osState.openApp('home');
+            }
         });
 	}
 
 	ngOnDestroy() {
 		if (this.clockId) clearInterval(this.clockId);
-		if (this.connectionId) clearInterval(this.connectionId);
-		if (this.keySub) this.keySub.unsubscribe();
+        if (this.connectionId) clearInterval(this.connectionId);
+        if (this.keySub) this.keySub.unsubscribe();
 	}
 
 	private updateConnection() {
@@ -67,21 +71,4 @@ export class OsComponent implements OnInit, OnDestroy {
 		const minutes = now.getMinutes().toString().padStart(2, '0');
 		return `${hours}:${minutes}`;
 	}
-
-	private handleHardwareInput(event: KeyEvent) {
-        if (event.id === PhoneKey.Select) {
-            
-            if (this.state() === 'home') {
-                this.state.set('menu');
-            } 
-            
-            else if (this.state() === 'menu') {
-				
-			}
-        }
-        
-        if (event.id === PhoneKey.Back) {
-            this.state.set('home');
-        }
-    }
 }
