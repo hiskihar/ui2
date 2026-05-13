@@ -1,4 +1,7 @@
-import { Component, signal, OnInit, OnDestroy } from '@angular/core';
+import { Component, signal, OnInit, OnDestroy, inject } from '@angular/core';
+import { KeyboardService } from '../../services/keyboard.service';
+import { PhoneKey, KeyEvent } from '../../models/keypress.models';
+import { Subscription } from 'rxjs';
 import { HomeComponent } from './home/home.component';
 import { MenuComponent } from './menu/menu.component';
 
@@ -17,6 +20,9 @@ export class OsComponent implements OnInit, OnDestroy {
 	private clockId: any;
 	private connectionId: any;
 
+	private keyboardService = inject(KeyboardService);
+    private keySub!: Subscription;
+
 	ngOnInit() {
 		this.clockId = setInterval(() => {
 			const newTime = this.getFormattedTime();
@@ -25,15 +31,19 @@ export class OsComponent implements OnInit, OnDestroy {
 			}
 		}, 1000);
 
-		// Connection: Updates every 5 seconds for a "stable" feel
 		this.connectionId = setInterval(() => {
 			this.updateConnection();
 		}, 5000);
+
+		this.keySub = this.keyboardService.keyEvents$.subscribe((event) => {
+            this.handleHardwareInput(event);
+        });
 	}
 
 	ngOnDestroy() {
 		if (this.clockId) clearInterval(this.clockId);
 		if (this.connectionId) clearInterval(this.connectionId);
+		if (this.keySub) this.keySub.unsubscribe();
 	}
 
 	private updateConnection() {
@@ -57,4 +67,20 @@ export class OsComponent implements OnInit, OnDestroy {
 		const minutes = now.getMinutes().toString().padStart(2, '0');
 		return `${hours}:${minutes}`;
 	}
+
+	private handleHardwareInput(event: KeyEvent) {
+        if (event.id === PhoneKey.Select) {
+            
+            if (this.state() === 'home') {
+                this.state.set('menu');
+            } 
+            
+            else if (this.state() === 'menu') {
+            }
+        }
+        
+        if (event.id === PhoneKey.Back) {
+            this.state.set('home');
+        }
+    }
 }

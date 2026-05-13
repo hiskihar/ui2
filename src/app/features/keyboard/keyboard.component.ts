@@ -1,6 +1,8 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, inject } from '@angular/core';
 import { KeyValuePipe } from '@angular/common';
 import { LongPressDirective } from './long-press.directive';
+import { KeyboardService } from '../../services/keyboard.service';
+import { PhoneKey } from '../../models/keypress.models';
 
 @Component({
 	selector: 'app-keyboard',
@@ -28,14 +30,15 @@ export class KeyboardComponent {
 		{'name': 'hash',  'num': '#', 'alt': '⇧'   },
 	];
 	
+	private keyboardService = inject(KeyboardService);
 	
-	onShortPress(key: string) {
-		console.log(`${key} pressed.`);
-	}
+	onShortPress(keyId: PhoneKey) {
+        this.keyboardService.emitKey({ id: keyId, isLongPress: false, timestamp: Date.now() });
+    }
 
-	onLongPress(key: string) {
-		console.log(`${key} long-pressed!`);
-	}
+    onLongPress(keyId: PhoneKey) {
+        this.keyboardService.emitKey({ id: keyId, isLongPress: true, timestamp: Date.now() });
+    }
 
 	currentCombination = signal('');
 
