@@ -1,6 +1,26 @@
 <div class="app-container">
     <div class="menu">
-        <h2>Menu</h2>
+        <div class="title-area">
+            <h2>Menu</h2>
+        </div>
+        <div class="app-list">
+            <div class="app-item i0 {{selectedIndex === 0 ? 'selected' : ''}}" (click)="selectedIndex = 0">
+                <div class="app-icon"></div>
+                <span>App 1</span>
+            </div>
+            <div class="app-item i1 {{selectedIndex === 1 ? 'selected' : ''}}" (click)="selectedIndex = 1">
+                <div class="app-icon"></div>
+                <span>App 2</span>
+            </div>
+            <div class="app-item i2 {{selectedIndex === 2 ? 'selected' : ''}}" (click)="selectedIndex = 2">
+                <div class="app-icon"></div>
+                <span>App 3</span>
+            </div>
+            <div class="app-item i3 {{selectedIndex === 3 ? 'selected' : ''}}" (click)="selectedIndex = 3">
+                <div class="app-icon"></div>
+                <span>App 4</span>
+            </div>
+        </div>
     </div>
     <app-nav-bar [option]="'Options'" [select]="'Select'" [back]="'Exit'"></app-nav-bar>
 </div>

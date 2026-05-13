@@ -76,7 +76,8 @@ export class OsComponent implements OnInit, OnDestroy {
             } 
             
             else if (this.state() === 'menu') {
-            }
+				
+			}
         }
         
         if (event.id === PhoneKey.Back) {
