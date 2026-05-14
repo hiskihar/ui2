@@ -34,16 +34,16 @@ export class MenuComponent implements OnInit, OnDestroy {
 
     private handleInput(event: KeyEvent) {
         switch (event.id) {
-            case PhoneKey.Back:
+            case 'back':
                 this.osState.openApp('home');
                 break;
-            case PhoneKey.Down:
+            case 'down':
                 this.selectedIndex.update(i => (i + 1) % this.totalItems);
                 break;
-            case PhoneKey.Up:
+            case 'up':
                 this.selectedIndex.update(i => (i + this.totalItems - 1) % this.totalItems);
                 break;
-            case PhoneKey.Select:
+            case 'select':
                 console.log(`Opening item at index: ${this.selectedIndex()}`);
                 break;
         }

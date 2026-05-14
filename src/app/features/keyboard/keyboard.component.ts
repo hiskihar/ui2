@@ -12,7 +12,7 @@ import { PhoneKey } from '../../models/keypress.models';
 	imports: [LongPressDirective],
 })
 export class KeyboardComponent {
-	keyboardButtons = [
+	keyboardButtons: { name: string; num: PhoneKey; alt: string }[] = [
 		{'name': 'one',   'num': '1', 'alt': 'ꝏ'   }, 
 		{'name': 'two',   'num': '2', 'alt': 'abc' }, 
 		{'name': 'three', 'num': '3', 'alt': 'def' },

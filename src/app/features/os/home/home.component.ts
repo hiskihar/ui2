@@ -21,7 +21,7 @@ export class HomeComponent implements OnInit, OnDestroy {
         this.sub = this.keyboardService.keyEvents$.subscribe(event => {
             if (this.osState.activeApp() !== 'home') return;
 
-            if (event.id === PhoneKey.Select && !event.isLongPress) {
+            if (event.id === 'select' && !event.isLongPress) {
                 this.osState.openApp('menu');
             }
         });
