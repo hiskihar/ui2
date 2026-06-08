@@ -3,6 +3,7 @@ import { KeyValuePipe } from '@angular/common';
 import { LongPressDirective } from './long-press.directive';
 import { KeyboardService } from '../../services/keyboard.service';
 import { PhoneKey } from '../../models/keypress.models';
+import { OsStateService } from '../../services/os-state.service';
 
 @Component({
 	selector: 'app-keyboard',
@@ -30,6 +31,7 @@ export class KeyboardComponent {
 		{'name': 'hash',  'num': '#', 'alt': '⇧'   },
 	];
 	
+	private osState = inject(OsStateService);
 	private keyboardService = inject(KeyboardService);
 	
 	onShortPress(keyId: PhoneKey) {
@@ -39,6 +41,11 @@ export class KeyboardComponent {
     onLongPress(keyId: PhoneKey) {
         this.keyboardService.emitKey({ id: keyId, isLongPress: true, timestamp: Date.now() });
     }
+
+	onExtraLongPress() {
+		console.log("OS is shutting down...");
+    	this.osState.powerOff;
+	}
 
 	currentCombination = signal('');
 

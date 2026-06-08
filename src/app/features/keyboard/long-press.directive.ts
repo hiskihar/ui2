@@ -7,18 +7,29 @@ import { Directive, Output, EventEmitter, HostListener } from '@angular/core';
 export class LongPressDirective {
     @Output() shortPress = new EventEmitter<Event>();
     @Output() longPress = new EventEmitter<Event>();
+    @Output() extraLongPress = new EventEmitter<Event>();
 
-    private timeout: any;
-    private isLongPressing = false;
+    private longPressTimeout: any;
+    private extraLongPressTimeout: any;
+    
+    private longPressActive = false;
+    private extraLongPressActive = false;
 
     @HostListener('mousedown', ['$event'])
     @HostListener('touchstart', ['$event'])
     onPress(event: Event) {
-        this.isLongPressing = false;
-        
-        this.timeout = setTimeout(() => {
-            this.isLongPressing = true;
+        this.longPressActive = false;
+        this.extraLongPressActive = false;
+
+        this.longPressTimeout = setTimeout(() => {
+            this.longPressActive = true;
             this.longPress.emit(event);
+
+            this.extraLongPressTimeout = setTimeout(() => {
+                this.extraLongPressActive = true;
+                this.extraLongPress.emit(event);
+            }, 2500);
+
         }, 500);
     }
 
@@ -26,13 +37,15 @@ export class LongPressDirective {
     @HostListener('touchend', ['$event'])
     @HostListener('mouseleave', ['$event'])
     onRelease(event: Event) {
-        clearTimeout(this.timeout);
+        clearTimeout(this.longPressTimeout);
+        clearTimeout(this.extraLongPressTimeout);
         
-        if (!this.isLongPressing && event.type !== 'mouseleave') {
+        if (!this.longPressActive && event.type !== 'mouseleave') {
             this.shortPress.emit(event);
         }
         
-        this.isLongPressing = false;
+        this.longPressActive = false;
+        this.extraLongPressActive = false;
     }
     
     @HostListener('click', ['$event'])

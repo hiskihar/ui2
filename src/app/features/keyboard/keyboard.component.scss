@@ -8,8 +8,13 @@
     color: white;
 }
 
-.keyboard {
+svg {
+    width: 100%;
     height: 100%;
+}
+
+.keyboard {
+    height: calc(24*var(--u));
     background-color: #222;
     padding: 1px;
     display: grid;
@@ -47,34 +52,140 @@
     .key { background: none; }
 }
 
-.option  { grid-area: option; }
+.visual {     
+    z-index: 2; 
+    pointer-events: none;
+    box-sizing: border-box;
+}
+.appearance { 
+    z-index: 1; 
+    pointer-events: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+button:focus-visible { outline: none }
+
+
+
+
+
+.button-container:has(button:hover) {
+    & > .visual {
+        box-shadow: 
+                  0px 0px 2px 0px oklch(80.779% 0.10904 239.132),
+                  0px 0px 8px 0px oklch(67.325% 0.1765 254.146),
+            inset 0px 0px 2px 0px oklch(81.134% 0.10683 239.183),
+            inset 0px 0px 8px 0px oklch(67.325% 0.1765 254.146);
+    }
+}
+
+.keyboard:has(button:focus-visible) {
+    & .button-container:has(button:hover) > .visual {
+        border: none;
+    }
+}
+
+.keyboard .button-container:has(button:focus-visible) {
+    & > .visual {
+        box-shadow: 
+                  0px 0px 2px 0px oklch(80.779% 0.10904 239.132),
+                  0px 0px 8px 0px oklch(67.325% 0.1765 254.146),
+            inset 0px 0px 2px 0px oklch(81.134% 0.10683 239.183),
+            inset 0px 0px 8px 0px oklch(67.325% 0.1765 254.146) !important;
+    }
+}
+
+
+
+
+
+.option {
+    & > button {
+        border-top-left-radius: calc(var(--u) * 2);
+    }
+}
+
+.accept, .decline {
+    & > .appearance {
+        justify-self: center;
+        width: calc(var(--u) * 5);
+        height: calc(var(--u) * 1.5);
+        border-radius: 999px;
+        margin-top: calc(var(--u) * 0.5);
+        background: #555;
+        border: 1px solid #222;
+        box-shadow: 
+            inset 0 0.25px 1px 0.25px #ddd,
+            0 calc(var(--u) * 0.25) calc(var(--u) * 0.5) 0 #444;
+    }
+
+    &:is(.accept) > .appearance > .phone-icon {
+        border-color: oklch(75% 0.15 150);
+    }
+    &:is(.decline) > .appearance > .phone-icon {
+        border-color: oklch(75% 0.15 25);
+    }
+}
+
+.back {
+    & > button {
+        border-top-right-radius: calc(var(--u) * 2);
+    }
+}
+
+.phone-icon {
+    border: 1px solid;
+    border-bottom: none;
+    width: 40%;
+    height: 30%;
+    border-radius: 999px 999px 0 0;
+}
+
+button {
+    z-index: 0;
+    background-color: #f002;
+    border: none;
+    padding: 0;
+}
+
+.line-icon {
+    margin-top: 10%;
+    height: 100%;
+    background-color: white;
+    width: calc(2*var(--u));
+    height: 1px;
+}
+
+.button-container {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+
+    & > * {
+        grid-column: 1;
+        grid-row: 1;
+        width: 100%;
+        height: 100%;
+    }
+}
+
+.button-container.number > .appearance {
+    background: linear-gradient(177deg, #666, #444, #555);
+}
+
+.option  { grid-area: option;}
 .accept  { grid-area: accept; }
-.back    { grid-area: back; }
+.back    { grid-area: back;}
 .decline { grid-area: decline; }
 .up      { grid-area: up; }
 .down    { grid-area: down; }
 .left    { grid-area: left; }
 .right   { grid-area: right; }
-.select  { grid-area: select; }
-
-button.key {
-    cursor: pointer;
-    color: inherit;
-    font: inherit;
-    box-sizing: border-box;
-    background: linear-gradient(177deg, #666, #444, #555);
-    border: none;
-    
-    &:not(.special-key):hover {
-        filter: brightness(0.9);
-    }
-
-    &:active {
-        background: linear-gradient(177deg, #555, #333, #555);
-        transform: translateY(calc(0.125 * var(--u)));
-        border-top-color: #111;
-    }
-}
+.select  { grid-area: select;}
 
 .dpad {
     grid-area: dpad;
@@ -83,14 +194,14 @@ button.key {
     grid-template-rows: minmax(0, 1fr);
     place-items: center; 
 
-    .dpad-buttons, .dpad-visuals {
+    .dpad-buttons, .dpad-appearance {
         grid-column: 1;
         grid-row: 1;
     }
 }
 
 
-.dpad-visuals.outer {
+.dpad-appearance.outer {
     aspect-ratio: 1;
     width: 100%;
     border-radius: 38%;
@@ -104,7 +215,7 @@ button.key {
     box-shadow: inset 0 calc(var(--u) * -0.125) calc(var(--u) * 0.25) 0 #444;
 }
 
-.dpad-visuals.inner {
+.dpad-appearance.inner {
     aspect-ratio: 1;
     width: 100%;
     border-radius: 36%;
@@ -154,7 +265,7 @@ button.key {
         #777 1.00turn, 
     );
 
-    .select-visual {
+    .select-appearance {
         width: 80%;
         height: 80%;
         background: #555;
@@ -198,63 +309,42 @@ button.key {
 
 .alt { font-size: 0.75em; }
 
-.number-key { padding: 0 calc(var(--u) * 1.5); }
-
-.key.accept span, 
-.key.decline span {
-    display: inline-block;
-    font-size: calc(var(--u) * 2.5);
-    transform: translate(calc(var(--u) * -0.75), calc(var(--u) * 0.5));
-}
-
-.key.accept {
-    color: oklch(75% 0.15 150);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-.key.decline {
-    color: oklch(75% 0.15 25);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.accept-visual, .decline-visual {
-    width: calc(var(--u) * 5);
-    height: calc(var(--u) * 1.5);
-    border-radius: calc(var(--u) * 1);
-    margin-top: calc(var(--u) * 0.5);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: start;
-    border: 1px solid #222;
-    box-shadow: 
-        inset 0 0.25px 1px 0.25px #ddd,
-        0 calc(var(--u) * 0.25) calc(var(--u) * 0.5) 0 #444,
-    ;
-
-    span {
-        display: inline-block;
-        line-height: 0.9;
-    }
-}
-
 .star {
     border-bottom-left-radius: calc(var(--u) * 6) calc(var(--u) * 4);
-    padding-left: calc(var(--u) * 3);
     
-    span.num { font-size: calc(var(--u) * 2); }
+    & > * {
+        border-radius: inherit;
+    }
+    
+    & > .appearance {
+        span.num { font-size: calc(var(--u) * 2); }
+
+        & > .key-content {
+            justify-content: end;
+        }
+    }
 }
 
 .hash {
     border-bottom-right-radius: calc(var(--u) * 6) calc(var(--u) * 4);
-    padding-right: calc(var(--u) * 3);
+
+    & > * {
+        border-radius: inherit;
+    }
+
+    & > .appearance {
+        & > .key-content {
+            justify-content: start;
+        }
+    }
 }
 
-.star, .zero, .hash {
+.star.appearance, .zero.appearance, .hash.appearance {
     padding-bottom: calc(var(--u) * 1);
+}
+
+.number > .appearance > .key-content {
+    width: calc(4.5 * var(--u));
 }
 
 .center-col {
