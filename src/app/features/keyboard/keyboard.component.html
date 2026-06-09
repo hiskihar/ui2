@@ -17,6 +17,28 @@
             <button appLongPress (shortPress)="onShortPress('accept')" (longPress)="onLongPress('accept')"></button>
         </div>
 
+        <div class="dpad-visuals">
+            <div class="visual up"></div>
+            <div class="visual left"></div>
+            <div class="visual select"></div>
+            <div class="visual right"></div>
+            <div class="visual down"></div>
+        </div>
+
+        <div class="dpad-appearance outer">
+            <div class="dpad-appearance inner">
+                <div class="select-appearance"></div>
+            </div>
+        </div>
+
+        <div class="dpad-buttons">
+            <button class="dpad-key up"     appLongPress (shortPress)="onShortPress('up')"     (longPress)="onLongPress('up')"    ></button>
+            <button class="dpad-key left"   appLongPress (shortPress)="onShortPress('left')"   (longPress)="onLongPress('left')"  ></button>
+            <button class="dpad-key select" appLongPress (shortPress)="onShortPress('select')" (longPress)="onLongPress('select')"></button>
+            <button class="dpad-key right"  appLongPress (shortPress)="onShortPress('right')"  (longPress)="onLongPress('right')" ></button>
+            <button class="dpad-key down"   appLongPress (shortPress)="onShortPress('down')"   (longPress)="onLongPress('down')"  ></button>
+        </div>
+
         <div class="button-container back">
             <div class="visual"></div>
             <div class="appearance">
@@ -33,37 +55,24 @@
             <button appLongPress (shortPress)="onShortPress('decline')" (longPress)="onLongPress('decline')"></button>
         </div>
         
-        <div class="dpad">
-            <div class="dpad-appearance outer">
-                <div class="dpad-appearance inner">
-                    <div class="select-appearance"></div>
-                </div>
-            </div>
-            <div class="dpad-buttons">
-                <button class="dpad-key up"     appLongPress (shortPress)="onShortPress('up')"     (longPress)="onLongPress('up')"    ></button>
-                <button class="dpad-key left"   appLongPress (shortPress)="onShortPress('left')"   (longPress)="onLongPress('left')"  ></button>
-                <button class="dpad-key select" appLongPress (shortPress)="onShortPress('select')" (longPress)="onLongPress('select')"></button>
-                <button class="dpad-key right"  appLongPress (shortPress)="onShortPress('right')"  (longPress)="onLongPress('right')" ></button>
-                <button class="dpad-key down"   appLongPress (shortPress)="onShortPress('down')"   (longPress)="onLongPress('down')"  ></button>
-            </div>
-        </div>
     </div>
 
-    @for (button of keyboardButtons; track button.num; let i = $index) {
-        <div class="button-container number {{ button.name }} {{ i % 3 === 0 ? 'left-col' : i % 3 === 1 ? 'center-col' : 'right-col' }}">
-            <div class="visual"></div>
-            <div class="appearance">
-                <div class="key-content" [class.reverse]="i % 3 === 2">
-                    <span class="num">{{ button.num }}</span>
-                    <span class="alt">{{ button.alt }}</span>
+    <div class="numbers">
+        @for (button of keyboardButtons; track button.num; let i = $index) {
+            <div class="button-container number {{ button.name }} {{ i % 3 === 0 ? 'left-col' : i % 3 === 1 ? 'center-col' : 'right-col' }}">
+                <div class="visual"></div>
+                <div class="appearance">
+                    <div class="key-content" [class.reverse]="i % 3 === 2">
+                        <span class="num">{{ button.num }}</span>
+                        <span class="alt">{{ button.alt }}</span>
+                    </div>
                 </div>
+                <button 
+                    appLongPress 
+                    (shortPress)="onShortPress(button.num)" 
+                    (longPress)="onLongPress(button.num)">
+                </button>
             </div>
-            <button 
-                class="key number-key"
-                appLongPress 
-                (shortPress)="onShortPress(button.num)" 
-                (longPress)="onLongPress(button.num)">
-            </button>
-        </div>
-    }
+        }
+    </div>
 </div>

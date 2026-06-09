@@ -27,7 +27,7 @@ export class KeyboardComponent {
 		{'name': 'nine',  'num': '9', 'alt': 'wxyz'},
 
 		{'name': 'star',  'num': '*', 'alt': '+'   }, 
-		{'name': 'zero',  'num': '0', 'alt': '‿'   }, 
+		{'name': 'zero',  'num': '0', 'alt': '␣'   }, 
 		{'name': 'hash',  'num': '#', 'alt': '⇧'   },
 	];
 	

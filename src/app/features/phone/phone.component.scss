@@ -13,24 +13,25 @@
     
     --max-height-limited-w: calc((100dvh - 6dvh) * 3 / 7);
 
-    --phone-width: min(208px, var(--max-available-w), var(--max-height-limited-w));
+    --phone-width: min(264px, var(--max-available-w), var(--max-height-limited-w));
     
-    --phone-height: calc(var(--phone-width) * 488/208);
+    --phone-height: calc(var(--phone-width) * 616/264);
     
     --u: calc(var(--phone-width) / 26);
+    --p: calc(var(--phone-width) / 264);
 }
 
 .shell {
     display: flex;
     flex-direction: column;
     background: #333;
-    gap: calc(var(--u) * 1);
+    gap: calc(10 * var(--p));
 
     width: var(--phone-width);
     height: var(--phone-height);
     aspect-ratio: 3 / 7;
 
-    padding: calc(var(--u));
+    padding: calc(10*var(--p));
     box-sizing: border-box;
     border-radius: 
         calc(var(--u) * 3) 
