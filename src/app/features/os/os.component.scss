@@ -52,7 +52,7 @@
     display: flex;
     flex-direction: row;
     align-items: flex-end;
-    gap: round(up, calc(var(--p) * 1.5), 1px);
+    gap: round(up, calc(var(--p) * 1.1), 1px);
     height: calc(var(--p) * 10);
     margin: 0 1px;
 }
@@ -111,7 +111,7 @@
             box-sizing: border-box;
         }
 
-        ---ends-height: round(down, 30%, 1px);
+        ---ends-height: round(down, 40%, 1px);
 
         .top {
             border-left: solid 1px #fff;

@@ -60,7 +60,7 @@ svg {
     z-index: 2; 
     pointer-events: none;
     box-sizing: border-box;
-    transition: box-shadow 100ms ease-out;
+    transition: box-shadow 80ms ease-out;
 }
 
 .appearance { 
@@ -71,48 +71,46 @@ svg {
     align-items: center;
 }
 
-button:focus-visible { outline: none; }
 
+// /* STANDARD BUTTONS: Hover (only if no focus) & Focus */
+// .keyboard:not(:has(button:focus-visible)) .button-container:has(> button:hover) > .visual,
+// .button-container:has(> button:focus-visible) > .visual {
+//     box-shadow: 
+//               0px 0px 4px  0px oklch(80.779% 0.10904 239.132),
+//               0px 0px 16px 0px oklch(67.325% 0.1765 254.146),
+//         inset 0px 0px 2px  0px oklch(81.134% 0.10683 239.183),
+//         inset 0px 0px 8px  0px oklch(67.325% 0.1765 254.146);
+// }
 
-/* STANDARD BUTTONS: Hover (only if no focus) & Focus */
-.keyboard:not(:has(button:focus-visible)) .button-container:has(> button:hover) > .visual,
-.button-container:has(> button:focus-visible) > .visual {
-    box-shadow: 
-              0px 0px 4px  0px oklch(80.779% 0.10904 239.132),
-              0px 0px 16px 0px oklch(67.325% 0.1765 254.146),
-        inset 0px 0px 2px  0px oklch(81.134% 0.10683 239.183),
-        inset 0px 0px 8px  0px oklch(67.325% 0.1765 254.146);
-}
+// /* D-PAD: Hover (only if no focus) */
+// .keyboard:not(:has(button:focus-visible)) .special {
+//     &:has(> .dpad-buttons > button.up:hover) .dpad-visuals > .visual.up,
+//     &:has(> .dpad-buttons > button.left:hover) .dpad-visuals > .visual.left,
+//     &:has(> .dpad-buttons > button.select:hover) .dpad-visuals > .visual.select,
+//     &:has(> .dpad-buttons > button.right:hover) .dpad-visuals > .visual.right,
+//     &:has(> .dpad-buttons > button.down:hover) .dpad-visuals > .visual.down {
+//         box-shadow: 
+//                   0px 0px 4px  0px oklch(80.779% 0.10904 239.132),
+//                   0px 0px 16px 0px oklch(67.325% 0.1765 254.146),
+//             inset 0px 0px 2px  0px oklch(81.134% 0.10683 239.183),
+//             inset 0px 0px 8px  0px oklch(67.325% 0.1765 254.146);
+//     }
+// }
 
-/* D-PAD: Hover (only if no focus) */
-.keyboard:not(:has(button:focus-visible)) .special {
-    &:has(> .dpad-buttons > button.up:hover) .dpad-visuals > .visual.up,
-    &:has(> .dpad-buttons > button.left:hover) .dpad-visuals > .visual.left,
-    &:has(> .dpad-buttons > button.select:hover) .dpad-visuals > .visual.select,
-    &:has(> .dpad-buttons > button.right:hover) .dpad-visuals > .visual.right,
-    &:has(> .dpad-buttons > button.down:hover) .dpad-visuals > .visual.down {
-        box-shadow: 
-                  0px 0px 4px  0px oklch(80.779% 0.10904 239.132),
-                  0px 0px 16px 0px oklch(67.325% 0.1765 254.146),
-            inset 0px 0px 2px  0px oklch(81.134% 0.10683 239.183),
-            inset 0px 0px 8px  0px oklch(67.325% 0.1765 254.146);
-    }
-}
-
-/* D-PAD: Focus */
-.special {
-    &:has(> .dpad-buttons > button.up:focus-visible) .dpad-visuals > .visual.up,
-    &:has(> .dpad-buttons > button.left:focus-visible) .dpad-visuals > .visual.left,
-    &:has(> .dpad-buttons > button.select:focus-visible) .dpad-visuals > .visual.select,
-    &:has(> .dpad-buttons > button.right:focus-visible) .dpad-visuals > .visual.right,
-    &:has(> .dpad-buttons > button.down:focus-visible) .dpad-visuals > .visual.down {
-        box-shadow: 
-                  0px 0px 4px  0px oklch(80.779% 0.10904 239.132),
-                  0px 0px 16px 0px oklch(67.325% 0.1765 254.146),
-            inset 0px 0px 2px  0px oklch(81.134% 0.10683 239.183),
-            inset 0px 0px 8px  0px oklch(67.325% 0.1765 254.146);
-    }
-}
+// /* D-PAD: Focus */
+// .special {
+//     &:has(> .dpad-buttons > button.up:focus-visible) .dpad-visuals > .visual.up,
+//     &:has(> .dpad-buttons > button.left:focus-visible) .dpad-visuals > .visual.left,
+//     &:has(> .dpad-buttons > button.select:focus-visible) .dpad-visuals > .visual.select,
+//     &:has(> .dpad-buttons > button.right:focus-visible) .dpad-visuals > .visual.right,
+//     &:has(> .dpad-buttons > button.down:focus-visible) .dpad-visuals > .visual.down {
+//         box-shadow: 
+//                   0px 0px 4px  0px oklch(80.779% 0.10904 239.132),
+//                   0px 0px 16px 0px oklch(67.325% 0.1765 254.146),
+//             inset 0px 0px 2px  0px oklch(81.134% 0.10683 239.183),
+//             inset 0px 0px 8px  0px oklch(67.325% 0.1765 254.146);
+//     }
+// }
 
 
 
@@ -140,25 +138,26 @@ button:focus-visible { outline: none; }
 
 .accept, .decline {
     & > .appearance {
-        box-sizing: border-box;
         justify-self: center;
-        width: calc(var(--p) * 50);
-        height: calc(var(--p) * 15);
+        width: calc(var(--p) * 52);
+        height: calc(var(--p) * 17);
         border-radius: 999px;
         margin-top: calc(var(--p) * 5);
         background: #555;
-        border: 1px solid #222;
+        border: 1px solid #333;
+        border-bottom-width: 2px;
         box-shadow: 
             inset 0 0.25px 1px 0.25px #ddd,
             0 calc(var(--p) * 2) calc(var(--p) * 5) 0 #444;
+
     }
 
     & > .visual {
         justify-self: center;
-        width: calc(var(--p) * 58);
-        height: calc(var(--p) * 21);
+        width: calc(var(--p) * 66);
+        height: calc(var(--p) * 30);
         border-radius: 999px;
-        margin-top: calc(var(--p) * 2);
+        margin-top: calc(var(--p) * 0);
     }
 
     &:is(.accept) > .appearance > .phone-icon {
@@ -178,6 +177,8 @@ button:focus-visible { outline: none; }
 }
 
 button {
+    &:focus-visible { outline: none; }
+    &:active {}
     z-index: 0;
     background-color: transparent;
     border: none;
@@ -381,5 +382,23 @@ button {
 .visual.select, 
 .visual.right,
 .visual.down { 
-    border-radius: 20%; 
+    border-radius: 20%;
+}
+
+
+
+.button-container.accept:has(> button:active), 
+.button-container.decline:has(> button:active) {
+    & > .appearance {
+        transform: translateY(1px);
+        border-bottom-width: 1px;
+    }
+}
+
+.special {
+
+
+    &:has(> .dpad-buttons > button.up:active) .dpad-appearance.outer {
+
+    }
 }
