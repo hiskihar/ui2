@@ -8,6 +8,30 @@
     color: white;
 }
 
+@property --up {
+    syntax: '<number>';
+    initial-value: 0;
+    inherits: true;
+}
+
+@property --down {
+    syntax: '<number>';
+    initial-value: 0;
+    inherits: true;
+}
+
+@property --left {
+    syntax: '<number>';
+    initial-value: 0;
+    inherits: true;
+}
+
+@property --right {
+    syntax: '<number>';
+    initial-value: 0;
+    inherits: true;
+}
+
 svg {
     width: 100%;
     height: 100%;
@@ -261,6 +285,10 @@ button {
 }
 
 .dpad-appearance.inner {
+    --up:    0;
+    --down:  0;
+    --left:  0;
+    --right: 0;
     aspect-ratio: 1;
     width: 100%;
     border-radius: 36%;
@@ -273,42 +301,61 @@ button {
 
     box-shadow: 0 -1px 2px 1px #fffa;
 
-    background: conic-gradient(
-        #777 0turn, 
-        #777 0.03turn,
-        #666 0.07turn,
-        #fff 0.08turn,
-        #bbb 0.14turn,
-        #333 0.15turn,
-        #444 0.18turn,
-        #aaa 0.20turn,
-        #bbb 0.32turn,
-        #ddd 0.33turn,
-        #fff 0.38turn,
-        #777 0.39turn,
-        #777 0.40turn,
-        #fff 0.41turn,
-        #ddd 0.43turn,
-        #666 0.44turn,
-        #777 0.48turn,
-        #777 0.52turn,
-        #666 0.56turn,
-        #ddd 0.57turn,
-        #fff 0.59turn,
-        #777 0.60turn,
-        #777 0.61turn,
-        #fff 0.62turn,
-        #ddd 0.67turn,
-        #bbb 0.68turn,
-        #aaa 0.80turn,
-        #444 0.82turn,
-        #333 0.85turn,
-        #bbb 0.86turn,
-        #fff 0.92turn,
-        #666 0.93turn,
-        #777 0.97turn,
-        #777 1.00turn  
-    );
+    transition: --up 50ms ease-out, --down 50ms ease-out, --left 50ms ease-out, --right 50ms ease-out;
+    background: 
+        conic-gradient(
+            #fff0 calc( 0.00turn ),
+            #fff0 calc( 0.07turn - 0.005turn * var(--up) + 0.005turn * var(--down) + 0.02turn  * var(--right) - 0.01turn  * var(--left) ), 
+            #ffff calc( 0.08turn - 0.005turn * var(--up) + 0.005turn * var(--down) + 0.02turn  * var(--right) - 0.01turn  * var(--left) ),
+            #fffb calc( 0.14turn - 0.01turn  * var(--up) + 0.01turn  * var(--down) + 0.01turn  * var(--right) - 0.01turn  * var(--left) ),
+            #fff0 calc( 0.15turn - 0.01turn  * var(--up) + 0.01turn  * var(--down) + 0.01turn  * var(--right) - 0.01turn  * var(--left) ),
+            #fff5 calc( 0.17turn - 0.02turn  * var(--up) + 0.14turn  * var(--down) + 0.005turn * var(--right) - 0.005turn * var(--left) ),
+            #fffa calc( 0.18turn - 0.02turn  * var(--up) + 0.14turn  * var(--down) + 0.005turn * var(--right) - 0.005turn * var(--left) ),
+            #fffb calc( 0.32turn - 0.14turn  * var(--up) + 0.02turn  * var(--down) - 0.14turn  * var(--right) + 0.01turn  * var(--left) ),
+            #ffff calc( 0.33turn - 0.14turn  * var(--up) + 0.02turn  * var(--down) - 0.01turn  * var(--right) + 0.01turn  * var(--left) ),
+            #fffd calc( 0.38turn - 0.01turn  * var(--up) + 0.01turn  * var(--down) - 0.01turn  * var(--right) + 0.01turn  * var(--left) ),
+            #fff0 calc( 0.39turn - 0.01turn  * var(--up) + 0.01turn  * var(--down) - 0.01turn  * var(--right) + 0.01turn  * var(--left) ),
+            #fff0 calc( 0.40turn - 0.01turn  * var(--up) + 0.01turn  * var(--down) - 0.015turn * var(--right) + 0.015turn * var(--left) ),
+            #ffff calc( 0.41turn - 0.01turn  * var(--up) + 0.01turn  * var(--down) - 0.015turn * var(--right) + 0.015turn * var(--left) ),
+            #fffd calc( 0.43turn - 0.005turn * var(--up) + 0.01turn  * var(--down) - 0.02turn  * var(--right) + 0.01turn  * var(--left) ),
+            #fffa calc( 0.44turn - 0.005turn * var(--up) + 0.06turn  * var(--down) - 0.02turn  * var(--right) + 0.01turn  * var(--left) ),
+            #fff0 calc( 0.45turn - 0.005turn * var(--up) + 0.05turn  * var(--down) - 0.02turn  * var(--right) + 0.01turn  * var(--left) ),
+            #fff0 calc( 1.00turn ),
+        ),
+        conic-gradient(
+            #fff0 calc( 0.00turn ),
+            #fff0 calc( 0.55turn + 0.005turn * var(--up) - 0.05turn  * var(--down) - 0.01turn  * var(--right) + 0.02turn  * var(--left) ),
+            #fffa calc( 0.56turn + 0.005turn * var(--up) - 0.06turn  * var(--down) - 0.01turn  * var(--right) + 0.02turn  * var(--left) ),
+            #fffd calc( 0.57turn + 0.005turn * var(--up) - 0.01turn  * var(--down) - 0.01turn  * var(--right) + 0.02turn  * var(--left) ),
+            #ffff calc( 0.59turn + 0.01turn  * var(--up) - 0.01turn  * var(--down) - 0.015turn * var(--right) + 0.015turn * var(--left) ),
+            #fff0 calc( 0.60turn + 0.01turn  * var(--up) - 0.01turn  * var(--down) - 0.015turn * var(--right) + 0.015turn * var(--left) ),
+            #fff0 calc( 0.61turn + 0.01turn  * var(--up) - 0.01turn  * var(--down) - 0.01turn  * var(--right) + 0.01turn  * var(--left) ),
+            #fffd calc( 0.62turn + 0.01turn  * var(--up) - 0.01turn  * var(--down) - 0.01turn  * var(--right) + 0.01turn  * var(--left) ),
+            #ffff calc( 0.67turn + 0.14turn  * var(--up) - 0.02turn  * var(--down) - 0.01turn  * var(--right) + 0.01turn  * var(--left) ),
+            #fffb calc( 0.68turn + 0.14turn  * var(--up) - 0.02turn  * var(--down) - 0.01turn  * var(--right) + 0.14turn  * var(--left) ),
+            #fffa calc( 0.82turn + 0.02turn  * var(--up) - 0.14turn  * var(--down) + 0.005turn * var(--right) - 0.005turn * var(--left) ),
+            #fff5 calc( 0.83turn + 0.02turn  * var(--up) - 0.14turn  * var(--down) + 0.005turn * var(--right) - 0.005turn * var(--left) ),
+            #fff0 calc( 0.85turn + 0.01turn  * var(--up) - 0.01turn  * var(--down) + 0.01turn  * var(--right) - 0.01turn  * var(--left) ),
+            #fffb calc( 0.86turn + 0.01turn  * var(--up) - 0.01turn  * var(--down) + 0.01turn  * var(--right) - 0.01turn  * var(--left) ),
+            #ffff calc( 0.92turn + 0.005turn * var(--up) - 0.005turn * var(--down) + 0.01turn  * var(--right) - 0.02turn  * var(--left) ),
+            #fff0 calc( 0.93turn + 0.005turn * var(--up) - 0.005turn * var(--down) + 0.01turn  * var(--right) - 0.02turn  * var(--left) ), 
+            #fff0 calc( 1.00turn ),
+        ),
+        conic-gradient(
+            #777 0.00turn,
+            #666 0.06turn,
+            #222 0.11turn,
+            #444 0.18turn,
+            #555 0.39turn,
+            #666 0.44turn,
+            #666 0.56turn,
+            #555 0.61turn,
+            #444 0.82turn,
+            #222 0.89turn,
+            #666 0.94turn,
+            #777 1.00turn,
+        )
+    ;
 
     .select-appearance {
         width: 80%;
@@ -321,6 +368,67 @@ button {
             inset 0 0.5px 1px 0.5px #fff4;
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -398,7 +506,16 @@ button {
 .special {
 
 
-    &:has(> .dpad-buttons > button.up:active) .dpad-appearance.outer {
-
+    &:has(> .dpad-buttons > button.up:active) .dpad-appearance.outer > .inner {
+        --up: 1;
+    }
+    &:has(> .dpad-buttons > button.down:active) .dpad-appearance.outer > .inner {
+        --down: 1;
+    }
+    &:has(> .dpad-buttons > button.left:active) .dpad-appearance.outer > .inner {
+        --left: 1;
+    }
+    &:has(> .dpad-buttons > button.right:active) .dpad-appearance.outer > .inner {
+        --right: 1;
     }
 }
