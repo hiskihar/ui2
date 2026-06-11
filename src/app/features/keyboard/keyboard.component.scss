@@ -288,7 +288,7 @@ button {
     box-shadow:
         inset calc((2 * var(--left) - 2 * var(--right)) * var(--p)) calc((2 * var(--up) - 2 * var(--down)) * var(--p)) calc(3 * var(--p)) 0 #444c, 
         inset 0 calc(var(--p) * -1) calc(var(--p) * 3) 0 #444;
-    transition: box-shadow 50ms ease-out;
+    transition: --up 50ms ease-out, --down 50ms ease-out, --left 50ms ease-out, --right 50ms ease-out;
 }
 
 .dpad-appearance.inner {
