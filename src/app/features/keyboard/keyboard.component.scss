@@ -271,6 +271,10 @@ button {
 .select { grid-area: select; }
 
 .dpad-appearance.outer {
+    --up:    0;
+    --down:  0;
+    --left:  0;
+    --right: 0;
     aspect-ratio: 1;
     width: 100%;
     border-radius: 38%;
@@ -281,7 +285,10 @@ button {
     padding: calc(var(--u) * 0.5);
     box-sizing: border-box;
     background: linear-gradient(to bottom, #aaa, #777, #888);
-    box-shadow: inset 0 calc(var(--u) * -0.125) calc(var(--u) * 0.25) 0 #444;
+    box-shadow:
+        inset calc((2 * var(--left) - 2 * var(--right)) * var(--p)) calc((2 * var(--up) - 2 * var(--down)) * var(--p)) calc(3 * var(--p)) 0 #444c, 
+        inset 0 calc(var(--p) * -1) calc(var(--p) * 3) 0 #444;
+    transition: box-shadow 50ms ease-out;
 }
 
 .dpad-appearance.inner {
@@ -506,16 +513,28 @@ button {
 .special {
 
 
-    &:has(> .dpad-buttons > button.up:active) .dpad-appearance.outer > .inner {
+    &:has(> .dpad-buttons > button.up:active) .dpad-appearance.outer {
         --up: 1;
+        & > .inner {
+            --up: 1;
+        }
     }
-    &:has(> .dpad-buttons > button.down:active) .dpad-appearance.outer > .inner {
+    &:has(> .dpad-buttons > button.down:active) .dpad-appearance.outer {
         --down: 1;
+        & > .inner {
+            --down: 1;
+        }
     }
-    &:has(> .dpad-buttons > button.left:active) .dpad-appearance.outer > .inner {
+    &:has(> .dpad-buttons > button.left:active) .dpad-appearance.outer {
         --left: 1;
+        & > .inner {
+            --left: 1;
+        }
     }
-    &:has(> .dpad-buttons > button.right:active) .dpad-appearance.outer > .inner {
+    &:has(> .dpad-buttons > button.right:active) .dpad-appearance.outer {
         --right: 1;
+        & > .inner {
+            --right: 1;
+        }
     }
 }
