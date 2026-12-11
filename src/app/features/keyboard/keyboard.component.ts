@@ -1,5 +1,5 @@
-import { Component, signal, inject } from '@angular/core';
-import { KeyValuePipe } from '@angular/common';
+import { Component, signal, inject, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { LongPressDirective } from './long-press.directive';
 import { KeyboardService } from '../../services/keyboard.service';
 import { PhoneKey } from '../../models/keypress.models';
@@ -13,6 +13,10 @@ import { OsStateService } from '../../services/os-state.service';
 	imports: [LongPressDirective],
 })
 export class KeyboardComponent {
+	private platformId = inject(PLATFORM_ID);
+	private osState = inject(OsStateService);
+	private keyboardService = inject(KeyboardService);
+
 	keyboardButtons: { name: string; num: PhoneKey; alt: string }[] = [
 		{'name': 'one',   'num': '1', 'alt': 'ꝏ'   }, 
 		{'name': 'two',   'num': '2', 'alt': 'abc' }, 
@@ -31,20 +35,17 @@ export class KeyboardComponent {
 		{'name': 'hash',  'num': '#', 'alt': '⇧'   },
 	];
 	
-	private osState = inject(OsStateService);
-	private keyboardService = inject(KeyboardService);
-	
 	onShortPress(keyId: PhoneKey) {
-        this.keyboardService.emitKey({ id: keyId, isLongPress: false, timestamp: Date.now() });
-    }
+		this.keyboardService.emitKey({ id: keyId, isLongPress: false, timestamp: Date.now() });
+	}
 
-    onLongPress(keyId: PhoneKey) {
-        this.keyboardService.emitKey({ id: keyId, isLongPress: true, timestamp: Date.now() });
-    }
+	onLongPress(keyId: PhoneKey) {
+		this.keyboardService.emitKey({ id: keyId, isLongPress: true, timestamp: Date.now() });
+	}
 
 	onExtraLongPress() {
 		console.log("OS is shutting down...");
-    	this.osState.powerOff;
+		this.osState.powerOff();
 	}
 
 	currentCombination = signal('');

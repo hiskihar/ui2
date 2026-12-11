@@ -475,12 +475,18 @@ button {
     & > .appearance {
         & > .key-content {
             justify-content: start;
+            padding-bottom: calc(0.25 * var(--u));
         }
     }
 }
 
-.star.appearance, .zero.appearance, .hash.appearance {
-    padding-bottom: calc(var(--u) * 1);
+.zero > .appearance > .key-content > .alt {
+    font-size: 1.5em;
+    line-height: 0;
+    text-align: center;
+    width: calc(var(--u) * 1.75);
+    padding-right: calc(0.25 * var(--u));
+    transform: translateY(calc(-0.4 * var(--u))); 
 }
 
 .number > .appearance > .key-content {
