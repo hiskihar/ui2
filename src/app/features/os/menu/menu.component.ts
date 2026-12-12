@@ -1,9 +1,15 @@
 import { Component, signal, inject, OnInit, OnDestroy } from '@angular/core';
 import { KeyboardService } from '../../../services/keyboard.service';
-import { OsStateService } from '../../../services/os-state.service';
-import { PhoneKey, KeyEvent } from '../../../models/keypress.models';
+import { AppState, OsStateService } from '../../../services/os-state.service';
+import { KeyEvent } from '../../../models/keypress.models';
 import { Subscription } from 'rxjs';
 import { NavBarComponent } from '../../os/nav-bar/nav-bar.component';
+
+interface MenuApp {
+    name: string;
+    /** The OS view this shortcut opens; omitted for placeholders that don't exist yet. */
+    opens?: AppState;
+}
 
 @Component({
     selector: 'app-menu',
@@ -17,8 +23,19 @@ export class MenuComponent implements OnInit, OnDestroy {
     private osState = inject(OsStateService);
     private sub!: Subscription;
 
+    /** The grid is 3 columns wide; it fills left to right, top to bottom. */
+    readonly columns = 3;
+
+    readonly apps: MenuApp[] = [
+        { name: 'Settings' },
+        { name: 'Contacts', opens: 'contacts' },
+        { name: 'Gallery' },
+        { name: 'Messages' },
+        { name: 'Store' },
+        { name: 'Internet' },
+    ];
+
     selectedIndex = signal(0);
-    private readonly totalItems = 4;
 
     ngOnInit() {
         this.sub = this.keyboardService.keyEvents$.subscribe(event => {
@@ -37,15 +54,49 @@ export class MenuComponent implements OnInit, OnDestroy {
             case 'back':
                 this.osState.openApp('home');
                 break;
-            case 'down':
-                this.selectedIndex.update(i => (i + 1) % this.totalItems);
+            case 'left':
+                this.moveBy(-1);
+                break;
+            case 'right':
+                this.moveBy(1);
                 break;
             case 'up':
-                this.selectedIndex.update(i => (i + this.totalItems - 1) % this.totalItems);
+                this.moveRow(-1);
+                break;
+            case 'down':
+                this.moveRow(1);
                 break;
             case 'select':
-                console.log(`Opening item at index: ${this.selectedIndex()}`);
+                this.openSelected();
                 break;
+        }
+    }
+
+    /** Left / right: previous / next shortcut, wrapping around the whole grid. */
+    private moveBy(step: number) {
+        const total = this.apps.length;
+        this.selectedIndex.update(i => (i + step + total) % total);
+    }
+
+    /** Up / down: same column in the previous / next row, wrapping around. */
+    private moveRow(step: number) {
+        const total = this.apps.length;
+        const rows = Math.ceil(total / this.columns);
+
+        this.selectedIndex.update(i => {
+            const column = i % this.columns;
+            const row = (Math.floor(i / this.columns) + step + rows) % rows;
+            // The last row can be shorter than the others.
+            return Math.min(row * this.columns + column, total - 1);
+        });
+    }
+
+    private openSelected() {
+        const app = this.apps[this.selectedIndex()];
+        if (app.opens) {
+            this.osState.openApp(app.opens);
+        } else {
+            console.log(`${app.name} is not available yet.`);
         }
     }
 }

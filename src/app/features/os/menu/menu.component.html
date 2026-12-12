@@ -3,26 +3,13 @@
         <div class="title-area">
             <h2>Menu</h2>
         </div>
-        <div class="list-container">
-            <div class="app-list">
-                <div class="app-item i0 {{selectedIndex() === 0 ? 'selected' : ''}}">
-                    <img class="app-icon" src="assets/icons/organiser.png" />
-                    <span>Organiser</span>
+        <div class="app-grid">
+            @for (app of apps; track app.name; let i = $index) {
+                <div class="app-item" [class.selected]="selectedIndex() === i">
+                    <div class="app-icon">{{ app.name[0] }}</div>
+                    <span class="app-name">{{ app.name }}</span>
                 </div>
-                <div class="app-item i1 {{selectedIndex() === 1 ? 'selected' : ''}}">
-                    <div class="app-icon"></div>
-                    <span>App 2</span>
-                </div>
-                <div class="app-item i2 {{selectedIndex() === 2 ? 'selected' : ''}}">
-                    <div class="app-icon"></div>
-                    <span>App 3</span>
-                </div>
-                <div class="app-item i3 {{selectedIndex() === 3 ? 'selected' : ''}}">
-                    <div class="app-icon"></div>
-                    <span>App 4</span>
-                </div>
-            </div>
-            <div class="scroll-bar"></div>
+            }
         </div>
     </div>
     <app-nav-bar [option]="'Options'" [select]="'Select'" [back]="'Exit'"></app-nav-bar>
