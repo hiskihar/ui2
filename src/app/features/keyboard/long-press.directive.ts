@@ -1,5 +1,5 @@
 // src/app/components/keyboard/long-press.directive.ts
-import { Directive, Output, EventEmitter, HostListener, inject } from '@angular/core';
+import { Directive, Output, EventEmitter, HostListener, ElementRef, inject } from '@angular/core';
 import { AudioService } from '../../services/audio.service';
 
 @Directive({
@@ -8,6 +8,7 @@ import { AudioService } from '../../services/audio.service';
 })
 export class LongPressDirective {
     private audioService = inject(AudioService);
+    private host = inject<ElementRef<HTMLElement>>(ElementRef);
 
     @Output() shortPress = new EventEmitter<Event>();
     @Output() longPress = new EventEmitter<Event>();
@@ -33,6 +34,12 @@ export class LongPressDirective {
         this.longPressActive = false;
         this.extraLongPressActive = false;
 
+        // Enter doesn't trigger :active on a button, so mark the press ourselves
+        // for the pressed styles (they match both :active and .pressed).
+        if (event.type === 'keydown') {
+            this.host.nativeElement.classList.add('pressed');
+        }
+
         this.audioService.playKeyDown();
 
         this.longPressTimeout = setTimeout(() => {
@@ -49,21 +56,41 @@ export class LongPressDirective {
     @HostListener('mouseup', ['$event'])
     @HostListener('touchend', ['$event'])
     @HostListener('mouseleave', ['$event'])
+    @HostListener('blur', ['$event'])
     onRelease(event: Event) {
         if (!this.isPressed) return;
 
+        // A press that ends by the pointer leaving or the key losing focus is
+        // cancelled: it releases the key but doesn't count as a short press.
+        const cancelled = event.type === 'mouseleave' || event.type === 'blur';
+
         this.isPressed = false;
+        this.host.nativeElement.classList.remove('pressed');
         clearTimeout(this.longPressTimeout);
         clearTimeout(this.extraLongPressTimeout);
 
         this.audioService.playKeyUp();
 
-        if (!this.longPressActive && event.type !== 'mouseleave') {
+        if (!this.longPressActive && !cancelled) {
             this.shortPress.emit(event);
         }
 
         this.longPressActive = false;
         this.extraLongPressActive = false;
+    }
+
+    /** Enter presses the focused key: keydown = press, keyup = release. */
+    @HostListener('keydown.enter', ['$event'])
+    onEnterDown(event: Event) {
+        event.preventDefault(); // no synthetic click
+        if ((event as KeyboardEvent).repeat) return; // holding Enter fires repeated keydowns
+        this.onPress(event);
+    }
+
+    @HostListener('keyup.enter', ['$event'])
+    onEnterUp(event: Event) {
+        event.preventDefault();
+        this.onRelease(event);
     }
 
     @HostListener('click', ['$event'])

@@ -225,8 +225,8 @@ svg {
     }
 }
 
-.button-container.accept:has(> button:active), 
-.button-container.decline:has(> button:active) {
+.button-container.accept:has(> button:is(:active, .pressed)), 
+.button-container.decline:has(> button:is(:active, .pressed)) {
     & > .appearance {
         transform: translateY(#{$pixel});
         border-bottom-width: calc(1 * #{$pixel});
@@ -513,25 +513,25 @@ button {
 .special {
 
 
-    &:has(> .dpad-buttons > button.up:active) .dpad-appearance.outer {
+    &:has(> .dpad-buttons > button.up:is(:active, .pressed)) .dpad-appearance.outer {
         --up: 1;
         & > .inner {
             --up: 1;
         }
     }
-    &:has(> .dpad-buttons > button.down:active) .dpad-appearance.outer {
+    &:has(> .dpad-buttons > button.down:is(:active, .pressed)) .dpad-appearance.outer {
         --down: 1;
         & > .inner {
             --down: 1;
         }
     }
-    &:has(> .dpad-buttons > button.left:active) .dpad-appearance.outer {
+    &:has(> .dpad-buttons > button.left:is(:active, .pressed)) .dpad-appearance.outer {
         --left: 1;
         & > .inner {
             --left: 1;
         }
     }
-    &:has(> .dpad-buttons > button.right:active) .dpad-appearance.outer {
+    &:has(> .dpad-buttons > button.right:is(:active, .pressed)) .dpad-appearance.outer {
         --right: 1;
         & > .inner {
             --right: 1;
