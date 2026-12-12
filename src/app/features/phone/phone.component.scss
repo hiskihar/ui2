@@ -52,8 +52,8 @@
         dp($shell-radius-top) dp($shell-radius-top) var(--r-bottom-y) var(--r-bottom-y);
     box-shadow: 
         0 dp(30) dp(60) rgba(0, 0, 0, 0.2),
-        inset 0 4px 2px -2px #555,
-        inset 0 4px 1px 0px #bbb,
-        inset 0 2px 3px 2px #777,
-        inset 0 0px 8px 12px #222;
+        inset 0 dp(4) dp(2) dp(-2) #555,
+        inset 0 dp(4) dp(1) dp( 0) #bbb,
+        inset 0 dp(2) dp(3) dp( 2) #777,
+        inset 0 dp(0) dp(8) dp(12) #222;
 }

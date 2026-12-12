@@ -68,8 +68,8 @@ svg {
         var(--r-top) var(--r-top) var(--r-bottom-y) var(--r-bottom-y);
 
     box-shadow: 
-        0 1px 2px 0 #bbb,
-        0 -1px 1px 0 #888;
+        0 dp(1) dp(2) 0 #bbb,
+        0 dp(-1) dp(1) 0 #888;
 }
 
 .special {
@@ -203,7 +203,7 @@ svg {
         border: $hairline solid #333;
         border-bottom-width: calc(2 * #{$hairline});
         box-shadow: 
-            inset 0 0.25px 1px 0.25px #ddd,
+            inset 0 dp(0.25) dp(1) dp(0.25) #ddd,
             0 dp(2) dp(5) 0 #444;
 
     }
@@ -264,7 +264,19 @@ button {
 }
 
 .button-container.number > .appearance {
-    background: linear-gradient(177deg, #666, #444, #555);
+    background: #555;
+    box-shadow: 
+        inset dp(4) dp(10) dp(8) dp(-6) #777,
+        inset dp(-6) dp(-12) dp(8) dp(-6) #444;
+}
+
+.button-container.number.star > .appearance,
+.button-container.number.zero > .appearance,
+.button-container.number.hash > .appearance {
+    background: #555;
+    box-shadow: 
+        inset dp(4) dp(10) dp(8) dp(-6) #777,
+        inset dp(-6) dp(-20) dp(14) dp(-6) #333;
 }
 
 .option  { grid-area: option;  }
@@ -338,7 +350,7 @@ button {
     padding: calc(2 * #{$hairline});
     box-sizing: border-box;
 
-    box-shadow: 0 -1px 2px 1px #fffa;
+    box-shadow: 0 dp(-1) dp(2) dp(1) #fffa;
 
     transition: --up 50ms ease-out, --down 50ms ease-out, --left 50ms ease-out, --right 50ms ease-out;
     background: 
@@ -404,7 +416,7 @@ button {
         border-radius: 28%;
         box-shadow: 
             0 0 dp(5) dp(2.5) #999,
-            inset 0 0.5px 1px 0.5px #fff4;
+            inset 0 dp(0.5) dp(1) dp(0.5) #fff4;
     }
 }
 
