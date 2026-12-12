@@ -1,10 +1,12 @@
 import { Injectable, PLATFORM_ID, effect, inject, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
+import { DEFAULT_THEME, ThemeId, isThemeId } from '../models/theme.models';
 
 const STORAGE_KEY = 'dumbphone.settings';
 
 interface StoredSettings {
     darkMode: boolean;
+    theme: ThemeId;
 }
 
 /**
@@ -19,8 +21,15 @@ export class SettingsService {
     private readonly _darkMode = signal(this.load().darkMode);
     readonly darkMode = this._darkMode.asReadonly();
 
+    private readonly _theme = signal<ThemeId>(this.load().theme);
+    readonly theme = this._theme.asReadonly();
+
     constructor() {
-        effect(() => this.save({ darkMode: this._darkMode() }));
+        effect(() => this.save({ darkMode: this._darkMode(), theme: this._theme() }));
+    }
+
+    setTheme(theme: ThemeId) {
+        this._theme.set(theme);
     }
 
     toggleDarkMode() {
@@ -28,12 +37,15 @@ export class SettingsService {
     }
 
     private load(): StoredSettings {
-        const defaults: StoredSettings = { darkMode: false };
+        const defaults: StoredSettings = { darkMode: false, theme: DEFAULT_THEME };
         if (!this.isBrowser) return defaults;
 
         try {
             const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}');
-            return { darkMode: stored.darkMode === true };
+            return {
+                darkMode: stored.darkMode === true,
+                theme: isThemeId(stored.theme) ? stored.theme : DEFAULT_THEME,
+            };
         } catch {
             return defaults; // unreadable or storage unavailable
         }

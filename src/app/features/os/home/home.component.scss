@@ -13,6 +13,11 @@
     background-position: center;
 }
 
+// Each theme brings its own wallpaper (`.theme-<id>` is set on the OS screen).
+:host-context(.theme-lavender) .app-container {
+    background-image: url('../lavender.jpg');
+}
+
 .home {
     width: 100%;
     flex: 1 1 0;

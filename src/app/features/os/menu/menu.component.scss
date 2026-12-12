@@ -30,7 +30,7 @@
     border-radius: dp(5);
 
     &.selected {
-        background: linear-gradient(to bottom, #7ce467, #6ccf58);
+        background: linear-gradient(to bottom, var(--os-select-from), var(--os-select-to));
         color: #000;
     }
 }

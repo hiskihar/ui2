@@ -19,7 +19,7 @@
     background-color: #000;
     corner-shape: $corner-shape;
     border-radius: dp($inner-radius-top);
-    box-shadow: 0 dp(1) dp(2) 0 #bbb;
+    box-shadow: 0 dp(1) dp(2) 0 #ddd;
 }
 
 .os {
@@ -35,6 +35,14 @@
     --os-fg: #000;
     --os-track: #bbb;
     --os-thumb: #777;
+    // Selected row / menu cell gradient (themes override these).
+    --os-select-from: #7ce467;
+    --os-select-to: #6ccf58;
+
+    &.theme-lavender {
+        --os-select-from: #cdbcf2;
+        --os-select-to: #a58be0;
+    }
 
     &.dark {
         --os-bg: #14181c;

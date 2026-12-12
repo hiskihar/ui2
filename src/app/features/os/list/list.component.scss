@@ -29,7 +29,7 @@ $row-height: dpx(42);
     border-radius: 0 dp(5) dp(5) 0;
 
     &.selected {
-        background: linear-gradient(to bottom, #7ce467, #6ccf58);
+        background: linear-gradient(to bottom, var(--os-select-from), var(--os-select-to));
         color: #000; // stays readable on the green in the dark theme too
     }
 }

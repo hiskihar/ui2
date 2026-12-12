@@ -1,6 +1,6 @@
 import { Injectable, signal } from '@angular/core';
 
-export type AppState = 'home' | 'menu' | 'settings' | 'contacts' | 'shutdown';
+export type AppState = 'home' | 'menu' | 'settings' | 'themes' | 'contacts' | 'shutdown';
 
 @Injectable({
     providedIn: 'root'

@@ -7,13 +7,14 @@ import { HomeComponent } from './home/home.component';
 import { MenuComponent } from './menu/menu.component';
 import { ContactsComponent } from './contacts/contacts.component';
 import { SettingsComponent } from './settings/settings.component';
+import { ThemesComponent } from './themes/themes.component';
 import { SettingsService } from '../../services/settings.service';
 
 @Component({
 	selector: 'app-os',
 	templateUrl: './os.component.html',
 	styleUrls: ['./os.component.scss'],
-	imports: [HomeComponent, MenuComponent, ContactsComponent, SettingsComponent],
+	imports: [HomeComponent, MenuComponent, ContactsComponent, SettingsComponent, ThemesComponent],
 })
 export class OsComponent implements OnInit, OnDestroy {
 

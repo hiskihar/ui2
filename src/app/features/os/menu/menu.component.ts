@@ -28,6 +28,7 @@ export class MenuComponent implements OnInit, OnDestroy {
 
     readonly apps: MenuApp[] = [
         { name: 'Settings', opens: 'settings' },
+        { name: 'Themes', opens: 'themes' },
         { name: 'Contacts', opens: 'contacts' },
         { name: 'Gallery' },
         { name: 'Messages' },
