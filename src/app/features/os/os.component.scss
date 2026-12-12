@@ -1,10 +1,11 @@
 @use 'sizing' as *;
+@use 'keyboard-layout' as *;
 
 :host {
     display: block;
     width: 100%;
-    height: 100%;
-    overflow: hidden;
+    flex: 1 1 0; // the screen takes whatever height the keyboard leaves
+    min-height: 0;
 }
 
 .screen {
@@ -12,17 +13,22 @@
     width: 100%;
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start; // the view is placed by a whole-pixel margin below
     justify-content: end;
     user-select: none;
     background-color: #000;
+    corner-shape: $corner-shape;
     border-radius: dp($inner-radius-top);
+    box-shadow: 0 1px 2px 0 #bbb;
 }
 
 .os {
-    width: dp(180);
-    height: dp(240);
-    margin-bottom: dp(20);
+    width: dpx(180);
+    height: dpx(240);
+    margin-bottom: dpx(20);
+    // Centred on a whole physical pixel (flex centring can land on a half pixel).
+    margin-left: #{px-floor(calc((100% - #{dpx(180)}) / 2))};
+    font-size: dp(10); // default text size for every app on the screen
     display: flex;
     flex-direction: column;
     
@@ -31,7 +37,7 @@
 }
 
 .status-bar {
-    height: dp(20);
+    height: dpx(20);
     flex: 0 0 auto; 
     background-color: #222;
     color: #fff;
@@ -53,22 +59,23 @@
     display: flex;
     flex-direction: row;
     align-items: flex-end;
-    height: dp(10);
+    height: dpx(10);
 }
 
 .connection-bar {
     // Bar and the gap after it are both borders, so each snaps to whole
     // physical pixels and every bar renders with the same width and spacing
-    // at any display scaling (see _sizing.scss).
+    // at any display scaling. The gap is $pixel (2 physical pixels at 200 %),
+    // like the bar's own 2px (see _sizing.scss).
     box-sizing: content-box;
     width: 0;
     border-left: 2px solid #555;
-    border-right: $hairline solid transparent;
+    border-right: $pixel solid transparent;
 
-    &:nth-child(1) { height: dp(4);  }
-    &:nth-child(2) { height: dp(6);  }
-    &:nth-child(3) { height: dp(8);  }
-    &:nth-child(4) { height: dp(10); }
+    &:nth-child(1) { height: dpx(4);  }
+    &:nth-child(2) { height: dpx(6);  }
+    &:nth-child(3) { height: dpx(8);  }
+    &:nth-child(4) { height: dpx(10); }
 
     &.active {
         border-left-color: #fff;
@@ -87,8 +94,8 @@
     .battery {
         position: relative;
         box-sizing: border-box;
-        height: dp(10);
-        width:  dp(14);
+        height: dpx(10);
+        width:  dpx(14);
         display: flex;
         align-items: center;
         border: 1px solid #fff;
@@ -96,29 +103,30 @@
 
         .juice {
             // The gap between outline and fill is a border in the bar's colour,
-            // not a margin, so it stays exactly 1 physical pixel.
+            // not a margin, so it snaps to whole physical pixels and matches
+            // the battery outline's weight.
             box-sizing: border-box;
             width: 100%;
             height: 100%;
-            border: $hairline solid #222;
+            border: $pixel solid #222;
             background-color: #fff;
             background-clip: padding-box;
         }
     }
 
     .terminal {
-        height: dp(10);
+        height: dpx(10);
         display: flex;
         flex-direction: column;
         justify-content: space-between;
 
-        width: 2px;
+        width: #{px-floor(2px)};
         & > div {
-            width: 2px;
+            width: #{px-floor(2px)};
             box-sizing: border-box;
         }
 
-        ---ends-height: round(down, 40%, 1px);
+        ---ends-height: #{px-floor(40%)};
 
         .top {
             border-left: solid 1px #fff;

@@ -1,0 +1,44 @@
+@use 'sizing' as *;
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Keyboard geometry, shared by the shell and the keyboard
+//
+// The shell's bottom corners hug the keyboard, which hugs the bottom corner
+// keys (* and #), so the shell needs to know how big those keys are. The grid
+// maths therefore lives here and is included once, on .shell; everything below
+// it just reads the custom properties.
+//
+// All lengths are whole physical pixels (see _sizing.scss).
+// ─────────────────────────────────────────────────────────────────────────────
+
+/// Corner shape shared by every rounded part that hugs another
+/// (shell, keyboard, soft-key block, screen, * and # keys).
+$corner-shape: superellipse(1.5);
+
+@mixin keyboard-layout {
+    // Outer size of the keyboard: the shell's content box.
+    --kb-w: calc(var(--phone-width) - 2 * #{dpx($shell-padding)});
+    --kb-h: #{dpx(244)};
+
+    // Inside the keyboard's one-physical-pixel frame.
+    --inner-w: calc(var(--kb-w) - 2 * #{$hairline});
+    --inner-h: calc(var(--kb-h) - 2 * #{$hairline});
+
+    // Top block (soft keys + d-pad) gets 3/8 of the height, the numbers the rest.
+    --special-h: #{px-floor(calc(var(--inner-h) * 3 / 8))};
+    // The three number rows are equal; the bottom row (* 0 #) takes the remainder.
+    --row-h: #{px-floor(calc((var(--inner-h) - var(--special-h)) * 3.5 / 15))};
+    --row-last: calc(var(--inner-h) - var(--special-h) - 3 * var(--row-h));
+
+    // Soft-key block: side columns are equal; the middle one takes the remainder.
+    --col-side: #{px-floor(calc(var(--inner-w) / 3))};
+    --col-mid: calc(var(--inner-w) - 2 * var(--col-side));
+    // The d-pad is a square of whole pixels, a multiple of 4 so its 1 : 2 : 1
+    // grid divides without a remainder.
+    --dpad: round(down, calc(min(var(--col-mid), var(--special-h)) + var(--px) * 0.02), calc(4 * var(--px)));
+
+    // Number keys: the two separators are part of the tracks, so the *visible*
+    // key areas are what has to be equal. Each side key is --key-side wide; the
+    // middle key takes whatever is left after both side keys and both lines.
+    --key-side: #{px-floor(calc((var(--inner-w) - 2 * #{$hairline}) / 3))};
+}

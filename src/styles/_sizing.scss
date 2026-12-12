@@ -14,13 +14,17 @@
 //   • Geometry that should scale with the phone → dp(n)
 //   • Anything that must be exactly N device pixels (lines, pixel-art bars,
 //     the gap between them) → a *border* of N px (see below)
-//   • Typography inside a component → em, relative to the inherited font-size
+//   • Font sizes → dp(n) as well, so text scales with the phone and nothing
+//     depends on an inherited font-size or the browser's rem
 //
 // Hairlines and fractional display scaling (125 %, 150 %, …)
 //   A CSS px is not a device pixel: at 125 % it is 1.25 device pixels, and CSS
 //   has no unit for a device pixel, so floor()/round(…, 1px) can't help, since
 //   they round in CSS px before the browser multiplies by 1.25.
-//   Browsers do snap *border widths* to whole device pixels (1px → 1 device
+//   The reliable fix is to know the size of a device pixel: PhoneComponent
+//   publishes it as --px (= 1 / devicePixelRatio), and px-floor()/dpx() round
+//   to *that*, which CSS round() does exactly.
+//   Browsers also snap *border widths* to whole device pixels (1px → 1 device
 //   pixel at 125 %), but a 1px `gap`, `padding` or margin is just the distance
 //   between two boxes that are rounded independently, so it renders as 1 or 2
 //   device pixels depending on where it lands. So: draw lines as borders
@@ -31,8 +35,16 @@
 //   surrounding colour with background-clip: padding-box.
 // ─────────────────────────────────────────────────────────────────────────────
 
-/// Width of a separator line. Always use it as a border width.
-$hairline: 1px;
+/// One *CSS* pixel as a border width. Browsers snap border widths to whole
+/// physical pixels, so this is 1px at 100 %, 2px at 200 % and floors on
+/// fractional scales (125 % → 1px). Use it for pixel-art details whose line
+/// weight should grow with integer display scaling (signal-bar gaps, the gap
+/// inside the battery); use $hairline for lines that must stay one physical pixel.
+$pixel: 1px;
+
+/// Width of a separator line: exactly one physical pixel at any display scaling.
+/// (--px is set from devicePixelRatio by PhoneComponent.)
+$hairline: var(--px);
 $hairline-color: #222;
 
 /// Design canvas. The phone keeps this aspect ratio at every size.
@@ -48,16 +60,36 @@ $phone-max-width: 264px;
     @return calc($n * var(--dp));
 }
 
+/// A design-pixel value rounded to the nearest whole *physical* pixel.
+/// Use for sizes that contain pixel-snapped layouts (shell padding, keyboard
+/// height): CSS can't round to physical pixels on its own, so this rounds to
+/// the --px length instead of 1px (which is 1.25 physical pixels at 125 %).
+@function dpx($n) {
+    @return round(nearest, calc($n * var(--dp)), var(--px));
+}
+
+/// Rounds any length down to whole physical pixels.
+/// The bias is 2 % of a pixel: lengths that are *exactly* N pixels (like the
+/// 264px cap at 125 %: 264 / 0.8 = 329.99999…) would otherwise floor to N - 1.
+@function px-floor($length) {
+    @return round(down, calc(#{$length} + var(--px) * 0.02), var(--px));
+}
+
+/// A length that is 100% of the parent minus an equal whole-pixel inset on
+/// both sides. Because the leftover is exactly twice the inset, centring the
+/// element never lands on a half pixel (a plain `width: 70%` can leave an odd
+/// number of pixels to split in two).
+@function px-inset($pct) {
+    @return calc(100% - 2 * #{px-floor($pct)});
+}
+
 // ── Shared shell geometry ────────────────────────────────────────────────────
 // The shell and the parts inside it use concentric corners:
 // inner radius = outer radius - the padding between them.
 
 $shell-padding: 10;
 
-$shell-radius-top: 30;
-$shell-radius-bottom-x: 71;
-$shell-radius-bottom-y: 51;
+$shell-radius-top: 40;
 
 $inner-radius-top: $shell-radius-top - $shell-padding;            // 20
-$inner-radius-bottom-x: $shell-radius-bottom-x - $shell-padding;  // 61
-$inner-radius-bottom-y: $shell-radius-bottom-y - $shell-padding;  // 41
+

@@ -12,6 +12,18 @@
     initial-value: 1px;
 }
 
+/*
+ * One physical (device) pixel as a CSS length: 1 / devicePixelRatio.
+ * Set by PhoneComponent; 1px until JS has run (SSR, first paint).
+ * Everything that must land on whole physical pixels rounds to this:
+ *   round(down, <length>, var(--px))
+ */
+@property --px {
+    syntax: '<length>';
+    inherits: true;
+    initial-value: 1px;
+}
+
 body {
     margin: 0;
     padding: 0;

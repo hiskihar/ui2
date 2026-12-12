@@ -1,9 +1,11 @@
 @use 'sizing' as *;
+@use 'keyboard-layout' as *;
 
 :host {
     display: block;
     width: 100%;
-    aspect-ratio: 1;
+    flex: none;
+    height: var(--kb-h);
     box-sizing: border-box;
     font-family: 'Nokia Sans S60 Regular', sans-serif;
     user-select: none;
@@ -40,7 +42,7 @@ svg {
 }
 
 .keyboard {
-    height: dp(244);
+    height: 100%;
     background-color: $hairline-color;
     // Frame and key separators are borders, not padding/gap: browsers snap
     // border widths to whole device pixels, gaps they don't (see _sizing.scss).
@@ -49,45 +51,55 @@ svg {
     box-sizing: border-box;
     font-size: dp(18);
     
+    // Track sizes come from the shared keyboard geometry set on .shell
+    // (styles/_keyboard-layout.scss).
     grid-template-columns: 1fr;
-    grid-template-rows: minmax(0, 3fr) minmax(0, 5fr);
+    grid-template-rows: var(--special-h) 1fr;
 
-    // Concentric with the shell; the extra hairline covers the frame border.
+    // Hugs the keys inside it: their radius plus the one-pixel frame. The
+    // bottom corners are the * and # keys' corners (the full key width and
+    // visible height) and the top ones are the soft-key block's.
     --r-top: calc(#{dp($inner-radius-top)} + #{$hairline});
-    --r-bottom-x: calc(#{dp($inner-radius-bottom-x)} + #{$hairline});
-    --r-bottom-y: calc(#{dp($inner-radius-bottom-y)} + #{$hairline});
+    --r-bottom-x: calc(var(--key-side) + #{$hairline});
+    --r-bottom-y: var(--row-last);
+    corner-shape: $corner-shape;
     border-radius:
         var(--r-top) var(--r-top) var(--r-bottom-x) var(--r-bottom-x) /
         var(--r-top) var(--r-top) var(--r-bottom-y) var(--r-bottom-y);
+
+    box-shadow: 
+        0 1px 2px 0 #bbb,
+        0 -1px 1px 0 #888;
 }
 
 .special {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: var(--col-side) minmax(0, 1fr) var(--col-side);
+    grid-template-rows: #{px-floor(calc(var(--special-h) / 2))} minmax(0, 1fr);
     grid-template-areas:
         "option dpad back"
         "accept dpad decline";
-    gap: 1px;
     height: 100%;
     background: #555;
+    corner-shape: $corner-shape;
     border-radius: dp($inner-radius-top) dp($inner-radius-top) 0 0;
 }
 
 .numbers {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-rows: repeat(3, minmax(0, 3.5fr)) minmax(0, 4.5fr);
+    // Left and middle tracks include the line to their right.
+    grid-template-columns: calc(var(--key-side) + #{$hairline}) minmax(0, 1fr) var(--key-side);
+    grid-template-rows: repeat(3, var(--row-h)) minmax(0, 1fr);
 
-    // Separators: every key draws the line above it (the top row's line is the
-    // one under the soft keys), and keys not in the left column the line to
-    // their left.
+    // Separators are borders, drawn inside the tracks: every key draws the line
+    // above it (the top row's is the one under the soft keys), and keys not in
+    // the right column the line to their right.
     & > .button-container {
         box-sizing: border-box;
         border-top: $hairline solid $hairline-color;
 
-        &:not(.left-col) {
-            border-left: $hairline solid $hairline-color;
+        &:not(.right-col) {
+            border-right: $hairline solid $hairline-color;
         }
     }
 }
@@ -162,23 +174,34 @@ svg {
 .option, .back {
     & > .visual {
         justify-self: center;
-        width: dp(58);
-        height: dp(21);
+        width: px-inset(14%);
+        height: dpx(21);
         border-radius: 999px;
-        margin-top: dp(15);
+        margin-top: dpx(15);
+    }
+
+    & > .appearance {
+        // The dash sits at a whole-pixel height (~58 % down the row) instead of
+        // being vertically centred, which can land on a half pixel.
+        align-items: flex-start;
+
+        & > .line-icon {
+            margin-top: #{px-floor(calc(var(--special-h) / 2 * 0.58))};
+        }
     }
 }
 
 .accept, .decline {
     & > .appearance {
         justify-self: center;
-        width: dp(52);
-        height: dp(17);
+        box-sizing: border-box;
+        width: px-inset(17.8%);
+        height: dpx(17);
         border-radius: 999px;
-        margin-top: dp(5);
+        margin-top: dpx(5);
         background: #555;
-        border: 1px solid #333;
-        border-bottom-width: 2px;
+        border: $hairline solid #333;
+        border-bottom-width: calc(2 * #{$hairline});
         box-shadow: 
             inset 0 0.25px 1px 0.25px #ddd,
             0 dp(2) dp(5) 0 #444;
@@ -187,10 +210,10 @@ svg {
 
     & > .visual {
         justify-self: center;
-        width: dp(66);
-        height: dp(30);
+        width: px-inset(9.1%);
+        height: dpx(30);
         border-radius: 999px;
-        margin-top: dp(0);
+        margin-top: 0;
     }
 
     &:is(.accept) > .appearance > .phone-icon {
@@ -202,10 +225,11 @@ svg {
 }
 
 .phone-icon {
-    border: 1px solid;
+    box-sizing: border-box;
+    border: $hairline solid;
     border-bottom: none;
-    width: 40%;
-    height: 30%;
+    width: px-inset(30%);
+    height: px-inset(35%);
     border-radius: 999px 999px 0 0;
 }
 
@@ -219,11 +243,9 @@ button {
 }
 
 .line-icon {
-    margin-top: 10%;
-    height: 100%;
     background-color: white;
-    width: dp(20);
-    height: 1px;
+    width: px-inset(37.5%);
+    height: $hairline;
 }
 
 .button-container {
@@ -255,14 +277,18 @@ button {
 .dpad-appearance.outer,
 .dpad-buttons {
     grid-area: dpad;
-    place-self: center;
+    // A whole-pixel square, placed by explicit whole-pixel offsets in the cell.
+    justify-self: start;
+    align-self: start;
+    width: var(--dpad);
+    height: var(--dpad);
+    margin-left: #{px-floor(calc((var(--col-mid) - var(--dpad)) / 2))};
+    margin-top: #{px-floor(calc((var(--special-h) - var(--dpad)) / 2))};
 }
 
 .dpad-buttons,
 .dpad-visuals {
     display: grid;
-    aspect-ratio: 1;
-    width: 100%;
     
     grid-template-columns: 1fr 2fr 1fr;
     grid-template-rows:    1fr 2fr 1fr;
@@ -283,14 +309,12 @@ button {
     --down:  0;
     --left:  0;
     --right: 0;
-    aspect-ratio: 1;
-    width: 100%;
     border-radius: 38%;
-    border: 1px solid #222;
+    border: $hairline solid #222;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: dp(5);
+    padding: dpx(5);
     box-sizing: border-box;
     background: linear-gradient(to bottom, #aaa, #777, #888);
     box-shadow:
@@ -304,14 +328,14 @@ button {
     --down:  0;
     --left:  0;
     --right: 0;
-    aspect-ratio: 1;
+    height: 100%;
     width: 100%;
     border-radius: 36%;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 2px;
+    padding: calc(2 * #{$hairline});
     box-sizing: border-box;
 
     box-shadow: 0 -1px 2px 1px #fffa;
@@ -373,10 +397,10 @@ button {
     ;
 
     .select-appearance {
-        width: 80%;
-        height: 80%;
+        width: px-inset(10%);
+        height: px-inset(10%);
         background: #555;
-        border: 1px solid #222;
+        border: $hairline solid #222;
         border-radius: 28%;
         box-shadow: 
             0 0 dp(5) dp(2.5) #999,
@@ -396,9 +420,12 @@ button {
 .alt { font-size: 0.75em; }
 
 .star {
-    border-bottom-left-radius: dp($inner-radius-bottom-x) dp($inner-radius-bottom-y);
-    
+    // The whole corner: 100 % of the key's width and height.
+    corner-shape: $corner-shape;
+    border-bottom-left-radius: 100% 100%;
+
     & > * {
+        corner-shape: inherit;
         border-radius: inherit;
     }
     
@@ -412,9 +439,11 @@ button {
 }
 
 .hash {
-    border-bottom-right-radius: dp($inner-radius-bottom-x) dp($inner-radius-bottom-y);
+    corner-shape: $corner-shape;
+    border-bottom-right-radius: 100% 100%;
 
     & > * {
+        corner-shape: inherit;
         border-radius: inherit;
     }
 
@@ -456,8 +485,8 @@ button {
 .button-container.accept:has(> button:active), 
 .button-container.decline:has(> button:active) {
     & > .appearance {
-        transform: translateY(1px);
-        border-bottom-width: 1px;
+        transform: translateY(#{$hairline});
+        border-bottom-width: $hairline;
     }
 }
 

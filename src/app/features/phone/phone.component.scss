@@ -1,16 +1,17 @@
 @use 'sizing' as *;
+@use 'keyboard-layout' as *;
 
 // The host fills the viewport and is a size container: the phone sizes itself
 // from the room the host gives it (100cqw / 100cqh), so the viewport padding
 // is defined once and not repeated in the sizing math.
 // A size container has no intrinsic size, so both dimensions must be explicit.
 :host {
-    display: grid;
-    place-items: center;
+    display: block;
     height: 100dvh;
     width: 100vw;
     background: #1a1a1a;
-    padding: 3dvh 3vw;
+    // Whole physical pixels, so the content box starts on a pixel edge.
+    padding: #{px-floor(3dvh)} #{px-floor(3vw)};
     box-sizing: border-box;
     overflow: hidden;
     container-type: size;
@@ -18,25 +19,41 @@
 
 .shell {
     // Largest 3/7 box that fits the host, capped at $phone-max-width.
-    --phone-width: min(#{$phone-max-width}, 100cqw, 100cqh * #{$design-width} / #{$design-height});
+    // Floored to whole physical pixels so the shell edge never straddles one.
+    --phone-width: #{px-floor(min(#{$phone-max-width}, 100cqw, calc(100cqh * #{$design-width} / #{$design-height})))};
     --dp: calc(var(--phone-width) / #{$design-width});
 
+    --phone-height: #{px-floor(calc(var(--phone-width) * #{$design-height} / #{$design-width}))};
+
+    @include keyboard-layout;
+
     width: var(--phone-width);
-    aspect-ratio: #{$design-width} / #{$design-height};
+    height: var(--phone-height);
+    // Centred on whole physical pixels (flex/grid centring can land on a
+    // half pixel, which makes every edge of the phone round differently).
+    margin-left: #{px-floor(calc((100cqw - var(--phone-width)) / 2))};
+    margin-top: #{px-floor(calc((100cqh - var(--phone-height)) / 2))};
     box-sizing: border-box;
 
     display: flex;
     flex-direction: column;
-    gap: dp($shell-padding);
-    padding: dp($shell-padding);
+    gap: dpx($shell-padding);
+    padding: dpx($shell-padding);
 
-    // Base type size for everything in the phone; components scale from it in em.
-    font-size: dp(10);
-
-    background: #333;
+    background: #444;
     overflow: hidden;
+    // The bottom corners hug the keyboard, which hugs the * and # keys: the
+    // keyboard's radius plus the shell padding plus the keyboard's frame.
+    --r-bottom-x: calc(var(--key-side) + #{$hairline} + #{dpx($shell-padding)});
+    --r-bottom-y: calc(var(--row-last) + #{dpx($shell-padding)});
+    corner-shape: $corner-shape;
     border-radius:
-        dp($shell-radius-top) dp($shell-radius-top) dp($shell-radius-bottom-x) dp($shell-radius-bottom-x) /
-        dp($shell-radius-top) dp($shell-radius-top) dp($shell-radius-bottom-y) dp($shell-radius-bottom-y);
-    box-shadow: 0 dp(30) dp(60) rgba(0, 0, 0, 0.2);
+        dp($shell-radius-top) dp($shell-radius-top) var(--r-bottom-x) var(--r-bottom-x) /
+        dp($shell-radius-top) dp($shell-radius-top) var(--r-bottom-y) var(--r-bottom-y);
+    box-shadow: 
+        0 dp(30) dp(60) rgba(0, 0, 0, 0.2),
+        inset 0 4px 2px -2px #555,
+        inset 0 4px 1px 0px #bbb,
+        inset 0 2px 3px 2px #777,
+        inset 0 0px 8px 12px #222;
 }

@@ -1,5 +1,7 @@
+@use 'sizing' as *;
+
 .nav-bar {
-    padding: 0.125em 0.25em 0.125em 0.25em;
+    padding: dp(1.25) dp(2.5) dp(1.25) dp(2.5);
     background: linear-gradient(180deg, transparent, #000c);
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -14,15 +16,15 @@
 
 .nav-label.option {
     justify-content: flex-start;
-    font-size: 1.5em;
+    font-size: dp(15);
 }
 
 .nav-label.select {
     justify-content: center;
-    font-size: 1.75em;
+    font-size: dp(17.5);
 }
 
 .nav-label.back {
     justify-content: flex-end;
-    font-size: 1.5em;
+    font-size: dp(15);
 }
