@@ -1,0 +1,21 @@
+<div class="list" [style.--rows]="visibleCount()">
+    <div class="rows">
+        <!-- The rows are fixed slots that show whichever items are in view, so
+             they're tracked by position: a scroll (or a wrap) then updates the
+             same row elements in place instead of rebuilding them. -->
+        @for (item of visibleItems(); track $index) {
+            <div class="row" [class.selected]="scrollOffset() + $index === selectedIndex()">
+                @if (item.icon) {
+                    <img class="icon" [src]="item.icon" alt="" />
+                }
+                <span class="title">{{ item.title }}</span>
+                @if (item.value) {
+                    <span class="value">{{ item.value }}</span>
+                }
+            </div>
+        }
+    </div>
+    <div class="scroll-bar" [style.--thumb-size]="thumb().size" [style.--thumb-start]="thumb().start">
+        <div class="thumb"></div>
+    </div>
+</div>

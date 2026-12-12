@@ -1,5 +1,5 @@
 <div class="screen">
-    <div class="os">
+    <div class="os" [class.dark]="settings.darkMode()">
         <div class="status-bar">
             <div class="connection">
                 @for (item of [].constructor(4); track $index) {
@@ -28,6 +28,8 @@
         <app-menu #menu></app-menu>
         } @else if (osState.activeApp() === 'contacts') {
         <app-contacts #contacts></app-contacts>
+        } @else if (osState.activeApp() === 'settings') {
+        <app-settings #settings></app-settings>
         }
     </div>
 </div>

@@ -29,6 +29,19 @@
     // Centred on a whole physical pixel (flex centring can land on a half pixel).
     margin-left: #{px-floor(calc((100% - #{dpx(180)}) / 2))};
     font-size: dp(10); // default text size for every app on the screen
+
+    // Theme for the apps on the screen (see styles/_app-screen.scss).
+    --os-bg: #fff;
+    --os-fg: #000;
+    --os-track: #bbb;
+    --os-thumb: #777;
+
+    &.dark {
+        --os-bg: #14181c;
+        --os-fg: #e8ecef;
+        --os-track: #2c3238;
+        --os-thumb: #8a949e;
+    }
     display: flex;
     flex-direction: column;
     

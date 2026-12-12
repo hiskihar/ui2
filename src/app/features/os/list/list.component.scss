@@ -1,0 +1,74 @@
+@use 'sizing' as *;
+
+:host {
+    display: block;
+}
+
+// The list is `--rows` rows tall whatever it holds, so the scroll bar track
+// keeps its size. Row heights are whole physical pixels (see _sizing.scss).
+$row-height: dpx(42);
+
+.list {
+    display: flex;
+    height: calc(var(--rows) * #{$row-height});
+}
+
+.rows {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin-right: dpx(5);
+}
+
+.row {
+    box-sizing: border-box;
+    height: $row-height;
+    display: flex;
+    align-items: center;
+    gap: dpx(5);
+    padding: 0 dpx(5);
+    border-radius: 0 dp(5) dp(5) 0;
+
+    &.selected {
+        background: linear-gradient(to bottom, #7ce467, #6ccf58);
+        color: #000; // stays readable on the green in the dark theme too
+    }
+}
+
+.icon {
+    flex: none;
+    width: dpx(30);
+    height: dpx(30);
+}
+
+.title {
+    min-width: 0;
+    font-size: dp(15);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.value {
+    flex: none;
+    margin-left: auto;
+    font-size: dp(13);
+}
+
+.scroll-bar {
+    position: relative;
+    flex: none;
+    width: dpx(5);
+    background-color: var(--os-track);
+    overflow: hidden;
+}
+
+// The thumb's size and position are fractions of the track, snapped to whole
+// physical pixels.
+.thumb {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: #{px-floor(calc(var(--thumb-start) * 100%))};
+    height: #{px-floor(calc(var(--thumb-size) * 100%))};
+    background-color: var(--os-thumb);
+}

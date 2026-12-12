@@ -1,27 +1,7 @@
 @use 'sizing' as *;
+@use 'app-screen' as *;
 
-:host {
-    display: flex;
-    flex-direction: column;
-    height: 100%; 
-    width: 100%;
-}
-
-.title-area {
-    padding: dp(2.5);
-
-    h2 {
-        font-size: dp(15);
-        margin: 0;
-        padding: 0;    
-    }
-}
-
-.app-container {
-    background-color: #fff;
-    display: flex;
-    flex-direction: column;
-}
+@include app-screen;
 
 .menu {
     width: 100%;
@@ -51,6 +31,7 @@
 
     &.selected {
         background: linear-gradient(to bottom, #7ce467, #6ccf58);
+        color: #000;
     }
 }
 

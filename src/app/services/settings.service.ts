@@ -1,0 +1,51 @@
+import { Injectable, PLATFORM_ID, effect, inject, signal } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+
+const STORAGE_KEY = 'dumbphone.settings';
+
+interface StoredSettings {
+    darkMode: boolean;
+}
+
+/**
+ * The phone's user settings. They're remembered between visits.
+ */
+@Injectable({
+    providedIn: 'root'
+})
+export class SettingsService {
+    private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+
+    private readonly _darkMode = signal(this.load().darkMode);
+    readonly darkMode = this._darkMode.asReadonly();
+
+    constructor() {
+        effect(() => this.save({ darkMode: this._darkMode() }));
+    }
+
+    toggleDarkMode() {
+        this._darkMode.update(on => !on);
+    }
+
+    private load(): StoredSettings {
+        const defaults: StoredSettings = { darkMode: false };
+        if (!this.isBrowser) return defaults;
+
+        try {
+            const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}');
+            return { darkMode: stored.darkMode === true };
+        } catch {
+            return defaults; // unreadable or storage unavailable
+        }
+    }
+
+    private save(settings: StoredSettings) {
+        if (!this.isBrowser) return;
+
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+        } catch {
+            // Storage full or blocked: the setting just won't persist.
+        }
+    }
+}
