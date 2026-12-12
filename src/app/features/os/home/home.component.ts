@@ -24,6 +24,10 @@ export class HomeComponent implements OnInit, OnDestroy {
             if (event.id === 'select' && !event.isLongPress) {
                 this.osState.openApp('menu');
             }
+
+            if (event.id === 'option' && !event.isLongPress) {
+                this.osState.openApp('contacts');
+            }
         });
     }
 

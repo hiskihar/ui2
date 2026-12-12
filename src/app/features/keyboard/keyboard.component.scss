@@ -96,45 +96,43 @@ svg {
 }
 
 
-// /* STANDARD BUTTONS: Hover (only if no focus) & Focus */
-// .keyboard:not(:has(button:focus-visible)) .button-container:has(> button:hover) > .visual,
-// .button-container:has(> button:focus-visible) > .visual {
-//     box-shadow: 
-//               0px 0px 4px  0px oklch(80.779% 0.10904 239.132),
-//               0px 0px 16px 0px oklch(67.325% 0.1765 254.146),
-//         inset 0px 0px 2px  0px oklch(81.134% 0.10683 239.183),
-//         inset 0px 0px 8px  0px oklch(67.325% 0.1765 254.146);
-// }
-
-// /* D-PAD: Hover (only if no focus) */
-// .keyboard:not(:has(button:focus-visible)) .special {
-//     &:has(> .dpad-buttons > button.up:hover) .dpad-visuals > .visual.up,
-//     &:has(> .dpad-buttons > button.left:hover) .dpad-visuals > .visual.left,
-//     &:has(> .dpad-buttons > button.select:hover) .dpad-visuals > .visual.select,
-//     &:has(> .dpad-buttons > button.right:hover) .dpad-visuals > .visual.right,
-//     &:has(> .dpad-buttons > button.down:hover) .dpad-visuals > .visual.down {
-//         box-shadow: 
-//                   0px 0px 4px  0px oklch(80.779% 0.10904 239.132),
-//                   0px 0px 16px 0px oklch(67.325% 0.1765 254.146),
-//             inset 0px 0px 2px  0px oklch(81.134% 0.10683 239.183),
-//             inset 0px 0px 8px  0px oklch(67.325% 0.1765 254.146);
-//     }
-// }
-
-// /* D-PAD: Focus */
-// .special {
-//     &:has(> .dpad-buttons > button.up:focus-visible) .dpad-visuals > .visual.up,
-//     &:has(> .dpad-buttons > button.left:focus-visible) .dpad-visuals > .visual.left,
-//     &:has(> .dpad-buttons > button.select:focus-visible) .dpad-visuals > .visual.select,
-//     &:has(> .dpad-buttons > button.right:focus-visible) .dpad-visuals > .visual.right,
-//     &:has(> .dpad-buttons > button.down:focus-visible) .dpad-visuals > .visual.down {
-//         box-shadow: 
-//                   0px 0px 4px  0px oklch(80.779% 0.10904 239.132),
-//                   0px 0px 16px 0px oklch(67.325% 0.1765 254.146),
-//             inset 0px 0px 2px  0px oklch(81.134% 0.10683 239.183),
-//             inset 0px 0px 8px  0px oklch(67.325% 0.1765 254.146);
-//     }
-// }
+/* STANDARD BUTTONS: Hover (only if no focus) & Focus */
+.keyboard:not(:has(button:focus-visible)) .button-container:has(> button:hover) > .visual,
+.button-container:has(> button:focus-visible) > .visual {
+    box-shadow: 
+              0px 0px 4px  0px oklch(80.779% 0.10904 239.132),
+              0px 0px 16px 0px oklch(67.325% 0.1765 254.146),
+        inset 0px 0px 2px  0px oklch(81.134% 0.10683 239.183),
+        inset 0px 0px 8px  0px oklch(67.325% 0.1765 254.146);
+}
+/* D-PAD: Hover (only if no focus) */
+.keyboard:not(:has(button:focus-visible)) .special {
+    &:has(> .dpad-buttons > button.up:hover) .dpad-visuals > .visual.up,
+    &:has(> .dpad-buttons > button.left:hover) .dpad-visuals > .visual.left,
+    &:has(> .dpad-buttons > button.select:hover) .dpad-visuals > .visual.select,
+    &:has(> .dpad-buttons > button.right:hover) .dpad-visuals > .visual.right,
+    &:has(> .dpad-buttons > button.down:hover) .dpad-visuals > .visual.down {
+        box-shadow: 
+                  0px 0px 4px  0px oklch(80.779% 0.10904 239.132),
+                  0px 0px 16px 0px oklch(67.325% 0.1765 254.146),
+            inset 0px 0px 2px  0px oklch(81.134% 0.10683 239.183),
+            inset 0px 0px 8px  0px oklch(67.325% 0.1765 254.146);
+    }
+}
+/* D-PAD: Focus */
+.special {
+    &:has(> .dpad-buttons > button.up:focus-visible) .dpad-visuals > .visual.up,
+    &:has(> .dpad-buttons > button.left:focus-visible) .dpad-visuals > .visual.left,
+    &:has(> .dpad-buttons > button.select:focus-visible) .dpad-visuals > .visual.select,
+    &:has(> .dpad-buttons > button.right:focus-visible) .dpad-visuals > .visual.right,
+    &:has(> .dpad-buttons > button.down:focus-visible) .dpad-visuals > .visual.down {
+        box-shadow: 
+                  0px 0px 4px  0px oklch(80.779% 0.10904 239.132),
+                  0px 0px 16px 0px oklch(67.325% 0.1765 254.146),
+            inset 0px 0px 2px  0px oklch(81.134% 0.10683 239.183),
+            inset 0px 0px 8px  0px oklch(67.325% 0.1765 254.146);
+    }
+}
 
 
 

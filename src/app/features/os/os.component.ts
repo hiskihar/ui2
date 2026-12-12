@@ -5,12 +5,13 @@ import { PhoneKey, KeyEvent } from '../../models/keypress.models';
 import { Subscription } from 'rxjs';
 import { HomeComponent } from './home/home.component';
 import { MenuComponent } from './menu/menu.component';
+import { ContactsComponent } from './contacts/contacts.component';
 
 @Component({
 	selector: 'app-os',
 	templateUrl: './os.component.html',
 	styleUrls: ['./os.component.scss'],
-	imports: [HomeComponent, MenuComponent],
+	imports: [HomeComponent, MenuComponent, ContactsComponent],
 })
 export class OsComponent implements OnInit, OnDestroy {
 
