@@ -46,11 +46,12 @@ svg {
     background-color: $hairline-color;
     // Frame and key separators are borders, not padding/gap: browsers snap
     // border widths to whole device pixels, gaps they don't (see _sizing.scss).
-    border: $hairline solid $hairline-color;
+    border: $pixel solid $hairline-color;
     display: grid;
     box-sizing: border-box;
     font-size: dp(18);
-    
+    background: #555;
+
     // Track sizes come from the shared keyboard geometry set on .shell
     // (styles/_keyboard-layout.scss).
     grid-template-columns: 1fr;
@@ -69,7 +70,8 @@ svg {
 
     box-shadow: 
         0 dp(1) dp(2) 0 #bbb,
-        0 dp(-1) dp(1) 0 #888;
+        0 dp(-1) dp(1) 0 #888,
+        inset 0 dp(-6) dp(24) 0 #222;
 }
 
 .special {
@@ -80,7 +82,6 @@ svg {
         "option dpad back"
         "accept dpad decline";
     height: 100%;
-    background: #555;
     corner-shape: $corner-shape;
     border-radius: dp($inner-radius-top) dp($inner-radius-top) 0 0;
 }
@@ -88,7 +89,7 @@ svg {
 .numbers {
     display: grid;
     // Left and middle tracks include the line to their right.
-    grid-template-columns: calc(var(--key-side) + #{$hairline}) minmax(0, 1fr) var(--key-side);
+    grid-template-columns: calc(var(--key-side) + #{$pixel}) minmax(0, 1fr) var(--key-side);
     grid-template-rows: repeat(3, var(--row-h)) minmax(0, 1fr);
 
     // Separators are borders, drawn inside the tracks: every key draws the line
@@ -96,10 +97,10 @@ svg {
     // the right column the line to their right.
     & > .button-container {
         box-sizing: border-box;
-        border-top: $hairline solid $hairline-color;
+        border-top: $pixel solid $hairline-color;
 
         &:not(.right-col) {
-            border-right: $hairline solid $hairline-color;
+            border-right: $pixel solid $hairline-color;
         }
     }
 }
@@ -200,10 +201,10 @@ svg {
         border-radius: 999px;
         margin-top: dpx(5);
         background: #555;
-        border: $hairline solid #333;
-        border-bottom-width: calc(2 * #{$hairline});
+        border: $pixel solid #333;
+        border-bottom-width: calc(2 * #{$pixel});
         box-shadow: 
-            inset 0 dp(0.25) dp(1) dp(0.25) #ddd,
+            inset 0 dp(0.25) dp(1) dp(0.25) #bbb,
             0 dp(2) dp(5) 0 #444;
 
     }
@@ -224,9 +225,18 @@ svg {
     }
 }
 
+.button-container.accept:has(> button:active), 
+.button-container.decline:has(> button:active) {
+    & > .appearance {
+        transform: translateY(#{$pixel});
+        border-bottom-width: calc(1 * #{$pixel});
+        height: dpx(16);
+    }
+}
+
 .phone-icon {
     box-sizing: border-box;
-    border: $hairline solid;
+    border: $pixel solid;
     border-bottom: none;
     width: px-inset(30%);
     height: px-inset(35%);
@@ -245,7 +255,7 @@ button {
 .line-icon {
     background-color: white;
     width: px-inset(37.5%);
-    height: $hairline;
+    height: $pixel;
 }
 
 .button-container {
@@ -264,10 +274,17 @@ button {
 }
 
 .button-container.number > .appearance {
-    background: #555;
+    box-shadow: 
+        inset 0 dp(1) dp(1) 0 #fff3,
+        inset 0 dp(-8) dp(12) dp(-4) #0004;
+}
+/*
+.button-container.number.center-col > .appearance {
+    
     box-shadow: 
         inset dp(4) dp(10) dp(8) dp(-6) #777,
         inset dp(-6) dp(-12) dp(8) dp(-6) #444;
+        
 }
 
 .button-container.number.star > .appearance,
@@ -277,7 +294,7 @@ button {
     box-shadow: 
         inset dp(4) dp(10) dp(8) dp(-6) #777,
         inset dp(-6) dp(-20) dp(14) dp(-6) #333;
-}
+}*/
 
 .option  { grid-area: option;  }
 .accept  { grid-area: accept;  }
@@ -322,7 +339,7 @@ button {
     --left:  0;
     --right: 0;
     border-radius: 38%;
-    border: $hairline solid #222;
+    border: $pixel solid #222;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -347,7 +364,7 @@ button {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: calc(2 * #{$hairline});
+    padding: calc(2 * #{$pixel});
     box-sizing: border-box;
 
     box-shadow: 0 dp(-1) dp(2) dp(1) #fffa;
@@ -412,7 +429,7 @@ button {
         width: px-inset(10%);
         height: px-inset(10%);
         background: #555;
-        border: $hairline solid #222;
+        border: $pixel solid #222;
         border-radius: 28%;
         box-shadow: 
             0 0 dp(5) dp(2.5) #999,
@@ -491,15 +508,6 @@ button {
 .visual.right,
 .visual.down { 
     border-radius: 20%;
-}
-
-
-.button-container.accept:has(> button:active), 
-.button-container.decline:has(> button:active) {
-    & > .appearance {
-        transform: translateY(#{$hairline});
-        border-bottom-width: $hairline;
-    }
 }
 
 .special {
