@@ -1,0 +1,63 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// Phone sizing system
+//
+// Everything inside the phone is authored in *design pixels* (dp) on a fixed
+// 264 × 616 canvas (3 / 7). At runtime `--dp` is the length of one design
+// pixel: the phone measures how much room it has, picks a width, and sets
+//
+//     --dp = phone width / 264
+//
+// `--dp` is a registered <length> (see styles.scss), so it is resolved to an
+// absolute value once, on .shell, and every descendant inherits that number.
+//
+// Rules of thumb
+//   • Geometry that should scale with the phone → dp(n)
+//   • Anything that must be exactly N device pixels (lines, pixel-art bars,
+//     the gap between them) → a *border* of N px (see below)
+//   • Typography inside a component → em, relative to the inherited font-size
+//
+// Hairlines and fractional display scaling (125 %, 150 %, …)
+//   A CSS px is not a device pixel: at 125 % it is 1.25 device pixels, and CSS
+//   has no unit for a device pixel, so floor()/round(…, 1px) can't help, since
+//   they round in CSS px before the browser multiplies by 1.25.
+//   Browsers do snap *border widths* to whole device pixels (1px → 1 device
+//   pixel at 125 %), but a 1px `gap`, `padding` or margin is just the distance
+//   between two boxes that are rounded independently, so it renders as 1 or 2
+//   device pixels depending on where it lands. So: draw lines as borders
+//   (or outlines), never as a background showing through a gap. For things
+//   with a gap between them (signal bars), give each a zero-width box with a
+//   coloured border-left and a transparent border-right as the gap; for a
+//   fill inset from an outline (battery), give the fill a border in the
+//   surrounding colour with background-clip: padding-box.
+// ─────────────────────────────────────────────────────────────────────────────
+
+/// Width of a separator line. Always use it as a border width.
+$hairline: 1px;
+$hairline-color: #222;
+
+/// Design canvas. The phone keeps this aspect ratio at every size.
+$design-width: 264;
+$design-height: 616;
+
+/// Largest on-screen width. At this size 1dp === 1px, so the phone is
+/// rendered pixel-for-pixel as designed.
+$phone-max-width: 264px;
+
+/// Scales a design-pixel value: dp(10) → calc(10 * var(--dp)).
+@function dp($n) {
+    @return calc($n * var(--dp));
+}
+
+// ── Shared shell geometry ────────────────────────────────────────────────────
+// The shell and the parts inside it use concentric corners:
+// inner radius = outer radius - the padding between them.
+
+$shell-padding: 10;
+
+$shell-radius-top: 30;
+$shell-radius-bottom-x: 71;
+$shell-radius-bottom-y: 51;
+
+$inner-radius-top: $shell-radius-top - $shell-padding;            // 20
+$inner-radius-bottom-x: $shell-radius-bottom-x - $shell-padding;  // 61
+$inner-radius-bottom-y: $shell-radius-bottom-y - $shell-padding;  // 41

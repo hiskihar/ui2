@@ -1,3 +1,5 @@
+@use 'sizing' as *;
+
 :host {
     display: block;
     width: 100%;
@@ -38,26 +40,25 @@ svg {
 }
 
 .keyboard {
-    height: calc(24*var(--u));
-    background-color: #222;
-    padding: 1px;
+    height: dp(244);
+    background-color: $hairline-color;
+    // Frame and key separators are borders, not padding/gap: browsers snap
+    // border widths to whole device pixels, gaps they don't (see _sizing.scss).
+    border: $hairline solid $hairline-color;
     display: grid;
-    gap: 1px;
     box-sizing: border-box;
-    font-size: calc(var(--u) * 1.75);
+    font-size: dp(18);
     
     grid-template-columns: 1fr;
     grid-template-rows: minmax(0, 3fr) minmax(0, 5fr);
 
+    // Concentric with the shell; the extra hairline covers the frame border.
+    --r-top: calc(#{dp($inner-radius-top)} + #{$hairline});
+    --r-bottom-x: calc(#{dp($inner-radius-bottom-x)} + #{$hairline});
+    --r-bottom-y: calc(#{dp($inner-radius-bottom-y)} + #{$hairline});
     border-radius:
-        calc(var(--u) * 2 + 1px) 
-        calc(var(--u) * 2 + 1px)
-        calc(var(--u) * 6 + 1px) 
-        calc(var(--u) * 6 + 1px) / 
-        calc(var(--u) * 2 + 1px) 
-        calc(var(--u) * 2 + 1px) 
-        calc(var(--u) * 4 + 1px) 
-        calc(var(--u) * 4 + 1px);
+        var(--r-top) var(--r-top) var(--r-bottom-x) var(--r-bottom-x) /
+        var(--r-top) var(--r-top) var(--r-bottom-y) var(--r-bottom-y);
 }
 
 .special {
@@ -70,14 +71,25 @@ svg {
     gap: 1px;
     height: 100%;
     background: #555;
-    border-radius: calc(var(--u) * 2) calc(var(--u) * 2) 0 0;
+    border-radius: dp($inner-radius-top) dp($inner-radius-top) 0 0;
 }
 
 .numbers {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     grid-template-rows: repeat(3, minmax(0, 3.5fr)) minmax(0, 4.5fr);
-    gap: 1px;
+
+    // Separators: every key draws the line above it (the top row's line is the
+    // one under the soft keys), and keys not in the left column the line to
+    // their left.
+    & > .button-container {
+        box-sizing: border-box;
+        border-top: $hairline solid $hairline-color;
+
+        &:not(.left-col) {
+            border-left: $hairline solid $hairline-color;
+        }
+    }
 }
 
 .visual {     
@@ -135,51 +147,50 @@ svg {
 }
 
 
-
 .option {
     & > button {
-        border-top-left-radius: calc(var(--p) * 20);
+        border-top-left-radius: dp(20);
     }
 }
 
 .back {
     & > button {
-        border-top-left-radius: calc(var(--p) * 20);
+        border-top-left-radius: dp(20);
     }
 }
 
 .option, .back {
     & > .visual {
         justify-self: center;
-        width: calc(var(--p) * 58);
-        height: calc(var(--p) * 21);
+        width: dp(58);
+        height: dp(21);
         border-radius: 999px;
-        margin-top: calc(var(--p) * 15);
+        margin-top: dp(15);
     }
 }
 
 .accept, .decline {
     & > .appearance {
         justify-self: center;
-        width: calc(var(--p) * 52);
-        height: calc(var(--p) * 17);
+        width: dp(52);
+        height: dp(17);
         border-radius: 999px;
-        margin-top: calc(var(--p) * 5);
+        margin-top: dp(5);
         background: #555;
         border: 1px solid #333;
         border-bottom-width: 2px;
         box-shadow: 
             inset 0 0.25px 1px 0.25px #ddd,
-            0 calc(var(--p) * 2) calc(var(--p) * 5) 0 #444;
+            0 dp(2) dp(5) 0 #444;
 
     }
 
     & > .visual {
         justify-self: center;
-        width: calc(var(--p) * 66);
-        height: calc(var(--p) * 30);
+        width: dp(66);
+        height: dp(30);
         border-radius: 999px;
-        margin-top: calc(var(--p) * 0);
+        margin-top: dp(0);
     }
 
     &:is(.accept) > .appearance > .phone-icon {
@@ -211,7 +222,7 @@ button {
     margin-top: 10%;
     height: 100%;
     background-color: white;
-    width: calc(2*var(--u));
+    width: dp(20);
     height: 1px;
 }
 
@@ -238,7 +249,6 @@ button {
 .accept  { grid-area: accept;  }
 .back    { grid-area: back;    }
 .decline { grid-area: decline; }
-
 
 
 .dpad-visuals,
@@ -280,12 +290,12 @@ button {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: calc(var(--u) * 0.5);
+    padding: dp(5);
     box-sizing: border-box;
     background: linear-gradient(to bottom, #aaa, #777, #888);
     box-shadow:
-        inset calc((2 * var(--left) - 2 * var(--right)) * var(--p)) calc((2 * var(--up) - 2 * var(--down)) * var(--p)) calc(3 * var(--p)) 0 #444c, 
-        inset 0 calc(var(--p) * -1) calc(var(--p) * 3) 0 #444;
+        inset calc((2 * var(--left) - 2 * var(--right)) * var(--dp)) calc((2 * var(--up) - 2 * var(--down)) * var(--dp)) dp(3) 0 #444c, 
+        inset 0 dp(-1) dp(3) 0 #444;
     transition: --up 50ms ease-out, --down 50ms ease-out, --left 50ms ease-out, --right 50ms ease-out;
 }
 
@@ -369,78 +379,16 @@ button {
         border: 1px solid #222;
         border-radius: 28%;
         box-shadow: 
-            0 0 calc(var(--u) * 0.5) calc(var(--u) * 0.25) #999,
+            0 0 dp(5) dp(2.5) #999,
             inset 0 0.5px 1px 0.5px #fff4;
     }
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 .key-content {
     display: flex;
     align-items: baseline;
-    gap: 0.35rem;
+    gap: dp(6);
 
     &.reverse { flex-direction: row-reverse; }
 }
@@ -448,14 +396,14 @@ button {
 .alt { font-size: 0.75em; }
 
 .star {
-    border-bottom-left-radius: calc(var(--u) * 6) calc(var(--u) * 4);
+    border-bottom-left-radius: dp($inner-radius-bottom-x) dp($inner-radius-bottom-y);
     
     & > * {
         border-radius: inherit;
     }
     
     & > .appearance {
-        span.num { font-size: calc(var(--u) * 2); }
+        span.num { font-size: dp(20); }
 
         & > .key-content {
             justify-content: end;
@@ -464,7 +412,7 @@ button {
 }
 
 .hash {
-    border-bottom-right-radius: calc(var(--u) * 6) calc(var(--u) * 4);
+    border-bottom-right-radius: dp($inner-radius-bottom-x) dp($inner-radius-bottom-y);
 
     & > * {
         border-radius: inherit;
@@ -473,7 +421,7 @@ button {
     & > .appearance {
         & > .key-content {
             justify-content: start;
-            padding-bottom: calc(0.25 * var(--u));
+            padding-bottom: dp(2.5);
         }
     }
 }
@@ -482,17 +430,17 @@ button {
     font-size: 1.5em;
     line-height: 0;
     text-align: center;
-    width: calc(var(--u) * 1.75);
-    padding-right: calc(0.25 * var(--u));
-    transform: translateY(calc(-0.4 * var(--u))); 
+    width: dp(18);
+    padding-right: dp(2.5);
+    transform: translateY(dp(-4));
 }
 
 .number > .appearance > .key-content {
-    width: calc(4.5 * var(--u));
+    width: dp(46);
 }
 
 .center-col {
-    .alt { width: calc(var(--u) * 2); }
+    .alt { width: dp(20); }
     .key-content { justify-content: center; }
 }
 
@@ -503,7 +451,6 @@ button {
 .visual.down { 
     border-radius: 20%;
 }
-
 
 
 .button-container.accept:has(> button:active), 

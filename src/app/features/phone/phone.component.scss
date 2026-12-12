@@ -1,58 +1,42 @@
+@use 'sizing' as *;
+
+// The host fills the viewport and is a size container: the phone sizes itself
+// from the room the host gives it (100cqw / 100cqh), so the viewport padding
+// is defined once and not repeated in the sizing math.
+// A size container has no intrinsic size, so both dimensions must be explicit.
 :host {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: grid;
+    place-items: center;
     height: 100dvh;
     width: 100vw;
     background: #1a1a1a;
-    padding: 3dvh 3vw; 
+    padding: 3dvh 3vw;
     box-sizing: border-box;
     overflow: hidden;
-
-    --max-available-w: calc(100vw - 6vw);
-    
-    --max-height-limited-w: calc((100dvh - 6dvh) * 3 / 7);
-
-    --phone-width: min(264px, var(--max-available-w), var(--max-height-limited-w));
-    
-    --phone-height: calc(var(--phone-width) * 616/264);
-    
-    --u: calc(var(--phone-width) / 26);
-    --p: calc(var(--phone-width) / 264);
+    container-type: size;
 }
 
 .shell {
-    display: flex;
-    flex-direction: column;
-    background: #333;
-    gap: calc(10 * var(--p));
+    // Largest 3/7 box that fits the host, capped at $phone-max-width.
+    --phone-width: min(#{$phone-max-width}, 100cqw, 100cqh * #{$design-width} / #{$design-height});
+    --dp: calc(var(--phone-width) / #{$design-width});
 
     width: var(--phone-width);
-    height: var(--phone-height);
-    aspect-ratio: 3 / 7;
-
-    padding: calc(10*var(--p));
+    aspect-ratio: #{$design-width} / #{$design-height};
     box-sizing: border-box;
-    border-radius: 
-        calc(var(--u) * 3) 
-        calc(var(--u) * 3) 
-        calc(var(--u) * 6) 
-        calc(var(--u) * 6) /
-        calc(var(--u) * 3)
-        calc(var(--u) * 3)
-        calc(var(--u) * 5)
-        calc(var(--u) * 3)
-        ;
-    
-    box-shadow: 0 
-                calc(var(--u) * 3) 
-                calc(var(--u) * 6) 
-                rgba(0,0,0,0.2);
-    
 
+    display: flex;
+    flex-direction: column;
+    gap: dp($shell-padding);
+    padding: dp($shell-padding);
+
+    // Base type size for everything in the phone; components scale from it in em.
+    font-size: dp(10);
+
+    background: #333;
     overflow: hidden;
-
-    border-bottom-left-radius: calc(var(--u) * 7) calc(var(--u) * 5);
-    border-bottom-right-radius: calc(var(--u) * 7) calc(var(--u) * 5);
-
+    border-radius:
+        dp($shell-radius-top) dp($shell-radius-top) dp($shell-radius-bottom-x) dp($shell-radius-bottom-x) /
+        dp($shell-radius-top) dp($shell-radius-top) dp($shell-radius-bottom-y) dp($shell-radius-bottom-y);
+    box-shadow: 0 dp(30) dp(60) rgba(0, 0, 0, 0.2);
 }

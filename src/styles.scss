@@ -1,4 +1,17 @@
 /* You can add global styles to this file, and also import other style files */
+
+/*
+ * One design pixel of the phone (see styles/_sizing.scss).
+ * Registered as a <length> so it is computed once where it is set (.shell)
+ * and inherited as an absolute value, instead of being re-evaluated
+ * in every element that uses it.
+ */
+@property --dp {
+    syntax: '<length>';
+    inherits: true;
+    initial-value: 1px;
+}
+
 body {
     margin: 0;
     padding: 0;

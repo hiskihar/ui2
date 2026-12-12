@@ -1,9 +1,10 @@
+@use 'sizing' as *;
+
 :host {
     display: block;
     width: 100%;
     height: 100%;
     overflow: hidden;
-    font-size: calc(var(--u) * 1);
 }
 
 .screen {
@@ -15,13 +16,13 @@
     justify-content: end;
     user-select: none;
     background-color: #000;
-    border-radius: calc(2 * var(--u));
+    border-radius: dp($inner-radius-top);
 }
 
 .os {
-    width: calc(var(--p)*180);
-    height: calc(var(--p)*240);
-    margin-bottom: calc(var(--u)*2);
+    width: dp(180);
+    height: dp(240);
+    margin-bottom: dp(20);
     display: flex;
     flex-direction: column;
     
@@ -30,7 +31,7 @@
 }
 
 .status-bar {
-    height: calc(var(--p) * 20);
+    height: dp(20);
     flex: 0 0 auto; 
     background-color: #222;
     color: #fff;
@@ -38,12 +39,12 @@
     align-items: center;
     
     justify-content: flex-start;
-    gap: calc(var(--p) * 4);
-    padding: 0 calc(var(--p) * 4);
+    gap: dp(4);
+    padding: 0 dp(4);
 
     span {
         margin-left: auto;
-        font-size: calc(var(--p) * 14);
+        font-size: dp(14);
         line-height: 1;
     }
 }
@@ -52,23 +53,25 @@
     display: flex;
     flex-direction: row;
     align-items: flex-end;
-    gap: round(up, calc(var(--p) * 1.1), 1px);
-    height: calc(var(--p) * 10);
-    margin: 0 1px;
+    height: dp(10);
 }
 
 .connection-bar {
-    display: inline-block;
-    background-color: #555;
-    width: round(up, calc(var(--p) * 2), 1px);
+    // Bar and the gap after it are both borders, so each snaps to whole
+    // physical pixels and every bar renders with the same width and spacing
+    // at any display scaling (see _sizing.scss).
+    box-sizing: content-box;
+    width: 0;
+    border-left: 2px solid #555;
+    border-right: $hairline solid transparent;
 
-    &:nth-child(1) { height: calc(var(--p) * 4);  }
-    &:nth-child(2) { height: calc(var(--p) * 6);  }
-    &:nth-child(3) { height: calc(var(--p) * 8);  }
-    &:nth-child(4) { height: calc(var(--p) * 10); }
+    &:nth-child(1) { height: dp(4);  }
+    &:nth-child(2) { height: dp(6);  }
+    &:nth-child(3) { height: dp(8);  }
+    &:nth-child(4) { height: dp(10); }
 
     &.active {
-        background-color: #fff;
+        border-left-color: #fff;
     }
 }
 
@@ -84,23 +87,27 @@
     .battery {
         position: relative;
         box-sizing: border-box;
-        height: calc(var(--p) * 10);
-        width:  calc(var(--p) * 14);
+        height: dp(10);
+        width:  dp(14);
         display: flex;
         align-items: center;
         border: 1px solid #fff;
         border-right: none;
 
         .juice {
-            margin: 1px;
-            width: calc(100% - 2px);
-            height: calc(100% - 2px);
+            // The gap between outline and fill is a border in the bar's colour,
+            // not a margin, so it stays exactly 1 physical pixel.
+            box-sizing: border-box;
+            width: 100%;
+            height: 100%;
+            border: $hairline solid #222;
             background-color: #fff;
+            background-clip: padding-box;
         }
     }
 
     .terminal {
-        height: calc(var(--p) * 10);
+        height: dp(10);
         display: flex;
         flex-direction: column;
         justify-content: space-between;
