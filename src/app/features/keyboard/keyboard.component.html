@@ -6,7 +6,7 @@
             <div class="appearance">
                 <div class="line-icon"></div>
             </div>
-            <button appLongPress (shortPress)="onShortPress('option')" (longPress)="onLongPress('option')"></button>
+            <button appLongPress="option" (shortPress)="onShortPress('option')" (longPress)="onLongPress('option')"></button>
         </div>
 
         <div class="button-container accept">
@@ -14,7 +14,7 @@
             <div class="appearance">
                 <div class="phone-icon"></div>
             </div>
-            <button appLongPress (shortPress)="onShortPress('accept')" (longPress)="onLongPress('accept')"></button>
+            <button appLongPress="accept" (shortPress)="onShortPress('accept')" (longPress)="onLongPress('accept')"></button>
         </div>
 
         <div class="dpad-visuals">
@@ -32,11 +32,11 @@
         </div>
 
         <div class="dpad-buttons">
-            <button class="dpad-key up"     appLongPress (shortPress)="onShortPress('up')"     (longPress)="onLongPress('up')"    ></button>
-            <button class="dpad-key left"   appLongPress (shortPress)="onShortPress('left')"   (longPress)="onLongPress('left')"  ></button>
-            <button class="dpad-key select" appLongPress (shortPress)="onShortPress('select')" (longPress)="onLongPress('select')"></button>
-            <button class="dpad-key right"  appLongPress (shortPress)="onShortPress('right')"  (longPress)="onLongPress('right')" ></button>
-            <button class="dpad-key down"   appLongPress (shortPress)="onShortPress('down')"   (longPress)="onLongPress('down')"  ></button>
+            <button class="dpad-key up"     appLongPress="up" (shortPress)="onShortPress('up')"     (longPress)="onLongPress('up')"    ></button>
+            <button class="dpad-key left"   appLongPress="left" (shortPress)="onShortPress('left')"   (longPress)="onLongPress('left')"  ></button>
+            <button class="dpad-key select" appLongPress="select" (shortPress)="onShortPress('select')" (longPress)="onLongPress('select')"></button>
+            <button class="dpad-key right"  appLongPress="right" (shortPress)="onShortPress('right')"  (longPress)="onLongPress('right')" ></button>
+            <button class="dpad-key down"   appLongPress="down" (shortPress)="onShortPress('down')"   (longPress)="onLongPress('down')"  ></button>
         </div>
 
         <div class="button-container back">
@@ -44,7 +44,7 @@
             <div class="appearance">
                 <div class="line-icon"></div>
             </div>
-            <button appLongPress (shortPress)="onShortPress('back')" (longPress)="onLongPress('back')"></button>
+            <button appLongPress="back" (shortPress)="onShortPress('back')" (longPress)="onLongPress('back')"></button>
         </div>
 
         <div class="button-container decline">
@@ -52,7 +52,7 @@
             <div class="appearance">
                 <div class="phone-icon"></div>
             </div>
-            <button appLongPress (shortPress)="onShortPress('decline')" (longPress)="onLongPress('decline')"></button>
+            <button appLongPress="decline" (shortPress)="onShortPress('decline')" (longPress)="onLongPress('decline')"></button>
         </div>
         
     </div>
@@ -68,7 +68,7 @@
                     </div>
                 </div>
                 <button 
-                    appLongPress 
+                    [appLongPress]="button.num"
                     (shortPress)="onShortPress(button.num)" 
                     (longPress)="onLongPress(button.num)">
                 </button>

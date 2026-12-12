@@ -1,8 +1,9 @@
-import { Component, signal, inject, PLATFORM_ID } from '@angular/core';
+import { Component, HostListener, signal, inject, viewChildren, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { LongPressDirective } from './long-press.directive';
 import { KeyboardService } from '../../services/keyboard.service';
 import { PhoneKey } from '../../models/keypress.models';
+import { phoneKeyFor } from '../../models/physical-keymap';
 import { OsStateService } from '../../services/os-state.service';
 
 @Component({
@@ -35,6 +36,57 @@ export class KeyboardComponent {
 		{'name': 'hash',  'num': '#', 'alt': '⇧'   },
 	];
 	
+	// --- Physical keyboard -------------------------------------------------
+	// A physical key presses the on-screen key it maps to (see
+	// models/physical-keymap.ts) through that key's own LongPressDirective, so
+	// short/long press timing, sounds and the pressed look match the mouse.
+
+	private buttons = viewChildren(LongPressDirective);
+	/** Physical keys currently held (by KeyboardEvent.code) and the button each is pressing. */
+	private held = new Map<string, LongPressDirective>();
+
+	@HostListener('window:keydown', ['$event'])
+	onWindowKeyDown(event: KeyboardEvent) {
+		if (event.ctrlKey || event.altKey || event.metaKey) return; // leave browser shortcuts alone
+		if (this.isTypingTarget(event.target)) return;
+
+		const phoneKey = phoneKeyFor(event);
+		if (!phoneKey) return;
+
+		event.preventDefault(); // e.g. Space and PageDown would otherwise scroll
+		if (event.repeat || this.held.has(event.code)) return;
+
+		const button = this.buttons().find(b => b.key === phoneKey);
+		if (!button) return;
+
+		this.held.set(event.code, button);
+		button.onPress(event);
+	}
+
+	@HostListener('window:keyup', ['$event'])
+	onWindowKeyUp(event: KeyboardEvent) {
+		const button = this.held.get(event.code);
+		if (!button) return;
+
+		this.held.delete(event.code);
+		event.preventDefault();
+		button.onRelease(event);
+	}
+
+	/** Losing the window mid-press (alt-tab) would never see the keyup: cancel the presses. */
+	@HostListener('window:blur')
+	onWindowBlur() {
+		for (const button of this.held.values()) {
+			button.onRelease(new Event('blur'));
+		}
+		this.held.clear();
+	}
+
+	private isTypingTarget(target: EventTarget | null): boolean {
+		return target instanceof HTMLElement &&
+			(target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName));
+	}
+
 	onShortPress(keyId: PhoneKey) {
 		this.keyboardService.emitKey({ id: keyId, isLongPress: false, timestamp: Date.now() });
 	}

@@ -1,5 +1,6 @@
 // src/app/components/keyboard/long-press.directive.ts
-import { Directive, Output, EventEmitter, HostListener, ElementRef, inject } from '@angular/core';
+import { Directive, Input, Output, EventEmitter, HostListener, ElementRef, inject } from '@angular/core';
+import { PhoneKey } from '../../models/keypress.models';
 import { AudioService } from '../../services/audio.service';
 
 @Directive({
@@ -9,6 +10,9 @@ import { AudioService } from '../../services/audio.service';
 export class LongPressDirective {
     private audioService = inject(AudioService);
     private host = inject<ElementRef<HTMLElement>>(ElementRef);
+
+    /** Which phone key this button is (lets the physical keyboard press it). */
+    @Input('appLongPress') key: PhoneKey | '' = '';
 
     @Output() shortPress = new EventEmitter<Event>();
     @Output() longPress = new EventEmitter<Event>();
