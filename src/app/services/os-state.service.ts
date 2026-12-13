@@ -1,11 +1,9 @@
 import { Injectable, signal } from '@angular/core';
+import { Contact } from '../models/contact.models';
 
-export interface CallTarget {
-    name: string;
-    phone: string;
-}
+export type CallTarget = Contact;
 
-export type AppState = 'home' | 'menu' | 'settings' | 'themes' | 'contacts' | 'call' | 'shutdown';
+export type AppState = 'home' | 'menu' | 'settings' | 'themes' | 'contacts' | 'messages' | 'call' | 'shutdown';
 
 @Injectable({
     providedIn: 'root'

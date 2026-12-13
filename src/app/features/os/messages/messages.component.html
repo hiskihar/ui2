@@ -1,0 +1,13 @@
+@if (messages.composing(); as request) {
+    <app-message-compose [recipient]="request.recipient" />
+} @else {
+    <div class="app-container">
+        <div class="messages">
+            <div class="title-area">
+                <h2>Messages</h2>
+            </div>
+            <app-list [items]="items()" />
+        </div>
+        <app-nav-bar [option]="''" [select]="'Select'" [back]="'Back'"></app-nav-bar>
+    </div>
+}

@@ -1,0 +1,31 @@
+<div class="app-container">
+    <div class="compose">
+        <div class="title-area">
+            <h2>New text message</h2>
+        </div>
+        <div class="body">
+            <div class="label">To:</div>
+            <div class="recipient" [class.focused]="focus() === 'to'">
+                @if (to(); as person) {
+                    <div class="name">{{ person.name }}</div>
+                    <div class="phone">{{ person.phone }}</div>
+                } @else {
+                    <div class="placeholder">Select contact</div>
+                }
+            </div>
+            <div class="label">Text:</div>
+            <app-text-field
+                [(text)]="text"
+                [multiline]="true"
+                [active]="focus() === 'text' && !picking()"
+                (exit)="cancel()" />
+        </div>
+        @if (picking()) {
+            <app-modal [items]="choices()" title="Contacts" (closed)="picking.set(false)" />
+        }
+    </div>
+    <app-nav-bar
+        [option]="''"
+        [select]="picking() ? 'Select' : focus() === 'to' ? 'Contacts' : 'Send'"
+        [back]="picking() ? 'Back' : focus() === 'text' && text() ? 'Clear' : 'Cancel'"></app-nav-bar>
+</div>

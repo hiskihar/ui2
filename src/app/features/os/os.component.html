@@ -30,6 +30,8 @@
         <app-contacts #contacts></app-contacts>
         } @else if (osState.activeApp() === 'settings') {
         <app-settings #settings></app-settings>
+        } @else if (osState.activeApp() === 'messages') {
+        <app-messages #messages></app-messages>
         } @else if (osState.activeApp() === 'call') {
         <app-call #call></app-call>
         } @else if (osState.activeApp() === 'themes') {

@@ -6,6 +6,9 @@ import { NavBarComponent } from '../nav-bar/nav-bar.component';
 import { ListComponent, ListItem } from '../list/list.component';
 import { ModalComponent } from '../modal/modal.component';
 import { ContactEditComponent } from '../contact-edit/contact-edit.component';
+import { ContactsService } from '../../../services/contacts.service';
+import { MessagesService } from '../../../services/messages.service';
+import { Contact } from '../../../models/contact.models';
 
 @Component({
     selector: 'app-contacts',
@@ -19,27 +22,16 @@ export class ContactsComponent implements OnInit, OnDestroy {
     private osState = inject(OsStateService);
     private sub!: Subscription;
 
-    // Placeholder contacts with hard-coded mock numbers: (XXX) 555 0100-0199.
-    // Select opens the details, Accept (the green key) calls.
-    private static readonly PEOPLE = [
-        { name: 'Mom', phone: '(212) 555 0147' },
-        { name: 'Dad', phone: '(310) 555 0108' },
-        { name: 'Alex', phone: '(415) 555 0173' },
-        { name: 'Brooke', phone: '(512) 555 0121' },
-        { name: 'Casey', phone: '(617) 555 0192' },
-        { name: 'Dana', phone: '(702) 555 0136' },
-        { name: 'Eli', phone: '(818) 555 0165' },
-        { name: 'Frankie', phone: '(904) 555 0119' },
-    ];
+    private contactsService = inject(ContactsService);
+    private messages = inject(MessagesService);
 
-    private readonly people = signal([...ContactsComponent.PEOPLE]);
     /** The contact whose options are showing, if any. */
-    protected readonly optionsFor = signal<{ name: string; phone: string } | null>(null);
+    protected readonly optionsFor = signal<Contact | null>(null);
     /** The contact being renamed, if any. */
-    protected readonly editing = signal<{ name: string; phone: string } | null>(null);
+    protected readonly editing = signal<Contact | null>(null);
 
     protected readonly contacts = computed<ListItem[]>(() =>
-        this.people().map(person => ({
+        this.contactsService.people().map(person => ({
             title: person.name,
             subtext: person.phone,
             actions: {
@@ -57,18 +49,18 @@ export class ContactsComponent implements OnInit, OnDestroy {
 
         return [
             { title: 'Call', actions: { select: () => this.call(person) } },
-            { title: 'Send message', actions: { select: () => console.log(`Messaging ${person.name}...`) } },
+            { title: 'Send message', actions: { select: () => this.messages.compose(person, 'contacts') } },
             { title: 'Edit', actions: { select: () => this.editing.set(person) } },
-            { title: 'Delete', actions: { select: () => this.people.update(list => list.filter(p => p !== person)) } },
+            { title: 'Delete', actions: { select: () => this.contactsService.remove(person) } },
         ];
     });
 
-    protected rename(person: { name: string; phone: string }, name: string) {
-        this.people.update(list => list.map(p => (p === person ? { ...p, name } : p)));
+    protected rename(person: Contact, name: string) {
+        this.contactsService.rename(person, name);
         this.editing.set(null);
     }
 
-    private call(person: { name: string; phone: string }) {
+    private call(person: Contact) {
         this.osState.startCall(person);
     }
 

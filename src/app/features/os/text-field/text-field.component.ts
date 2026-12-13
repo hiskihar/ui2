@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, computed, inject, input, model, output, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, computed, effect, inject, input, model, output, signal, untracked } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { KeyboardService } from '../../../services/keyboard.service';
 import { KeyEvent } from '../../../models/keypress.models';
@@ -31,6 +31,7 @@ const CASE_LABELS: Record<CaseMode, string> = { lower: 'abc', capitalized: 'Abc'
 @Component({
     selector: 'app-text-field',
     standalone: true,
+    host: { '[class.inactive]': '!active()' },
     templateUrl: './text-field.component.html',
     styleUrl: './text-field.component.scss',
 })
@@ -64,6 +65,19 @@ export class TextFieldComponent implements OnInit, OnDestroy {
     });
     protected readonly after = computed(() => this.snapshot().text.slice(this.snapshot().cursor));
     protected readonly caseLabel = computed(() => CASE_LABELS[this.snapshot().caseMode]);
+
+    constructor() {
+        // Losing the focus accepts the character being typed.
+        effect(() => {
+            if (!this.active()) {
+                untracked(() => {
+                    clearTimeout(this.commitTimer);
+                    this.engine.commit();
+                    this.refresh();
+                });
+            }
+        });
+    }
 
     ngOnInit() {
         this.engine = new T9Engine(this.text(), {

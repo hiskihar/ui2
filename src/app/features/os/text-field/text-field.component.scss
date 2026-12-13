@@ -51,3 +51,11 @@
     font-size: dp(11);
     opacity: 0.7;
 }
+
+// A field that isn't being typed into shows no cursor or case indicator.
+:host(.inactive) {
+    .cursor,
+    .mode {
+        visibility: hidden;
+    }
+}

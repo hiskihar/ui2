@@ -2,14 +2,22 @@ import { Component, computed, inject, OnDestroy, OnInit, signal } from '@angular
 import { Subscription } from 'rxjs';
 import { KeyboardService } from '../../../services/keyboard.service';
 import { OsStateService } from '../../../services/os-state.service';
+import { RING_TIMEOUT_SECONDS, sampleAnswerDelay, willAnswer } from '../../../models/call-sim';
 import { NavBarComponent } from '../nav-bar/nav-bar.component';
 
-/** How long the (mock) phone rings before the other end answers. */
-const RING_SECONDS = 4;
+type Phase = 'ringing' | 'connected' | 'no-answer';
+
+/** How long "No answer" stays on screen before returning to the contacts. */
+const NO_ANSWER_SCREEN_MS = 2500;
 
 /**
  * The call screen: who is being called, and "Ringing..." until they answer,
- * then how long the call has lasted (mm:ss). Back ends the call and returns to the contacts; Decline ends it and goes home.
+ * then how long the call has lasted (mm:ss).
+ *
+ * Whether the contact answers is random, using their `answerChance`. If they
+ * do, it takes a different time each call (mostly around 10 seconds); if not,
+ * it rings for a minute, shows "No answer" and goes back to the contacts.
+ * Back ends the call and returns to the contacts; Decline ends it and goes home.
  */
 @Component({
     selector: 'app-call',
@@ -23,26 +31,40 @@ export class CallComponent implements OnInit, OnDestroy {
     private osState = inject(OsStateService);
     private sub!: Subscription;
     private timer?: ReturnType<typeof setInterval>;
+    private leaveTimer?: ReturnType<typeof setTimeout>;
 
     protected readonly target = this.osState.currentCall;
 
     /** Seconds since the call was placed. */
     private readonly elapsed = signal(0);
+    protected readonly phase = signal<Phase>('ringing');
 
-    protected readonly answered = computed(() => this.elapsed() >= RING_SECONDS);
+    /** After how many seconds they answer, or null if they never do. */
+    private answerAt: number | null = null;
 
-    /** "Ringing..." or the time since they answered, as mm:ss. */
+    protected readonly answered = computed(() => this.phase() === 'connected');
+
+    /** "Ringing...", the time since they answered as mm:ss, or "No answer". */
     protected readonly status = computed(() => {
-        if (!this.answered()) return 'Ringing...';
-
-        const seconds = this.elapsed() - RING_SECONDS;
-        const mm = String(Math.floor(seconds / 60)).padStart(2, '0');
-        const ss = String(seconds % 60).padStart(2, '0');
-        return `${mm}:${ss}`;
+        switch (this.phase()) {
+            case 'ringing':
+                return 'Ringing...';
+            case 'no-answer':
+                return 'No answer';
+            case 'connected': {
+                const seconds = this.elapsed() - (this.answerAt ?? 0);
+                const mm = String(Math.floor(seconds / 60)).padStart(2, '0');
+                const ss = String(seconds % 60).padStart(2, '0');
+                return `${mm}:${ss}`;
+            }
+        }
     });
 
     ngOnInit() {
-        this.timer = setInterval(() => this.elapsed.update(s => s + 1), 1000);
+        const chance = this.target()?.answerChance ?? 0;
+        this.answerAt = willAnswer(chance) ? sampleAnswerDelay() : null;
+
+        this.timer = setInterval(() => this.tick(), 1000);
 
         this.sub = this.keyboardService.keyEvents$.subscribe(event => {
             if (this.osState.activeApp() !== 'call') return;
@@ -57,6 +79,21 @@ export class CallComponent implements OnInit, OnDestroy {
 
     ngOnDestroy() {
         clearInterval(this.timer);
+        clearTimeout(this.leaveTimer);
         this.sub.unsubscribe();
+    }
+
+    private tick() {
+        this.elapsed.update(s => s + 1);
+
+        if (this.phase() === 'ringing') {
+            if (this.answerAt !== null && this.elapsed() >= this.answerAt) {
+                this.phase.set('connected');
+            } else if (this.answerAt === null && this.elapsed() >= RING_TIMEOUT_SECONDS) {
+                this.phase.set('no-answer');
+                clearInterval(this.timer);
+                this.leaveTimer = setTimeout(() => this.osState.openApp('contacts'), NO_ANSWER_SCREEN_MS);
+            }
+        }
     }
 }

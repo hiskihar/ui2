@@ -9,13 +9,14 @@ import { ContactsComponent } from './contacts/contacts.component';
 import { SettingsComponent } from './settings/settings.component';
 import { ThemesComponent } from './themes/themes.component';
 import { CallComponent } from './call/call.component';
+import { MessagesComponent } from './messages/messages.component';
 import { SettingsService } from '../../services/settings.service';
 
 @Component({
 	selector: 'app-os',
 	templateUrl: './os.component.html',
 	styleUrls: ['./os.component.scss'],
-	imports: [HomeComponent, MenuComponent, ContactsComponent, SettingsComponent, ThemesComponent, CallComponent],
+	imports: [HomeComponent, MenuComponent, ContactsComponent, SettingsComponent, ThemesComponent, CallComponent, MessagesComponent],
 })
 export class OsComponent implements OnInit, OnDestroy {
 
