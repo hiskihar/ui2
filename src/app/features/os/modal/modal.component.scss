@@ -1,0 +1,28 @@
+@use 'sizing' as *;
+
+// Covers the app's content area (the host is `position: relative`), dims it,
+// and pins the sheet to the bottom, right above the soft-key bar.
+:host {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background-color: #0008;
+}
+
+.sheet {
+    // Compact rows, but the same text size as any other list.
+    --list-row-height: #{dpx(19)};
+
+    background-color: var(--os-bg);
+    color: var(--os-fg);
+    border-top: $pixel solid var(--os-track);
+}
+
+.title {
+    padding: dpx(1) dpx(5);
+    font-size: dp(12);
+    opacity: 0.7;
+    border-bottom: $pixel solid var(--os-track);
+}

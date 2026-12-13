@@ -1,6 +1,11 @@
 import { Injectable, signal } from '@angular/core';
 
-export type AppState = 'home' | 'menu' | 'settings' | 'themes' | 'contacts' | 'shutdown';
+export interface CallTarget {
+    name: string;
+    phone: string;
+}
+
+export type AppState = 'home' | 'menu' | 'settings' | 'themes' | 'contacts' | 'call' | 'shutdown';
 
 @Injectable({
     providedIn: 'root'
@@ -11,6 +16,19 @@ export class OsStateService {
 
     readonly isTurnedOn = this._isPoweredOn.asReadonly();
     readonly activeApp = this._activeApp.asReadonly();
+
+    private readonly _currentCall = signal<CallTarget | null>(null);
+    /** Who the call screen is calling (or in a call with). */
+    readonly currentCall = this._currentCall.asReadonly();
+
+    /**
+     * Opens the call screen for the given contact
+     */
+    startCall(target: CallTarget) {
+        if (!this._isPoweredOn()) return;
+        this._currentCall.set(target);
+        this._activeApp.set('call');
+    }
 
     /**
      * Navigates to a specific application/view

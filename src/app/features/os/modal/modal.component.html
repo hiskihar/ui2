@@ -1,0 +1,6 @@
+<div class="sheet">
+    @if (title()) {
+        <div class="title">{{ title() }}</div>
+    }
+    <app-list [items]="wrappedItems()" [visibleCount]="rows()" />
+</div>

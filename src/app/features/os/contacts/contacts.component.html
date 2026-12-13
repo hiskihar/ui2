@@ -1,9 +1,19 @@
-<div class="app-container">
-    <div class="contacts">
-        <div class="title-area">
-            <h2>Contacts</h2>
+@if (editing(); as person) {
+    <app-contact-edit [name]="person.name" (saved)="rename(person, $event)" (cancelled)="editing.set(null)" />
+} @else {
+    <div class="app-container">
+        <div class="contacts">
+            <div class="title-area">
+                <h2>Contacts</h2>
+            </div>
+            <app-list [items]="contacts()" [active]="!optionsFor()" />
+            @if (optionsFor(); as person) {
+                <app-modal [items]="contactOptions()" [title]="person.name" (closed)="optionsFor.set(null)" />
+            }
         </div>
-        <app-list [items]="contacts" />
+        <app-nav-bar
+            [option]="optionsFor() ? '' : 'Options'"
+            [select]="optionsFor() ? 'Select' : 'Details'"
+            [back]="optionsFor() ? 'Back' : 'Exit'"></app-nav-bar>
     </div>
-    <app-nav-bar [option]="'Options'" [select]="'Details'" [back]="'Exit'"></app-nav-bar>
-</div>
+}

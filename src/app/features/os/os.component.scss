@@ -38,10 +38,12 @@
     // Selected row / menu cell gradient (themes override these).
     --os-select-from: #7ce467;
     --os-select-to: #6ccf58;
+    --os-dim: #1c5c0f;
 
     &.theme-lavender {
         --os-select-from: #cdbcf2;
         --os-select-to: #a58be0;
+        --os-dim: #4921a5;
     }
 
     &.dark {

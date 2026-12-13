@@ -1,0 +1,53 @@
+@use 'sizing' as *;
+
+:host {
+    display: block;
+}
+
+.field {
+    position: relative;
+    box-sizing: border-box;
+    min-height: dpx(26);
+    padding: dpx(3) dpx(5);
+    // Pixel border: a crisp line that scales with the phone.
+    border: $pixel solid var(--os-fg);
+    background-color: var(--os-bg);
+    color: var(--os-fg);
+}
+
+.text {
+    font-size: dp(15);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    // Leave room for the case indicator.
+    padding-right: dpx(22);
+}
+
+// The character that is still being cycled is shown inverted.
+.pending {
+    background-color: var(--os-fg);
+    color: var(--os-bg);
+}
+
+.cursor {
+    display: inline-block;
+    width: 0;
+    height: 1em;
+    vertical-align: text-bottom;
+    border-left: $pixel solid var(--os-fg);
+    animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+    50% {
+        visibility: hidden;
+    }
+}
+
+.mode {
+    position: absolute;
+    top: dpx(3);
+    right: dpx(5);
+    font-size: dp(11);
+    opacity: 0.7;
+}

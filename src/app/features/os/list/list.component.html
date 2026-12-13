@@ -8,14 +8,22 @@
                 @if (item.icon) {
                     <img class="icon" [src]="item.icon" alt="" />
                 }
-                <span class="title">{{ item.title }}</span>
+                <div class="text">
+                    <span class="title">{{ item.title }}</span>
+                    @if (item.subtext) {
+                        <span class="subtext">{{ item.subtext }}</span>
+                    }
+                </div>
                 @if (item.value) {
                     <span class="value">{{ item.value }}</span>
                 }
             </div>
         }
     </div>
-    <div class="scroll-bar" [style.--thumb-size]="thumb().size" [style.--thumb-start]="thumb().start">
-        <div class="thumb"></div>
-    </div>
+    <!-- Like on the real phones, the scroll bar only shows when the list overflows. -->
+    @if (thumb().size < 1) {
+        <div class="scroll-bar" [style.--thumb-size]="thumb().size" [style.--thumb-start]="thumb().start">
+            <div class="thumb"></div>
+        </div>
+    }
 </div>

@@ -6,9 +6,12 @@
 
 // The list is `--rows` rows tall whatever it holds, so the scroll bar track
 // keeps its size. Row heights are whole physical pixels (see _sizing.scss).
-$row-height: dpx(42);
+// `--list-row-height` / `--list-font-size` let a parent (the modal) make the
+// list more compact.
+$row-height: var(--list-row-height, #{dpx(42)});
 
 .list {
+    position: relative;
     display: flex;
     height: calc(var(--rows) * #{$row-height});
 }
@@ -36,16 +39,33 @@ $row-height: dpx(42);
 
 .icon {
     flex: none;
-    width: dpx(30);
-    height: dpx(30);
+    width: calc(#{$row-height} - #{dpx(12)});
+    height: calc(#{$row-height} - #{dpx(12)});
 }
 
-.title {
+// Title (and optional subtext) stacked and centred as a block, so a row with
+// only a title looks exactly like before.
+.text {
     min-width: 0;
-    font-size: dp(15);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.title,
+.subtext {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+}
+
+.title {
+    font-size: var(--list-font-size, #{dp(15)});
+}
+
+.subtext {
+    font-size: dp(10);
+    opacity: 0.7;
 }
 
 .value {
@@ -55,8 +75,10 @@ $row-height: dpx(42);
 }
 
 .scroll-bar {
-    position: relative;
-    flex: none;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
     width: dpx(5);
     background-color: var(--os-track);
     overflow: hidden;

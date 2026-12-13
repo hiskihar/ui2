@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, computed, effect, inject, input, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { KeyboardService } from '../../../services/keyboard.service';
 import { KeyEvent, PhoneKey } from '../../../models/keypress.models';
@@ -10,6 +10,8 @@ export interface ListItem {
     title: string;
     /** Image URL shown before the title. Items without one are title-only. */
     icon?: string;
+    /** Smaller text under the title. Without it the title is centred vertically. */
+    subtext?: string;
     /** Shown at the right end of the row, e.g. a setting's current value. */
     value?: string;
     /** Run on a short press of the given key while this item is selected, e.g. `{ select: open, accept: call }`. */
@@ -44,6 +46,8 @@ export class ListComponent implements OnInit, OnDestroy {
     readonly items = input.required<ListItem[]>();
     /** How many rows fit on screen before the list scrolls. */
     readonly visibleCount = input(4);
+    /** Set to false to make the list ignore keys, e.g. while a modal is on top of it. */
+    readonly active = input(true);
 
     readonly selectedIndex = signal(0);
     /** Index of the first visible row. */
@@ -61,12 +65,11 @@ export class ListComponent implements OnInit, OnDestroy {
     });
 
     constructor() {
-        // If the items change underneath the selection, keep it valid.
+        // If the items change underneath the selection (e.g. one is deleted),
+        // keep the selection and the scroll position valid.
         effect(() => {
             const total = this.items().length;
-            if (this.selectedIndex() >= total) {
-                this.select(Math.max(total - 1, 0));
-            }
+            untracked(() => this.select(Math.min(this.selectedIndex(), Math.max(total - 1, 0))));
         });
     }
 
@@ -79,6 +82,8 @@ export class ListComponent implements OnInit, OnDestroy {
     }
 
     private handleKey(event: KeyEvent) {
+        if (!this.active()) return;
+
         switch (event.id) {
             case 'up':
                 this.move(-1);

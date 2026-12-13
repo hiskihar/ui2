@@ -1,0 +1,12 @@
+<div class="app-container">
+    <div class="edit">
+        <div class="title-area">
+            <h2>Edit contact</h2>
+        </div>
+        <div class="body">
+            <div class="label">Name</div>
+            <app-text-field [(text)]="draft" [maxLength]="20" (exit)="cancelled.emit()" />
+        </div>
+    </div>
+    <app-nav-bar [option]="''" [select]="'Save'" [back]="draft() ? 'Clear' : 'Cancel'"></app-nav-bar>
+</div>

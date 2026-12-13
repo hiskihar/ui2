@@ -4,6 +4,7 @@
 @include app-screen;
 
 .contacts {
+    position: relative; // the modal covers this area
     width: 100%;
     display: flex;
     flex-direction: column;
