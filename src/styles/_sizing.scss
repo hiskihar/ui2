@@ -35,16 +35,13 @@
 //   surrounding colour with background-clip: padding-box.
 // ─────────────────────────────────────────────────────────────────────────────
 
-/// One *CSS* pixel as a border width. Browsers snap border widths to whole
-/// physical pixels, so this is 1px at 100 %, 2px at 200 % and floors on
-/// fractional scales (125 % → 1px). Use it for pixel-art details whose line
-/// weight should grow with integer display scaling (signal-bar gaps, the gap
-/// inside the battery); use $hairline for lines that must stay one physical pixel.
-$pixel: 1px;
-
-/// Width of a separator line: exactly one physical pixel at any display scaling.
-/// (--px is set from devicePixelRatio by PhoneComponent.)
-$hairline: var(--px);
+/// The thickness of a border or line: one design pixel (1dp), snapped to
+/// whole physical pixels and never thinner than one. It grows with the phone,
+/// so frames, separators and pixel-art details keep their proportions when the
+/// phone is scaled up. Draw lines as *borders* of this width (see above), never
+/// as a gap showing through. (--dp and --px are set by PhoneComponent.)
+$pixel: max(var(--px), round(nearest, var(--dp), var(--px)));
+$hairline: $pixel;
 $hairline-color: #222;
 
 /// Design canvas. The phone keeps this aspect ratio at every size.
