@@ -4,6 +4,7 @@ import { LongPressDirective } from './long-press.directive';
 import { KeyboardService } from '../../services/keyboard.service';
 import { PhoneKey } from '../../models/keypress.models';
 import { phoneKeyFor } from '../../models/physical-keymap';
+import { ARROW_DIRECTIONS, KEY_NAVIGATION } from '../../models/keyboard-navigation';
 import { OsStateService } from '../../services/os-state.service';
 
 @Component({
@@ -42,6 +43,36 @@ export class KeyboardComponent {
 	// short/long press timing, sounds and the pressed look match the mouse.
 
 	private buttons = viewChildren(LongPressDirective);
+
+	// --- Keyboard-only navigation ------------------------------------------
+	// The phone keyboard is a single tab stop (a "roving tabindex"): Tab lands
+	// on the Select key, the arrow keys move between the keys (see
+	// models/keyboard-navigation.ts), and Tab again leaves the keyboard for
+	// the next element on the page instead of stepping to another key.
+
+	/** The key that is the keyboard's tab stop: the one last focused, Select after the focus has left. */
+	private readonly current = signal<PhoneKey>('select');
+
+	tabIndexOf(key: PhoneKey): number {
+		return this.current() === key ? 0 : -1;
+	}
+
+	onFocusIn(event: FocusEvent) {
+		const key = this.buttonFor(event.target)?.key;
+		if (key) this.current.set(key);
+	}
+
+	onFocusOut(event: FocusEvent) {
+		const keyboard = event.currentTarget as HTMLElement;
+		const next = event.relatedTarget;
+		if (!(next instanceof Node && keyboard.contains(next))) {
+			this.current.set('select'); // the next Tab into the keyboard starts at Select again
+		}
+	}
+
+	private buttonFor(target: EventTarget | null): LongPressDirective | undefined {
+		return this.buttons().find(b => b.element === target);
+	}
 	/** Physical keys currently held (by KeyboardEvent.code) and the button each is pressing. */
 	private held = new Map<string, LongPressDirective>();
 
@@ -49,6 +80,18 @@ export class KeyboardComponent {
 	onWindowKeyDown(event: KeyboardEvent) {
 		if (event.ctrlKey || event.altKey || event.metaKey) return; // leave browser shortcuts alone
 		if (this.isTypingTarget(event.target)) return;
+
+		// Arrow keys browse the keyboard while one of its keys has the focus.
+		const direction = ARROW_DIRECTIONS[event.key];
+		if (direction) {
+			const focused = this.buttonFor(document.activeElement)?.key;
+			if (!focused) return;
+
+			event.preventDefault();
+			const next = KEY_NAVIGATION[focused][direction];
+			if (next) this.buttons().find(b => b.key === next)?.element.focus();
+			return;
+		}
 
 		const phoneKey = phoneKeyFor(event);
 		if (!phoneKey) return;

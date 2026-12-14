@@ -25,10 +25,10 @@ describe('phoneKeyFor', () => {
     });
 
     it('maps navigation keys', () => {
-        expect(row('ArrowUp')).toBe('up');
-        expect(row('ArrowDown')).toBe('down');
-        expect(row('ArrowLeft')).toBe('left');
-        expect(row('ArrowRight')).toBe('right');
+        expect(row('w')).toBe('up');
+        expect(row('a')).toBe('left');
+        expect(row('s')).toBe('down');
+        expect(row('d')).toBe('right');
         expect(row(' ')).toBe('select');
         expect(row('Insert')).toBe('option');
         expect(row('Delete')).toBe('accept');
@@ -36,13 +36,20 @@ describe('phoneKeyFor', () => {
         expect(row('PageDown')).toBe('decline');
     });
 
-    it('follows NumLock: numpad arrows and Delete act as those keys', () => {
-        expect(numpad('ArrowUp')).toBe('up');
+    it('treats WASD the same in capitals (Caps Lock / Shift)', () => {
+        expect(['W', 'A', 'S', 'D'].map(row)).toEqual(['up', 'left', 'down', 'right']);
+    });
+
+    it('leaves the arrow keys alone (they browse the phone keyboard)', () => {
+        for (const k of ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']) expect(row(k)).toBeNull();
+    });
+
+    it('follows NumLock: the numpad\'s Delete acts as accept', () => {
         expect(numpad('Delete')).toBe('accept');
     });
 
     it('ignores everything else', () => {
-        for (const k of ['a', 'Enter', 'Escape', 'F5', 'Tab', '+']) expect(row(k)).toBeNull();
+        for (const k of ['q', 'Enter', 'Escape', 'F5', 'Tab', '+']) expect(row(k)).toBeNull();
         expect(numpad('+')).toBeNull();
     });
 });

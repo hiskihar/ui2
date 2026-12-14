@@ -11,6 +11,11 @@ export class LongPressDirective {
     private audioService = inject(AudioService);
     private host = inject<ElementRef<HTMLElement>>(ElementRef);
 
+    /** The button this is on. */
+    get element(): HTMLElement {
+        return this.host.nativeElement;
+    }
+
     /** Which phone key this button is (lets the physical keyboard press it). */
     @Input('appLongPress') key: PhoneKey | '' = '';
 

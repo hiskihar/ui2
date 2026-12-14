@@ -22,10 +22,12 @@ const NUMPAD_DIGITS: Record<string, PhoneKey> = {
 };
 
 const NAMED_KEYS: Record<string, PhoneKey> = {
-    ArrowUp: 'up',
-    ArrowDown: 'down',
-    ArrowLeft: 'left',
-    ArrowRight: 'right',
+    // WASD is the D-pad. (The arrow keys browse the phone keyboard instead, see
+    // keyboard-navigation.ts.)
+    w: 'up',
+    a: 'left',
+    s: 'down',
+    d: 'right',
     ' ': 'select',
     Insert: 'option',
     Delete: 'accept',
@@ -37,7 +39,7 @@ const NAMED_KEYS: Record<string, PhoneKey> = {
  * Which phone key a physical keyboard key presses, or null if it isn't mapped.
  *
  * Based on `key` + `location` (not `code`) so it follows NumLock: with NumLock
- * off the numpad sends arrows, Delete and so on, which then act as those keys.
+ * off the numpad sends Delete, PageUp and so on, which then act as those keys.
  */
 export function phoneKeyFor(event: PhysicalKey): PhoneKey | null {
     const { key, location } = event;
@@ -52,5 +54,5 @@ export function phoneKeyFor(event: PhysicalKey): PhoneKey | null {
 
     if (key === '*' || key === '#') return key; // incl. the numpad asterisk
 
-    return NAMED_KEYS[key] ?? null;
+    return NAMED_KEYS[key.length === 1 ? key.toLowerCase() : key] ?? null;
 }

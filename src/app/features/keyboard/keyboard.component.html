@@ -1,4 +1,4 @@
-<div class="keyboard">
+<div class="keyboard" (focusin)="onFocusIn($event)" (focusout)="onFocusOut($event)">
     <div class="special">
 
         <div class="button-container option">
@@ -6,7 +6,7 @@
             <div class="appearance">
                 <div class="line-icon"></div>
             </div>
-            <button appLongPress="option" (shortPress)="onShortPress('option')" (longPress)="onLongPress('option')"></button>
+            <button appLongPress="option" [attr.tabindex]="tabIndexOf('option')" (shortPress)="onShortPress('option')" (longPress)="onLongPress('option')"></button>
         </div>
 
         <div class="button-container accept">
@@ -14,7 +14,7 @@
             <div class="appearance">
                 <div class="phone-icon"></div>
             </div>
-            <button appLongPress="accept" (shortPress)="onShortPress('accept')" (longPress)="onLongPress('accept')"></button>
+            <button appLongPress="accept" [attr.tabindex]="tabIndexOf('accept')" (shortPress)="onShortPress('accept')" (longPress)="onLongPress('accept')"></button>
         </div>
 
         <div class="dpad-visuals">
@@ -32,11 +32,11 @@
         </div>
 
         <div class="dpad-buttons">
-            <button class="dpad-key up"     appLongPress="up" (shortPress)="onShortPress('up')"     (longPress)="onLongPress('up')"    ></button>
-            <button class="dpad-key left"   appLongPress="left" (shortPress)="onShortPress('left')"   (longPress)="onLongPress('left')"  ></button>
-            <button class="dpad-key select" appLongPress="select" (shortPress)="onShortPress('select')" (longPress)="onLongPress('select')"></button>
-            <button class="dpad-key right"  appLongPress="right" (shortPress)="onShortPress('right')"  (longPress)="onLongPress('right')" ></button>
-            <button class="dpad-key down"   appLongPress="down" (shortPress)="onShortPress('down')"   (longPress)="onLongPress('down')"  ></button>
+            <button class="dpad-key up"     appLongPress="up" [attr.tabindex]="tabIndexOf('up')" (shortPress)="onShortPress('up')"     (longPress)="onLongPress('up')"    ></button>
+            <button class="dpad-key left"   appLongPress="left" [attr.tabindex]="tabIndexOf('left')" (shortPress)="onShortPress('left')"   (longPress)="onLongPress('left')"  ></button>
+            <button class="dpad-key select" appLongPress="select" [attr.tabindex]="tabIndexOf('select')" (shortPress)="onShortPress('select')" (longPress)="onLongPress('select')"></button>
+            <button class="dpad-key right"  appLongPress="right" [attr.tabindex]="tabIndexOf('right')" (shortPress)="onShortPress('right')"  (longPress)="onLongPress('right')" ></button>
+            <button class="dpad-key down"   appLongPress="down" [attr.tabindex]="tabIndexOf('down')" (shortPress)="onShortPress('down')"   (longPress)="onLongPress('down')"  ></button>
         </div>
 
         <div class="button-container back">
@@ -44,7 +44,7 @@
             <div class="appearance">
                 <div class="line-icon"></div>
             </div>
-            <button appLongPress="back" (shortPress)="onShortPress('back')" (longPress)="onLongPress('back')"></button>
+            <button appLongPress="back" [attr.tabindex]="tabIndexOf('back')" (shortPress)="onShortPress('back')" (longPress)="onLongPress('back')"></button>
         </div>
 
         <div class="button-container decline">
@@ -52,7 +52,7 @@
             <div class="appearance">
                 <div class="phone-icon"></div>
             </div>
-            <button appLongPress="decline" (shortPress)="onShortPress('decline')" (longPress)="onLongPress('decline')"></button>
+            <button appLongPress="decline" [attr.tabindex]="tabIndexOf('decline')" (shortPress)="onShortPress('decline')" (longPress)="onLongPress('decline')"></button>
         </div>
         
     </div>
@@ -69,6 +69,7 @@
                 </div>
                 <button 
                     [appLongPress]="button.num"
+                    [attr.tabindex]="tabIndexOf(button.num)"
                     (shortPress)="onShortPress(button.num)" 
                     (longPress)="onLongPress(button.num)">
                 </button>
