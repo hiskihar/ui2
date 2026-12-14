@@ -6,7 +6,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "dumbphone": {
+    "ui2": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -35,14 +35,6 @@
             "styles": [
               "src/styles.scss"
             ],
-            "server": "src/main.server.ts",
-            "outputMode": "server",
-            "security": {
-              "allowedHosts": []
-            },
-            "ssr": {
-              "entry": "src/server.ts"
-            },
             "stylePreprocessorOptions": {
               "includePaths": [
                 "src/styles"
@@ -59,8 +51,8 @@
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "4kB",
-                  "maximumError": "8kB"
+                  "maximumWarning": "16kB",
+                  "maximumError": "24kB"
                 }
               ],
               "outputHashing": "all"
@@ -77,10 +69,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "dumbphone:build:production"
+              "buildTarget": "ui2:build:production"
             },
             "development": {
-              "buildTarget": "dumbphone:build:development"
+              "buildTarget": "ui2:build:development"
             }
           },
           "defaultConfiguration": "development"

@@ -10,5 +10,5 @@ import { PhoneComponent } from './features/phone/phone.component';
     styleUrl: './app.scss'
 })
 export class App {
-    protected readonly title = signal('dumbphone');
+    protected readonly title = signal('ui2');
 }

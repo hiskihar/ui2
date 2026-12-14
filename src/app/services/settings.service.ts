@@ -2,7 +2,7 @@ import { Injectable, PLATFORM_ID, effect, inject, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { DEFAULT_THEME, ThemeId, isThemeId } from '../models/theme.models';
 
-const STORAGE_KEY = 'dumbphone.settings';
+const STORAGE_KEY = 'ui2.settings';
 
 interface StoredSettings {
     darkMode: boolean;
