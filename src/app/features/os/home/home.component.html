@@ -1,5 +1,21 @@
 <div class="app-container">
     <div class="home">
+        @if (dialer.number()) {
+            <app-dial-modal [number]="dialer.number()" />
+        }
+        @if (optionsOpen()) {
+            <app-modal [items]="dialOptions()" [title]="dialer.number()" (closed)="optionsOpen.set(false)" />
+        }
+        @if (picking()) {
+            <app-modal [items]="contactChoices()" title="Add to contact" (closed)="picking.set(false)" />
+        }
     </div>
-    <app-nav-bar [option]="'Contacts'" [select]="'Menu'" [back]="'Profiles'"></app-nav-bar>
+    @if (dialer.number()) {
+        <app-nav-bar
+            [option]="optionsOpen() || picking() ? '' : 'Options'"
+            [select]="optionsOpen() || picking() ? 'Select' : 'Save'"
+            [back]="optionsOpen() || picking() ? 'Back' : 'Clear'"></app-nav-bar>
+    } @else {
+        <app-nav-bar [option]="'Contacts'" [select]="'Menu'" [back]="'Messages'"></app-nav-bar>
+    }
 </div>

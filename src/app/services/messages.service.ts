@@ -32,6 +32,15 @@ export class MessagesService {
 
     readonly composing = signal<ComposeRequest | null>(null);
 
+    /** Where Back on the message list goes: the Menu, unless something else opened the app (see openList). */
+    listReturnTo: AppState = 'menu';
+
+    /** Opens the Messages app on its list, with Back returning to `returnTo`. */
+    openList(returnTo: AppState) {
+        this.listReturnTo = returnTo;
+        this.osState.openApp('messages');
+    }
+
     /** Opens the Messages app on the "New text message" screen. */
     compose(recipient: Contact | null = null, returnTo: AppState = 'messages') {
         this.composing.set({ recipient, returnTo });

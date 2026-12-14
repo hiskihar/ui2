@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, inject, output, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, input, output, signal } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { ContactsService } from '../../../services/contacts.service';
 import { KeyboardService } from '../../../services/keyboard.service';
@@ -28,6 +28,9 @@ export class ContactAddComponent implements OnInit, OnDestroy {
     private contacts = inject(ContactsService);
     private sub!: Subscription;
 
+    /** A number to start with in the phone field (from the dialer). */
+    readonly phoneNumber = input('');
+
     /** Emits when the screen is done: true if a contact was saved, false if there was nothing to save. */
     readonly done = output<boolean>();
     /** Emits when the user backs out. */
@@ -41,6 +44,8 @@ export class ContactAddComponent implements OnInit, OnDestroy {
     protected readonly focusedText = () => this[this.focus()]();
 
     ngOnInit() {
+        this.phone.set(this.phoneNumber());
+
         this.sub = this.keyboardService.keyEvents$.subscribe(event => {
             if (this.osState.activeApp() !== 'contacts' || event.isLongPress) return;
 

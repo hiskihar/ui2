@@ -4,7 +4,10 @@
 // and pins the sheet to the bottom, right above the soft-key bar.
 :host {
     position: absolute;
-    inset: 0;
+    // Dims the soft-key bar's background too (its labels stay above), with the
+    // sheet still right above the bar.
+    inset: 0 0 calc(-1 * var(--nav-bar-height)) 0;
+    padding-bottom: var(--nav-bar-height);
     display: flex;
     flex-direction: column;
     justify-content: flex-end;

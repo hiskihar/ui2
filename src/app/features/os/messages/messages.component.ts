@@ -47,7 +47,7 @@ export class MessagesComponent implements OnInit, OnDestroy {
 
             // While composing, the compose screen owns Back.
             if (event.id === 'back' && !this.messages.composing()) {
-                this.osState.openApp('menu');
+                this.osState.openApp(this.messages.listReturnTo);
             }
         });
     }
@@ -56,5 +56,6 @@ export class MessagesComponent implements OnInit, OnDestroy {
         this.sub.unsubscribe();
         // Leaving the app (e.g. with the red key) abandons a message being written.
         this.messages.composing.set(null);
+        this.messages.listReturnTo = 'menu';
     }
 }

@@ -36,6 +36,8 @@ export class ContactsComponent implements OnInit, OnDestroy {
     protected readonly details = signal<Contact | null>(null);
     /** Whether the New contact screen is open. */
     protected readonly adding = signal(false);
+    /** The number the New contact screen starts with, when it was opened from the dialer. */
+    protected readonly prefill = signal('');
     /** A short message over the list (e.g. "Nothing to save"), if any. */
     protected readonly notice = signal<string | null>(null);
     private noticeTimer?: ReturnType<typeof setTimeout>;
@@ -70,6 +72,7 @@ export class ContactsComponent implements OnInit, OnDestroy {
 
     protected added(saved: boolean) {
         this.adding.set(false);
+        this.prefill.set('');
         if (!saved) this.showNotice('Nothing to save');
     }
 
@@ -106,6 +109,12 @@ export class ContactsComponent implements OnInit, OnDestroy {
     }
 
     ngOnInit() {
+        const number = this.contactsService.takePendingNumber();
+        if (number) {
+            this.prefill.set(number);
+            this.adding.set(true);
+        }
+
         this.sub = this.keyboardService.keyEvents$.subscribe(event => {
             if (this.osState.activeApp() !== 'contacts') return;
 

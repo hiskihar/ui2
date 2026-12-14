@@ -1,5 +1,6 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { KeyboardService, dismissesNotice } from './keyboard.service';
+import { DialerService } from './dialer.service';
 import { OsStateService } from './os-state.service';
 import { KeyEvent } from '../models/keypress.models';
 
@@ -30,6 +31,7 @@ export type LockMessage = 'press-unlock' | 'press-star';
 export class LockService {
     private keyboard = inject(KeyboardService);
     private osState = inject(OsStateService);
+    private dialer = inject(DialerService);
     /** When Select was last pressed on the home screen, for Select + * locking. */
     private selectedAt: number | null = null;
 
@@ -86,7 +88,7 @@ export class LockService {
         const selectedAt = this.selectedAt;
         this.selectedAt = null;
 
-        if (event.id === 'select' && this.osState.activeApp() === 'home') {
+        if (event.id === 'select' && this.osState.activeApp() === 'home' && !this.dialer.number()) {
             // The home screen's own handler opens the menu after this.
             this.selectedAt = event.timestamp;
         } else if (event.id === '*' && selectedAt !== null && event.timestamp - selectedAt <= LOCK_MODAL_MS) {

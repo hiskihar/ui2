@@ -23,6 +23,25 @@ export class ContactsService {
 
     readonly people = this._people.asReadonly();
 
+    /** A number for the New contact screen to start with (set by the dialer, taken once by Contacts). */
+    private pendingNumber: string | null = null;
+
+    /** Asks Contacts to open the New contact screen with this number filled in. */
+    prefillNewContact(number: string) {
+        this.pendingNumber = number;
+    }
+
+    takePendingNumber(): string | null {
+        const number = this.pendingNumber;
+        this.pendingNumber = null;
+        return number;
+    }
+
+    /** Gives a contact a new phone number. */
+    setPhone(contact: Contact, phone: string) {
+        this._people.update(list => list.map(c => (c === contact ? { ...c, phone } : c)));
+    }
+
     /** Adds a contact. Any of the three can be empty. */
     add(firstName: string, lastName: string, phone: string): Contact {
         const contact: Contact = {

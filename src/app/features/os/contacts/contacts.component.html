@@ -1,5 +1,5 @@
 @if (adding()) {
-    <app-contact-add (done)="added($event)" (cancelled)="adding.set(false)" />
+    <app-contact-add [phoneNumber]="prefill()" (done)="added($event)" (cancelled)="adding.set(false); prefill.set('')" />
 } @else if (editing(); as person) {
     <app-contact-edit [name]="person.name" (saved)="rename(person, $event)" (cancelled)="editing.set(null)" />
 } @else if (details(); as person) {

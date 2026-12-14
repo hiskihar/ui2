@@ -34,9 +34,6 @@
 
 .app-container {
     position: relative;
-    // The dim covers the soft-key bar's background but not its labels.
-    --nav-label-position: relative;
-    --nav-label-z: 2;
 }
 
 .lock {

@@ -2,7 +2,14 @@
     <div class="call">
         <div class="name">{{ title() }}</div>
         <div class="phone">{{ subtext() }}</div>
-        <div class="status" [class.answered]="answered()">{{ status() }}</div>
+        <div class="status" [class.answered]="answered()">@if (phase() === 'ringing') {
+            Ringing<!--
+            -->{{ '.'.repeat(dots()) }}<!--
+            --><span class="unshown">{{ '.'.repeat(3 - dots()) }}</span>
+        } @else {
+            {{ status() }}
+        }
+        </div>
     </div>
     <app-nav-bar [option]="''" [select]="''" [back]="'End'"></app-nav-bar>
 </div>

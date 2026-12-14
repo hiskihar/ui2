@@ -12,10 +12,10 @@
 }
 
 .nav-label {
-    // A screen can lift the labels above its own overlays (e.g. the lock
-    // screen's dim) by setting these; otherwise they stay in normal flow.
-    position: var(--nav-label-position, static);
-    z-index: var(--nav-label-z, auto);
+    // Above the dim of any modal or overlay: those dim the bar's background
+    // but never its labels.
+    position: relative;
+    z-index: 2;
     color: #fff;
     display: flex; 
 }

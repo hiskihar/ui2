@@ -45,14 +45,16 @@ export class CallComponent implements OnInit, OnDestroy {
     /** After how many seconds they answer, or null if they never do. */
     private answerAt: number | null = null;
 
+    /** 0-3 dots after "Ringing", looping once a second. */
+    protected readonly dots = computed(() => this.elapsed() % 4);
+
     protected readonly answered = computed(() => this.phase() === 'connected');
 
     /** "Ringing" with 0-3 looping dots, the time since they answered as mm:ss, or "No answer". */
     protected readonly status = computed(() => {
         switch (this.phase()) {
             case 'ringing':
-                // Ringing, Ringing., Ringing.., Ringing..., and around again (once a second).
-                return 'Ringing' + '.'.repeat(this.elapsed() % 4);
+                return 'Ringing';
             case 'no-answer':
                 return 'No answer';
             case 'connected': {

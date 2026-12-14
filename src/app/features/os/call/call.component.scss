@@ -40,3 +40,9 @@ $call-gradient: radial-gradient(
     margin-top: dpx(10);
     font-size: dp(15);
 }
+
+// The dots still to come take up their width without showing, so "Ringing..."
+// keeps the same width (and the word the same place) as the dots loop.
+.unshown {
+    visibility: hidden;
+}
