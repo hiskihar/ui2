@@ -18,9 +18,15 @@
 }
 
 .shell {
-    // Largest 3/7 box that fits the host, capped at $phone-max-width.
+    // Largest 3/7 box that fits the host, capped at $phone-max-width on
+    // desktop; on touch screens and portrait windows the cap is lifted so the phone fills the
+    // screen (minus the host padding), however the device is scaled.
     // Floored to whole physical pixels so the shell edge never straddles one.
-    --phone-width: #{px-floor(min(#{$phone-max-width}, 100cqw, calc(100cqh * #{$design-width} / #{$design-height})))};
+    --phone-cap: #{$phone-max-width};
+    @media (pointer: coarse), (orientation: portrait) {
+        --phone-cap: 100000px;
+    }
+    --phone-width: #{px-floor(min(var(--phone-cap), 100cqw, calc(100cqh * #{$design-width} / #{$design-height})))};
     --dp: calc(var(--phone-width) / #{$design-width});
 
     --phone-height: #{px-floor(calc(var(--phone-width) * #{$design-height} / #{$design-width}))};

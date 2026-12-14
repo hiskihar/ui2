@@ -5,6 +5,17 @@
   <title>ui2</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Declared here (not in styles.scss) so the font URLs resolve against <base href>, which matters under a sub-path like /ui2/. -->
+  <style>
+@font-face {
+      font-family: 'Nokia Sans S60 Regular';
+      src: url('assets/fonts/Nokia-Sans-S60-Regular.woff2') format('woff2'),
+           url('assets/fonts/Nokia-Sans-S60-Regular.woff' ) format('woff' );
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+  }
+  </style>
   <link rel="icon" type="image/x-icon" href="favicon.ico">
 </head>
 <body>

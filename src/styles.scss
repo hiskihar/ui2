@@ -42,12 +42,4 @@ body {
     grid-template-columns: 1fr;
 }
 
-@font-face {
-    font-family: 'Nokia Sans S60 Regular';
-    src: url('/assets/fonts/Nokia-Sans-S60-Regular.woff2') format('woff2'),
-         url('/assets/fonts/Nokia-Sans-S60-Regular.woff' ) format('woff' );
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
-}
 
