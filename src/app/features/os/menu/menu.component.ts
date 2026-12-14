@@ -30,7 +30,7 @@ export class MenuComponent implements OnInit, OnDestroy {
         { name: 'Settings', opens: 'settings' },
         { name: 'Themes', opens: 'themes' },
         { name: 'Contacts', opens: 'contacts' },
-        { name: 'Gallery' },
+        { name: 'Gallery', opens: 'gallery' },
         { name: 'Messages', opens: 'messages' },
         { name: 'Store' },
         { name: 'Internet' },

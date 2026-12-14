@@ -43,6 +43,8 @@
         <app-messages #messages></app-messages>
         } @else if (osState.activeApp() === 'call') {
         <app-call #call></app-call>
+        } @else if (osState.activeApp() === 'gallery') {
+        <app-gallery #gallery></app-gallery>
         } @else if (osState.activeApp() === 'themes') {
         <app-themes #themes></app-themes>
         }
