@@ -3,6 +3,7 @@ import { Subscription } from 'rxjs';
 import { KeyboardService } from '../../../services/keyboard.service';
 import { OsStateService } from '../../../services/os-state.service';
 import { RING_TIMEOUT_SECONDS, sampleAnswerDelay, willAnswer } from '../../../models/call-sim';
+import { contactSubtext, contactTitle } from '../../../models/contact.models';
 import { NavBarComponent } from '../nav-bar/nav-bar.component';
 
 type Phase = 'ringing' | 'connected' | 'no-answer';
@@ -34,6 +35,8 @@ export class CallComponent implements OnInit, OnDestroy {
     private leaveTimer?: ReturnType<typeof setTimeout>;
 
     protected readonly target = this.osState.currentCall;
+    protected readonly title = computed(() => { const t = this.target(); return t ? contactTitle(t) : ''; });
+    protected readonly subtext = computed(() => { const t = this.target(); return t ? contactSubtext(t) : ''; });
 
     /** Seconds since the call was placed. */
     private readonly elapsed = signal(0);
@@ -44,11 +47,12 @@ export class CallComponent implements OnInit, OnDestroy {
 
     protected readonly answered = computed(() => this.phase() === 'connected');
 
-    /** "Ringing...", the time since they answered as mm:ss, or "No answer". */
+    /** "Ringing" with 0-3 looping dots, the time since they answered as mm:ss, or "No answer". */
     protected readonly status = computed(() => {
         switch (this.phase()) {
             case 'ringing':
-                return 'Ringing...';
+                // Ringing, Ringing., Ringing.., Ringing..., and around again (once a second).
+                return 'Ringing' + '.'.repeat(this.elapsed() % 4);
             case 'no-answer':
                 return 'No answer';
             case 'connected': {

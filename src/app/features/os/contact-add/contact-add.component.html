@@ -1,0 +1,16 @@
+<div class="app-container">
+    <div class="add">
+        <div class="title-area">
+            <h2>New contact</h2>
+        </div>
+        <div class="body">
+            <div class="label">Last name:</div>
+            <app-text-field [(text)]="last" [maxLength]="20" [active]="focus() === 'last'" (exit)="cancelled.emit()" />
+            <div class="label">First name:</div>
+            <app-text-field [(text)]="first" [maxLength]="20" [active]="focus() === 'first'" (exit)="cancelled.emit()" />
+            <div class="label">Phone number:</div>
+            <app-text-field [(text)]="phone" [numeric]="true" [maxLength]="20" [active]="focus() === 'phone'" (exit)="cancelled.emit()" />
+        </div>
+    </div>
+    <app-nav-bar [option]="''" [select]="'Save'" [back]="focusedText() ? 'Clear' : 'Back'"></app-nav-bar>
+</div>

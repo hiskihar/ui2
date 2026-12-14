@@ -12,6 +12,7 @@ import { CallComponent } from './call/call.component';
 import { MessagesComponent } from './messages/messages.component';
 import { LockComponent } from './lock/lock.component';
 import { LockNoticeComponent } from './lock-notice/lock-notice.component';
+import { TextModeService } from '../../services/text-mode.service';
 import { LockService } from '../../services/lock.service';
 import { SettingsService } from '../../services/settings.service';
 
@@ -27,6 +28,7 @@ export class OsComponent implements OnInit, OnDestroy {
 	public osState = inject(OsStateService);
 	protected settings = inject(SettingsService);
 	protected lock = inject(LockService);
+	protected textMode = inject(TextModeService);
 
 	time = signal(this.getFormattedTime());
 	connection = signal(3);

@@ -3,6 +3,7 @@ import { Subscription } from 'rxjs';
 import { KeyboardService } from '../../../services/keyboard.service';
 import { KeyEvent } from '../../../models/keypress.models';
 import { CaseMode, T9Engine } from '../../../models/t9';
+import { TextModeService } from '../../../services/text-mode.service';
 
 /** How long a typed character stays changeable by pressing the same key again. */
 const COMMIT_MS = 1000;
@@ -31,7 +32,7 @@ const CASE_LABELS: Record<CaseMode, string> = { lower: 'abc', capitalized: 'Abc'
 @Component({
     selector: 'app-text-field',
     standalone: true,
-    host: { '[class.inactive]': '!active()' },
+    host: { '[class.inactive]': '!active()', '[class.numeric]': 'numeric()' },
     templateUrl: './text-field.component.html',
     styleUrl: './text-field.component.scss',
 })
@@ -40,12 +41,15 @@ export class TextFieldComponent implements OnInit, OnDestroy {
     private sub!: Subscription;
     private commitTimer?: ReturnType<typeof setTimeout>;
     private engine = new T9Engine();
+    private textMode = inject(TextModeService);
 
     readonly text = model('');
     readonly active = input(true);
     /** Whether key 0 can type a new line. */
     readonly multiline = input(false);
     readonly maxLength = input<number>();
+    /** Digits only: every press (short or long) types the digit itself; other keys do nothing. */
+    readonly numeric = input(false);
     readonly initialCase = input<CaseMode>('capitalized');
 
     readonly symbolsRequested = output<void>();
@@ -67,6 +71,15 @@ export class TextFieldComponent implements OnInit, OnDestroy {
     protected readonly caseLabel = computed(() => CASE_LABELS[this.snapshot().caseMode]);
 
     constructor() {
+        // The status bar shows this field's case while it is the one being typed into.
+        effect(() => {
+            if (this.active() && !this.numeric()) {
+                this.textMode.show(this, this.caseLabel());
+            } else {
+                this.textMode.hide(this);
+            }
+        });
+
         // Losing the focus accepts the character being typed.
         effect(() => {
             if (!this.active()) {
@@ -91,12 +104,25 @@ export class TextFieldComponent implements OnInit, OnDestroy {
     }
 
     ngOnDestroy() {
+        this.textMode.hide(this);
         clearTimeout(this.commitTimer);
         this.sub.unsubscribe();
     }
 
     private handleKey({ id, isLongPress }: KeyEvent) {
         if (!this.active()) return;
+
+        if (this.numeric()) {
+            if (id.length !== 1 || id < '0' || id > '9') {
+                // Only digits, Back and the cursor keys do anything here.
+                if (id === '*' || id === '#') return;
+            } else {
+                this.engine.typeLiteral(id);
+                this.refresh();
+                this.text.set(this.engine.text);
+                return;
+            }
+        }
 
         if (id >= '0' && id <= '9' && id.length === 1) {
             isLongPress ? this.engine.typeLiteral(id) : this.engine.pressKey(id);

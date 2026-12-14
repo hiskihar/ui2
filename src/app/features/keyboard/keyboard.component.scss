@@ -279,7 +279,7 @@ svg {
 }
 
 .phone-icon {
-    transition: border-color 200ms ease-out, filter 200ms ease-out;
+    transition: border-color 80ms ease-out, filter 80ms ease-out;
     box-sizing: border-box;
     border: $pixel solid;
     border-bottom: none;
@@ -299,7 +299,7 @@ button {
 
 .line-icon {
     background-color: #222; // the keypad light is off
-    transition: background-color 200ms ease-out, filter 200ms ease-out;
+    transition: background-color 80ms ease-out, filter 80ms ease-out;
     width: px-inset(37.5%);
     height: $pixel;
 }

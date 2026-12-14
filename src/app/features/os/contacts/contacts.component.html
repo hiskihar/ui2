@@ -1,5 +1,15 @@
-@if (editing(); as person) {
+@if (adding()) {
+    <app-contact-add (done)="added($event)" (cancelled)="adding.set(false)" />
+} @else if (editing(); as person) {
     <app-contact-edit [name]="person.name" (saved)="rename(person, $event)" (cancelled)="editing.set(null)" />
+} @else if (details(); as person) {
+    <app-contact-details
+        [contact]="person"
+        (call)="call(person)"
+        (message)="messages.compose(person, 'contacts')"
+        (edit)="editing.set(person)"
+        (remove)="remove(person)"
+        (closed)="details.set(null)" />
 } @else {
     <div class="app-container">
         <div class="contacts">
@@ -8,7 +18,10 @@
             </div>
             <app-list [items]="contacts()" [active]="!optionsFor()" />
             @if (optionsFor(); as person) {
-                <app-modal [items]="contactOptions()" [title]="person.name" (closed)="optionsFor.set(null)" />
+                <app-modal [items]="contactOptions()" [title]="title(person)" (closed)="optionsFor.set(null)" />
+            }
+            @if (notice(); as text) {
+                <app-notice [text]="text" />
             }
         </div>
         <app-nav-bar

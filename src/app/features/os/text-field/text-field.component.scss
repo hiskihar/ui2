@@ -4,23 +4,25 @@
     display: block;
 }
 
+// A solid fill (--os-field follows light / dark); the field being typed into
+// takes the theme's selection gradient, like the selected row of a list.
 .field {
-    position: relative;
     box-sizing: border-box;
     min-height: dpx(26);
     padding: dpx(3) dpx(5);
-    // Pixel border: a crisp line that scales with the phone.
-    border: $pixel solid var(--os-fg);
-    background-color: var(--os-bg);
+    background: var(--os-field);
     color: var(--os-fg);
+}
+
+:host(:not(.inactive)) .field {
+    background: linear-gradient(to bottom, var(--os-select-from), var(--os-select-to));
+    color: #000;
 }
 
 .text {
     font-size: dp(15);
     white-space: pre-wrap;
     overflow-wrap: anywhere;
-    // Leave room for the case indicator.
-    padding-right: dpx(22);
 }
 
 // The character that is still being cycled is shown inverted.
@@ -29,12 +31,17 @@
     color: var(--os-bg);
 }
 
+:host(:not(.inactive)) .pending {
+    background-color: #000;
+    color: #fff;
+}
+
 .cursor {
     display: inline-block;
     width: 0;
     height: 1em;
     vertical-align: text-bottom;
-    border-left: $pixel solid var(--os-fg);
+    border-left: $pixel solid currentColor;
     animation: blink 1s steps(1) infinite;
 }
 
@@ -44,18 +51,7 @@
     }
 }
 
-.mode {
-    position: absolute;
-    top: dpx(3);
-    right: dpx(5);
-    font-size: dp(11);
-    opacity: 0.7;
-}
-
-// A field that isn't being typed into shows no cursor or case indicator.
-:host(.inactive) {
-    .cursor,
-    .mode {
-        visibility: hidden;
-    }
+// A field that isn't being typed into shows no cursor.
+:host(.inactive) .cursor {
+    visibility: hidden;
 }

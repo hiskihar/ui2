@@ -1,7 +1,7 @@
 <div class="app-container">
     <div class="call">
-        <div class="name">{{ target()?.name }}</div>
-        <div class="phone">{{ target()?.phone }}</div>
+        <div class="name">{{ title() }}</div>
+        <div class="phone">{{ subtext() }}</div>
         <div class="status" [class.answered]="answered()">{{ status() }}</div>
     </div>
     <app-nav-bar [option]="''" [select]="''" [back]="'End'"></app-nav-bar>

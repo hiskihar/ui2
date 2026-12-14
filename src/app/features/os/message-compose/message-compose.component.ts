@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit, computed, inject, input, signal } from '@angular/core';
 import { Subscription } from 'rxjs';
-import { Contact } from '../../../models/contact.models';
+import { Contact, contactTitle, contactSubtext } from '../../../models/contact.models';
 import { ContactsService } from '../../../services/contacts.service';
 import { KeyboardService } from '../../../services/keyboard.service';
 import { MessagesService } from '../../../services/messages.service';
@@ -40,9 +40,12 @@ export class MessageComposeComponent implements OnInit, OnDestroy {
     protected readonly focus = signal<Focus>('to');
     protected readonly picking = signal(false);
 
+    protected readonly title = contactTitle;
+    protected readonly subtext = contactSubtext;
+
     protected readonly choices = computed<ListItem[]>(() =>
         this.contacts.people().map(person => ({
-            title: person.name,
+            title: contactTitle(person),
             actions: {
                 select: () => {
                     this.to.set(person);

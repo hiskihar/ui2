@@ -23,7 +23,8 @@
     min-height: 0;
 }
 
-// Dims everything, the soft-key bar included, and sits under the sheet.
+// Always dims the wallpaper and the soft-key bar's background (not the labels
+// or the status bar), and sits under the hint sheet.
 .dim {
     position: absolute;
     inset: 0;

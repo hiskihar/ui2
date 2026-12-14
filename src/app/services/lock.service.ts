@@ -1,5 +1,5 @@
 import { Injectable, inject, signal } from '@angular/core';
-import { KeyboardService } from './keyboard.service';
+import { KeyboardService, dismissesNotice } from './keyboard.service';
 import { OsStateService } from './os-state.service';
 import { KeyEvent } from '../models/keypress.models';
 
@@ -46,6 +46,7 @@ export class LockService {
     /** The "Keypad locked / unlocked" notice, for 2 s after each lock or unlock. */
     readonly notice = this._notice.asReadonly();
     private noticeTimer?: ReturnType<typeof setTimeout>;
+    private releaseCapture?: () => void;
 
     private modalTimer?: ReturnType<typeof setTimeout>;
     private sleepTimer?: ReturnType<typeof setTimeout>;
@@ -102,18 +103,27 @@ export class LockService {
     }
 
     private showMessage(message: LockMessage) {
-        // The hint replaces the "Keypad locked / unlocked" notice.
-        this._notice.set(null);
-        clearTimeout(this.noticeTimer);
+        this.hideNotice();
         this._message.set(message);
         clearTimeout(this.modalTimer);
         this.modalTimer = setTimeout(() => this._message.set(null), LOCK_MODAL_MS);
     }
 
     private showNotice(notice: 'locked' | 'unlocked') {
+        this.hideNotice();
         this._notice.set(notice);
+        this.noticeTimer = setTimeout(() => this.hideNotice(), NOTICE_MS);
+        // A modal: no key does anything else until it is gone; Back / Decline dismiss it.
+        this.releaseCapture = this.keyboard.capture(event => {
+            if (dismissesNotice(event)) this.hideNotice();
+        });
+    }
+
+    private hideNotice() {
+        this._notice.set(null);
         clearTimeout(this.noticeTimer);
-        this.noticeTimer = setTimeout(() => this._notice.set(null), NOTICE_MS);
+        this.releaseCapture?.();
+        this.releaseCapture = undefined;
     }
 
     private unlock() {
@@ -129,8 +139,7 @@ export class LockService {
         this.sleepTimer = setTimeout(() => {
             this._screenOn.set(false);
             this._message.set(null);
-            this._notice.set(null);
-            clearTimeout(this.noticeTimer);
+            this.hideNotice();
             clearTimeout(this.modalTimer);
         }, SCREEN_OFF_MS);
     }

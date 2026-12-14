@@ -7,8 +7,8 @@
             <div class="label">To:</div>
             <div class="recipient" [class.focused]="focus() === 'to'">
                 @if (to(); as person) {
-                    <div class="name">{{ person.name }}</div>
-                    <div class="phone">{{ person.phone }}</div>
+                    <div class="name">{{ title(person) }}</div>
+                    <div class="phone">{{ subtext(person) }}</div>
                 } @else {
                     <div class="placeholder">Select contact</div>
                 }

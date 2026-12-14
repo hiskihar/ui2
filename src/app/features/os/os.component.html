@@ -20,6 +20,12 @@
                     <div class="bottom"></div>
                 </div>
             </div>
+            @if (textMode.label(); as label) {
+            <div class="text-mode">
+                <div class="text-mode-icon"></div>
+                <div class="text-mode-label">{{ label }}</div>
+            </div>
+            }
             <span class="time">{{ time() }}</span>
         </div>
 

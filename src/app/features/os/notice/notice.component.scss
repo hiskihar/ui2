@@ -1,0 +1,24 @@
+@use 'sizing' as *;
+
+:host {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background-color: #0008;
+}
+
+.box {
+    box-sizing: border-box;
+    min-height: dpx(84); // 35% of the 240dp screen
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: dpx(5);
+    text-align: center;
+    font-size: dp(15);
+    background-color: var(--os-bg);
+    color: var(--os-fg);
+    border-top: $pixel solid var(--os-track);
+}

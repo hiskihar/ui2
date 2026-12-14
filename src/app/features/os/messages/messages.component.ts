@@ -17,6 +17,8 @@ function formatTime(date: Date): string {
  * the "New text message" screen, which other apps can open directly
  * (MessagesService.compose).
  */
+import { contactTitle } from '../../../models/contact.models';
+
 @Component({
     selector: 'app-messages',
     templateUrl: './messages.component.html',
@@ -33,7 +35,7 @@ export class MessagesComponent implements OnInit, OnDestroy {
     protected readonly items = computed<ListItem[]>(() => [
         { title: 'New message', actions: { select: () => this.messages.compose(null, 'messages') } },
         ...this.messages.sent().map(message => ({
-            title: `To ${message.to.name}`,
+            title: `To ${contactTitle(message.to)}`,
             subtext: message.text,
             value: formatTime(message.sentAt),
         })),

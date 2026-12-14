@@ -23,8 +23,24 @@ export class ContactsService {
 
     readonly people = this._people.asReadonly();
 
-    rename(contact: Contact, name: string) {
-        this._people.update(list => list.map(c => (c === contact ? { ...c, name } : c)));
+    /** Adds a contact. Any of the three can be empty. */
+    add(firstName: string, lastName: string, phone: string): Contact {
+        const contact: Contact = {
+            name: [firstName, lastName].map(part => part.trim()).filter(Boolean).join(' '),
+            firstName: firstName.trim(),
+            lastName: lastName.trim(),
+            phone: phone.trim(),
+            answerChance: 0.3 + Math.random() * 0.6, // placeholder: whoever it is, they may or may not pick up
+        };
+        this._people.update(list => [...list, contact]);
+        return contact;
+    }
+
+    /** Renames a contact (the new name counts as the first name). Returns the updated contact. */
+    rename(contact: Contact, name: string): Contact {
+        const renamed: Contact = { ...contact, name, firstName: undefined, lastName: undefined };
+        this._people.update(list => list.map(c => (c === contact ? renamed : c)));
+        return renamed;
     }
 
     remove(contact: Contact) {

@@ -36,6 +36,7 @@
     --os-fg: #000;
     --os-track: #bbb;
     --os-thumb: #777;
+    --os-field: #ddd; // text fields
     // Selected row / menu cell gradient (themes override these).
     --os-select-from: #7ce467;
     --os-select-to: #6ccf58;
@@ -54,6 +55,7 @@
         --os-fg: #e8ecef;
         --os-track: #2c3238;
         --os-thumb: #8a949e;
+        --os-field: #2a3138;
     }
     display: flex;
     flex-direction: column;
@@ -120,6 +122,23 @@
     &.active {
         border-left-color: #fff;
     }
+}
+
+// The case of the text field being typed into: a square icon and "abc".
+// Divs, not spans (the status bar pushes every span to the right).
+.text-mode {
+    display: flex;
+    align-items: center;
+    gap: dp(2);
+    font-size: dp(14); // same as the time
+    line-height: 1;
+}
+
+.text-mode-icon {
+    box-sizing: border-box;
+    width: dpx(10);
+    height: dpx(10);
+    border: $pixel solid #fff;
 }
 
 .time {

@@ -1,0 +1,33 @@
+@use 'sizing' as *;
+@use 'app-screen' as *;
+
+@include app-screen;
+
+.details {
+    position: relative; // the options modal covers this area
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0;
+    min-height: 0;
+}
+
+.body {
+    padding: 0 dpx(5);
+}
+
+.label {
+    margin: dpx(3) 0;
+    font-size: dp(11);
+    opacity: 0.7;
+}
+
+// Read-only, so the same fill as a text field that isn't being typed into.
+.value {
+    box-sizing: border-box;
+    min-height: dpx(26);
+    padding: dpx(3) dpx(5);
+    background: var(--os-field);
+    font-size: dp(15);
+    overflow-wrap: anywhere;
+}
