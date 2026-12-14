@@ -1,0 +1,59 @@
+@use 'sizing' as *;
+
+:host {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+}
+
+.app-container {
+    background-image: url('../wallpaper.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+// Each theme brings its own wallpaper (`.theme-<id>` is set on the OS screen).
+:host-context(.theme-lavender) .app-container {
+    background-image: url('../lavender.jpg');
+}
+
+.lock {
+    flex: 1 1 0;
+    min-height: 0;
+}
+
+// Dims everything, the soft-key bar included, and sits under the sheet.
+.dim {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background-color: #0008;
+}
+
+.app-container {
+    position: relative;
+}
+
+.lock {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+// Same look as the modal sheet, pinned above the soft keys.
+.sheet {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: dpx(84); // 35% of the 240dp screen
+    padding: dpx(5);
+    text-align: center;
+    font-size: dp(15);
+    background-color: var(--os-bg);
+    color: var(--os-fg);
+    border-top: $pixel solid var(--os-track);
+}

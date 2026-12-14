@@ -1,0 +1,8 @@
+<div class="box" [class.with-icon]="notice() === 'unlocked'">
+    @if (notice() === 'unlocked') {
+        <!-- Placeholder for the checkmark PNG: replace this div with
+             <img class="icon" src="assets/icons/<file>.png" alt=""> -->
+        <div class="icon placeholder" aria-hidden="true"></div>
+    }
+    <span class="text">{{ notice() === 'unlocked' ? 'Keypad unlocked' : 'Keypad locked' }}</span>
+</div>

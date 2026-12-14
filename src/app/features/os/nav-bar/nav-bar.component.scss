@@ -1,6 +1,8 @@
 @use 'sizing' as *;
 
 .nav-bar {
+    box-sizing: border-box;
+    height: var(--nav-bar-height);
     padding: dp(1.25) dp(2.5) dp(1.25) dp(2.5);
     background: linear-gradient(180deg, transparent, #000c);
     display: grid;

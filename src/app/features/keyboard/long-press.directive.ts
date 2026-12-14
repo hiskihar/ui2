@@ -2,6 +2,7 @@
 import { Directive, Input, Output, EventEmitter, HostListener, ElementRef, inject } from '@angular/core';
 import { PhoneKey } from '../../models/keypress.models';
 import { AudioService } from '../../services/audio.service';
+import { LockService } from '../../services/lock.service';
 
 @Directive({
     selector: '[appLongPress]',
@@ -9,6 +10,7 @@ import { AudioService } from '../../services/audio.service';
 })
 export class LongPressDirective {
     private audioService = inject(AudioService);
+    private lock = inject(LockService);
     private host = inject<ElementRef<HTMLElement>>(ElementRef);
 
     /** The button this is on. */
@@ -49,6 +51,7 @@ export class LongPressDirective {
             this.host.nativeElement.classList.add('pressed');
         }
 
+        this.lock.wake(); // lights the screen (and keys) the moment a key goes down
         this.audioService.playKeyDown();
 
         this.longPressTimeout = setTimeout(() => {

@@ -7,6 +7,7 @@ const STORAGE_KEY = 'dumbphone.settings';
 interface StoredSettings {
     darkMode: boolean;
     theme: ThemeId;
+    backlight: boolean;
 }
 
 /**
@@ -24,8 +25,16 @@ export class SettingsService {
     private readonly _theme = signal<ThemeId>(this.load().theme);
     readonly theme = this._theme.asReadonly();
 
+    /** Whether the keys light up when pressed. */
+    private readonly _backlight = signal(this.load().backlight);
+    readonly backlight = this._backlight.asReadonly();
+
     constructor() {
-        effect(() => this.save({ darkMode: this._darkMode(), theme: this._theme() }));
+        effect(() => this.save({ darkMode: this._darkMode(), theme: this._theme(), backlight: this._backlight() }));
+    }
+
+    toggleBacklight() {
+        this._backlight.update(on => !on);
     }
 
     setTheme(theme: ThemeId) {
@@ -37,7 +46,7 @@ export class SettingsService {
     }
 
     private load(): StoredSettings {
-        const defaults: StoredSettings = { darkMode: false, theme: DEFAULT_THEME };
+        const defaults: StoredSettings = { darkMode: false, theme: DEFAULT_THEME, backlight: true };
         if (!this.isBrowser) return defaults;
 
         try {
@@ -45,6 +54,7 @@ export class SettingsService {
             return {
                 darkMode: stored.darkMode === true,
                 theme: isThemeId(stored.theme) ? stored.theme : DEFAULT_THEME,
+                backlight: stored.backlight !== false,
             };
         } catch {
             return defaults; // unreadable or storage unavailable

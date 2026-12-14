@@ -26,6 +26,11 @@ export class SettingsComponent implements OnInit, OnDestroy {
             value: this.settings.darkMode() ? 'On' : 'Off',
             actions: { select: () => this.settings.toggleDarkMode() },
         },
+        {
+            title: 'Keypad light',
+            value: this.settings.backlight() ? 'On' : 'Off',
+            actions: { select: () => this.settings.toggleBacklight() },
+        },
     ]);
 
     ngOnInit() {

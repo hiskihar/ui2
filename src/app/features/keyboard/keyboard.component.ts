@@ -6,6 +6,7 @@ import { PhoneKey } from '../../models/keypress.models';
 import { phoneKeyFor } from '../../models/physical-keymap';
 import { ARROW_DIRECTIONS, KEY_NAVIGATION } from '../../models/keyboard-navigation';
 import { OsStateService } from '../../services/os-state.service';
+import { BacklightService } from '../../services/backlight.service';
 
 @Component({
 	selector: 'app-keyboard',
@@ -18,6 +19,7 @@ export class KeyboardComponent {
 	private platformId = inject(PLATFORM_ID);
 	private osState = inject(OsStateService);
 	private keyboardService = inject(KeyboardService);
+	protected backlight = inject(BacklightService);
 
 	keyboardButtons: { name: string; num: PhoneKey; alt: string }[] = [
 		{'name': 'one',   'num': '1', 'alt': 'ꝏ'   }, 

@@ -10,19 +10,23 @@ import { SettingsComponent } from './settings/settings.component';
 import { ThemesComponent } from './themes/themes.component';
 import { CallComponent } from './call/call.component';
 import { MessagesComponent } from './messages/messages.component';
+import { LockComponent } from './lock/lock.component';
+import { LockNoticeComponent } from './lock-notice/lock-notice.component';
+import { LockService } from '../../services/lock.service';
 import { SettingsService } from '../../services/settings.service';
 
 @Component({
 	selector: 'app-os',
 	templateUrl: './os.component.html',
 	styleUrls: ['./os.component.scss'],
-	imports: [HomeComponent, MenuComponent, ContactsComponent, SettingsComponent, ThemesComponent, CallComponent, MessagesComponent],
+	imports: [HomeComponent, MenuComponent, ContactsComponent, SettingsComponent, ThemesComponent, CallComponent, MessagesComponent, LockComponent, LockNoticeComponent],
 })
 export class OsComponent implements OnInit, OnDestroy {
 
 	private keyboardService = inject(KeyboardService);
 	public osState = inject(OsStateService);
 	protected settings = inject(SettingsService);
+	protected lock = inject(LockService);
 
 	time = signal(this.getFormattedTime());
 	connection = signal(3);

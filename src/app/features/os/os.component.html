@@ -1,5 +1,6 @@
 <div class="screen">
-    <div class="os" [class]="'theme-' + settings.theme()" [class.dark]="settings.darkMode()">
+    <div class="os" [class]="'theme-' + settings.theme()" [class.dark]="settings.darkMode()" [class.off]="!lock.screenOn()">
+        @if (lock.screenOn()) {
         <div class="status-bar">
             <div class="connection">
                 @for (item of [].constructor(4); track $index) {
@@ -22,7 +23,9 @@
             <span class="time">{{ time() }}</span>
         </div>
 
-        @if (osState.activeApp() === 'home') {
+        @if (lock.locked()) {
+        <app-lock></app-lock>
+        } @else if (osState.activeApp() === 'home') {
         <app-home #home></app-home>
         } @else if (osState.activeApp() === 'menu') {
         <app-menu #menu></app-menu>
@@ -36,6 +39,10 @@
         <app-call #call></app-call>
         } @else if (osState.activeApp() === 'themes') {
         <app-themes #themes></app-themes>
+        }
+        @if (lock.notice(); as notice) {
+        <app-lock-notice [notice]="notice"></app-lock-notice>
+        }
         }
     </div>
 </div>

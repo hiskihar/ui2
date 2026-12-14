@@ -1,4 +1,4 @@
-<div class="keyboard" (focusin)="onFocusIn($event)" (focusout)="onFocusOut($event)">
+<div class="keyboard" [class.backlit]="backlight.on()" (focusin)="onFocusIn($event)" (focusout)="onFocusOut($event)">
     <div class="special">
 
         <div class="button-container option">

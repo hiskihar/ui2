@@ -69,9 +69,45 @@ svg {
         var(--r-top) var(--r-top) var(--r-bottom-y) var(--r-bottom-y);
 
     box-shadow: 
-        0 dp(1) dp(2) 0 #bbb,
+        0 dp(1.5) dp(1.5) dp(-0.5) #bbb,
         0 dp(-1) dp(1) 0 #888,
-        inset 0 dp(-6) dp(24) 0 #222;
+        inset 0 dp(-12) dp(32) 0 #222;
+
+    // Pressing Option or Back shades the keyboard's matching top corner, fading
+    // out towards the bottom middle. Gradients can't be transitioned, so the
+    // shading is a layer that fades in and out (ease-out) instead. The layer is
+    // see-through black (not a solid colour) so the inset shadow stays visible
+    // under it. 40% black over #555 is the same as #333.
+    position: relative;
+    isolation: isolate; // keeps the shading above the background but below the keys
+
+    &::before,
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        border-radius: inherit;
+        corner-shape: inherit;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 80ms ease-out;
+    }
+
+    // From the top left corner towards the bottom middle.
+    &::before {
+        background: linear-gradient(160deg, rgb(0 0 0 / 30%) 0%, transparent 20%);
+    }
+
+    // From the top right corner towards the bottom middle.
+    &::after {
+        background: linear-gradient(200deg, rgb(0 0 0 / 30%) 0%, transparent 20%);
+    }
+
+    &:has(.special > .option > button:is(:active, .pressed))::before,
+    &:has(.special > .back > button:is(:active, .pressed))::after {
+        opacity: 1;
+    }
 }
 
 .special {
@@ -119,7 +155,13 @@ svg {
     justify-content: center;
     align-items: center;
 }
-
+// Pressing Select: the centre button's layer (see .select-appearance::after,
+// #555 at the bottom middle fading to #333 by the top middle) fades in.
+.special:has(.dpad-buttons > button.select:is(:active, .pressed)) {
+    & > .dpad-appearance.outer > .dpad-appearance.inner > .select-appearance::after {
+        opacity: 1;
+    }
+}
 
 /* STANDARD BUTTONS: Hover (only if no focus) & Focus */
 .keyboard:not(:has(button:focus-visible)) .button-container:has(> button:hover) > .visual,
@@ -175,10 +217,10 @@ svg {
 .option, .back {
     & > .visual {
         justify-self: center;
-        width: px-inset(14%);
-        height: dpx(21);
+        width: px-inset(9.1%);
+        height: dpx(27);
         border-radius: 999px;
-        margin-top: dpx(15);
+        margin-top: dpx(13);
     }
 
     & > .appearance {
@@ -212,16 +254,18 @@ svg {
     & > .visual {
         justify-self: center;
         width: px-inset(9.1%);
-        height: dpx(30);
+        height: dpx(27);
         border-radius: 999px;
         margin-top: 0;
     }
 
+    // The handsets' colours with the keypad light off (they're brighter when
+    // it's on, see .keyboard.backlit below).
     &:is(.accept) > .appearance > .phone-icon {
-        border-color: oklch(75% 0.15 150);
+        border-color: oklch(30% 0.05 150);
     }
     &:is(.decline) > .appearance > .phone-icon {
-        border-color: oklch(75% 0.15 25);
+        border-color: oklch(30% 0.05 25);
     }
 }
 
@@ -235,6 +279,7 @@ svg {
 }
 
 .phone-icon {
+    transition: border-color 200ms ease-out, filter 200ms ease-out;
     box-sizing: border-box;
     border: $pixel solid;
     border-bottom: none;
@@ -253,7 +298,8 @@ button {
 }
 
 .line-icon {
-    background-color: white;
+    background-color: #222; // the keypad light is off
+    transition: background-color 200ms ease-out, filter 200ms ease-out;
     width: px-inset(37.5%);
     height: $pixel;
 }
@@ -274,9 +320,29 @@ button {
 }
 
 .button-container.number > .appearance {
+    position: relative;
     box-shadow: 
         inset 0 dp(1) dp(1) 0 #fff3,
         inset 0 dp(-8) dp(12) dp(-4) #0004;
+
+    // The pressed look: a layer that fades in, like on the Select button. It's
+    // behind the text (z-index -1 inside the .appearance's own stacking
+    // context, above its background and shadows), so the text isn't affected.
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        border-radius: inherit;
+        corner-shape: inherit;
+        box-shadow: inset 0 dp(8) dp(16) dp(-4) rgb(34 34 34 / 50%);
+        opacity: 0;
+        transition: opacity 80ms ease-out;
+    }
+}
+
+.button-container.number:has(> button:is(:active, .pressed)) > .appearance::before {
+    opacity: 1;
 }
 /*
 .button-container.number.center-col > .appearance {
@@ -428,12 +494,26 @@ button {
     .select-appearance {
         width: px-inset(10%);
         height: px-inset(10%);
+        position: relative;
         background: #555;
         border: $pixel solid #222;
         border-radius: 28%;
         box-shadow: 
             0 0 dp(5) dp(2.5) #999,
             inset 0 dp(0.5) dp(1) dp(0.5) #fff4;
+
+        // The pressed look is a layer on top that fades in (gradients can't be
+        // transitioned). Being on top, it also covers the inset highlight, as
+        // a pressed-down button would.
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: radial-gradient(circle farthest-side at bottom, #555, #444);
+            opacity: 0;
+            transition: opacity 80ms ease-out;
+        }
     }
 }
 
@@ -443,7 +523,37 @@ button {
     align-items: baseline;
     gap: dp(6);
 
+    // The key's light: dim text when it's off, white with a faint glow when on.
+    color: #222;
+    transition: color 50ms ease-out, text-shadow 50ms ease-out;
+
     &.reverse { flex-direction: row-reverse; }
+}
+
+// The keypad light is on: white text and icons with a faint white glow
+// (drop-shadow follows the shape of the icons).
+$backlight-glow: 0 0 dp(8) rgb(255 255 255 / 20%);
+
+.keyboard.backlit {
+    .key-content {
+        color: #fff;
+        text-shadow: $backlight-glow;
+    }
+
+    .line-icon {
+        background-color: #fff;
+        filter: drop-shadow($backlight-glow);
+    }
+
+    .accept > .appearance > .phone-icon {
+        border-color: oklch(75% 0.15 150);
+        filter: drop-shadow($backlight-glow);
+    }
+
+    .decline > .appearance > .phone-icon {
+        border-color: oklch(75% 0.15 25);
+        filter: drop-shadow($backlight-glow);
+    }
 }
 
 .alt { font-size: 0.75em; }

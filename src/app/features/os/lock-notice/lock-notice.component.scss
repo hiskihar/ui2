@@ -1,0 +1,60 @@
+@use 'sizing' as *;
+
+// Covers the OS screen below the 20dp status bar, dims it (soft-key bar
+// included) and pins the box right above the soft-key bar.
+:host {
+    position: absolute;
+    inset: dpx(20) 0 0 0;
+    z-index: 10;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: var(--nav-bar-height); // the box touches the soft-key bar
+    background-color: #0008;
+}
+
+.box {
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: dpx(84); // 35% of the 240dp screen
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: dpx(5);
+
+    &.with-icon { padding-right: dpx(46); } // room for the icon
+    background-color: var(--os-bg);
+    color: var(--os-fg);
+    border-block: $pixel solid var(--os-track);
+    font-size: dp(15);
+}
+
+.icon {
+    // Pinned to the right edge, centred vertically.
+    position: absolute;
+    right: dpx(8);
+    top: 50%;
+    transform: translateY(-50%);
+    width: dpx(32);
+    height: dpx(32);
+}
+
+// Stand-in until the PNG arrives: a green disc with a check.
+.placeholder {
+    border-radius: 50%;
+    background: var(--os-select-to);
+
+    &::after {
+        // (position: absolute is inherited from .icon)
+        content: '';
+        position: absolute;
+        left: 33%;
+        top: 18%;
+        width: 22%;
+        height: 42%;
+        border: solid #fff;
+        border-width: 0 dp(3) dp(3) 0;
+        transform: rotate(45deg);
+    }
+}
