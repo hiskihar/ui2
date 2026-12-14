@@ -65,6 +65,17 @@
     font-family: 'Nokia Sans S60 Regular', sans-serif;
 }
 
+.os::after {
+    // A faint sheen over the display, on top of everything, so the screen is
+    // still visible when it is off, like glass on a real phone.
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 100;
+    background-color: #ffffff08;
+    pointer-events: none;
+}
+
 .status-bar {
     height: dpx(20);
     flex: 0 0 auto; 

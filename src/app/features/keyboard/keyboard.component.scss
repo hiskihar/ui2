@@ -524,7 +524,7 @@ button {
     gap: dp(6);
 
     // The key's light: dim text when it's off, white with a faint glow when on.
-    color: #222;
+    color: #111;
     transition: color 50ms ease-out, text-shadow 50ms ease-out;
 
     &.reverse { flex-direction: row-reverse; }
@@ -623,25 +623,25 @@ $backlight-glow: 0 0 dp(8) rgb(255 255 255 / 20%);
 .special {
 
 
-    &:has(> .dpad-buttons > button.up:is(:active, .pressed)) .dpad-appearance.outer {
+    &.dpad-up .dpad-appearance.outer {
         --up: 1;
         & > .inner {
             --up: 1;
         }
     }
-    &:has(> .dpad-buttons > button.down:is(:active, .pressed)) .dpad-appearance.outer {
+    &.dpad-down .dpad-appearance.outer {
         --down: 1;
         & > .inner {
             --down: 1;
         }
     }
-    &:has(> .dpad-buttons > button.left:is(:active, .pressed)) .dpad-appearance.outer {
+    &.dpad-left .dpad-appearance.outer {
         --left: 1;
         & > .inner {
             --left: 1;
         }
     }
-    &:has(> .dpad-buttons > button.right:is(:active, .pressed)) .dpad-appearance.outer {
+    &.dpad-right .dpad-appearance.outer {
         --right: 1;
         & > .inner {
             --right: 1;

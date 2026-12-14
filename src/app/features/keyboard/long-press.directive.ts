@@ -24,6 +24,8 @@ export class LongPressDirective {
     @Output() shortPress = new EventEmitter<Event>();
     @Output() longPress = new EventEmitter<Event>();
     @Output() extraLongPress = new EventEmitter<Event>();
+    /** true when the key goes down, false when it is released or the press is cancelled. */
+    @Output() pressChange = new EventEmitter<boolean>();
 
     private longPressTimeout: any;
     private extraLongPressTimeout: any;
@@ -42,6 +44,7 @@ export class LongPressDirective {
         if (this.isPressed) return;
 
         this.isPressed = true;
+        this.pressChange.emit(true);
         this.longPressActive = false;
         this.extraLongPressActive = false;
 
@@ -52,7 +55,7 @@ export class LongPressDirective {
         }
 
         this.lock.wake(); // lights the screen (and keys) the moment a key goes down
-        this.audioService.playKeyDown();
+        this.audioService.playKeyDown(this.key);
 
         this.longPressTimeout = setTimeout(() => {
             this.longPressActive = true;
@@ -77,11 +80,12 @@ export class LongPressDirective {
         const cancelled = event.type === 'mouseleave' || event.type === 'blur';
 
         this.isPressed = false;
+        this.pressChange.emit(false);
         this.host.nativeElement.classList.remove('pressed');
         clearTimeout(this.longPressTimeout);
         clearTimeout(this.extraLongPressTimeout);
 
-        this.audioService.playKeyUp();
+        this.audioService.playKeyUp(this.key);
 
         if (!this.longPressActive && !cancelled) {
             this.shortPress.emit(event);

@@ -1,5 +1,5 @@
 <div class="keyboard" [class.backlit]="backlight.on()" (focusin)="onFocusIn($event)" (focusout)="onFocusOut($event)">
-    <div class="special">
+    <div class="special" [class]="dpadClass()">
 
         <div class="button-container option">
             <div class="visual"></div>
@@ -32,11 +32,11 @@
         </div>
 
         <div class="dpad-buttons">
-            <button class="dpad-key up"     appLongPress="up" [attr.tabindex]="tabIndexOf('up')" (shortPress)="onShortPress('up')"     (longPress)="onLongPress('up')"    ></button>
-            <button class="dpad-key left"   appLongPress="left" [attr.tabindex]="tabIndexOf('left')" (shortPress)="onShortPress('left')"   (longPress)="onLongPress('left')"  ></button>
+            <button class="dpad-key up"     appLongPress="up" (pressChange)="onDpadPress('up', $event)" [attr.tabindex]="tabIndexOf('up')" (shortPress)="onShortPress('up')"     (longPress)="onLongPress('up')"    ></button>
+            <button class="dpad-key left"   appLongPress="left" (pressChange)="onDpadPress('left', $event)" [attr.tabindex]="tabIndexOf('left')" (shortPress)="onShortPress('left')"   (longPress)="onLongPress('left')"  ></button>
             <button class="dpad-key select" appLongPress="select" [attr.tabindex]="tabIndexOf('select')" (shortPress)="onShortPress('select')" (longPress)="onLongPress('select')"></button>
-            <button class="dpad-key right"  appLongPress="right" [attr.tabindex]="tabIndexOf('right')" (shortPress)="onShortPress('right')"  (longPress)="onLongPress('right')" ></button>
-            <button class="dpad-key down"   appLongPress="down" [attr.tabindex]="tabIndexOf('down')" (shortPress)="onShortPress('down')"   (longPress)="onLongPress('down')"  ></button>
+            <button class="dpad-key right"  appLongPress="right" (pressChange)="onDpadPress('right', $event)" [attr.tabindex]="tabIndexOf('right')" (shortPress)="onShortPress('right')"  (longPress)="onLongPress('right')" ></button>
+            <button class="dpad-key down"   appLongPress="down" (pressChange)="onDpadPress('down', $event)" [attr.tabindex]="tabIndexOf('down')" (shortPress)="onShortPress('down')"   (longPress)="onLongPress('down')"  ></button>
         </div>
 
         <div class="button-container back">

@@ -12,6 +12,10 @@
 }
 
 .nav-label {
+    // A screen can lift the labels above its own overlays (e.g. the lock
+    // screen's dim) by setting these; otherwise they stay in normal flow.
+    position: var(--nav-label-position, static);
+    z-index: var(--nav-label-z, auto);
     color: #fff;
     display: flex; 
 }
@@ -29,4 +33,9 @@
 .nav-label.back {
     justify-content: flex-end;
     font-size: dp(15);
+}
+
+// The "Keypad locked / unlocked" notice hides the soft-key labels while it is up.
+:host-context(.notice-open) .nav-label {
+    visibility: hidden;
 }

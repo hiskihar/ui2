@@ -1,4 +1,4 @@
-import { Component, HostListener, signal, inject, viewChildren, PLATFORM_ID } from '@angular/core';
+import { Component, HostListener, computed, signal, inject, viewChildren, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { LongPressDirective } from './long-press.directive';
 import { KeyboardService } from '../../services/keyboard.service';
@@ -130,6 +130,27 @@ export class KeyboardComponent {
 	private isTypingTarget(target: EventTarget | null): boolean {
 		return target instanceof HTMLElement &&
 			(target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName));
+	}
+
+	// --- D-pad pressed look ------------------------------------------------
+	// The d-pad's metallic shading is driven by --up / --down / --left / --right,
+	// which only make sense one direction at a time. Several arrows can be held
+	// at once, so only the most recently pressed one is drawn as pressed; when
+	// it is released the one pressed before it takes over again.
+
+	private readonly heldArrows = signal<PhoneKey[]>([]);
+
+	/** The class on .special that draws the pressed d-pad arrow, if any. */
+	protected readonly dpadClass = computed(() => {
+		const held = this.heldArrows();
+		return held.length ? `dpad-${held[held.length - 1]}` : '';
+	});
+
+	onDpadPress(key: PhoneKey, down: boolean) {
+		this.heldArrows.update(held => {
+			const rest = held.filter(k => k !== key);
+			return down ? [...rest, key] : rest;
+		});
 	}
 
 	onShortPress(keyId: PhoneKey) {

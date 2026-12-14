@@ -1,5 +1,5 @@
 <div class="screen">
-    <div class="os" [class]="'theme-' + settings.theme()" [class.dark]="settings.darkMode()" [class.off]="!lock.screenOn()">
+    <div class="os" [class]="'theme-' + settings.theme()" [class.dark]="settings.darkMode()" [class.off]="!lock.screenOn()" [class.notice-open]="!!lock.notice()">
         @if (lock.screenOn()) {
         <div class="status-bar">
             <div class="connection">
