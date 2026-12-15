@@ -1,8 +1,5 @@
 import { Injectable, signal } from '@angular/core';
 
-/** The longest number the dialer takes. */
-export const MAX_DIAL_LENGTH = 20;
-
 /**
  * The number being typed on the home screen. While it isn't empty the number
  * modal is open.
@@ -15,7 +12,7 @@ export class DialerService {
     readonly number = this._number.asReadonly();
 
     append(char: string) {
-        this._number.update(n => (n.length < MAX_DIAL_LENGTH ? n + char : n));
+        this._number.update(n => n + char);
     }
 
     /** Removes the last character. */

@@ -10,6 +10,9 @@
             {{ status() }}
         }
         </div>
+        @if (phase() === 'ended') {
+            <app-notice text="Call ended" [sound]="false" />
+        }
     </div>
     <app-nav-bar [option]="''" [select]="''" [back]="'End'"></app-nav-bar>
 </div>

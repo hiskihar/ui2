@@ -17,7 +17,7 @@
     min-height: dpx(60);
     display: flex;
     align-items: center;
-    justify-content: flex-end;
+    justify-content: center; // the block of digits (right-aligned rows) sits in the middle
     padding: dpx(5);
     font-size: dp(30);
     line-height: 1.1;
@@ -28,16 +28,31 @@
 
 .number {
     text-align: right;
-    overflow-wrap: anywhere;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
 
-    // A small blinking caret after the last character. The word joiner keeps it
-    // from wrapping onto a line of its own.
-    &::after {
-        content: '\2060';
+    // Every character (even * and #) gets the width of a digit, so a row of
+    // ten always fits and the columns stay put as digits shift.
+    .c {
         display: inline-block;
+        width: 1ch;
+        text-align: center;
+    }
+
+    .row {
+        position: relative;
+    }
+
+    // A small blinking caret just after the last character. It is out of the
+    // flow (drawn in the sheet's padding), so it never shifts the digits.
+    .row:last-child::after {
+        content: '';
+        position: absolute;
+        left: 100%;
+        top: 50%;
         height: 1em; // the full height of the digits
         margin-left: dpx(1);
-        vertical-align: text-bottom;
+        transform: translateY(-50%);
         border-left: $pixel solid currentColor;
         animation: blink 1.6s steps(1) infinite;
     }

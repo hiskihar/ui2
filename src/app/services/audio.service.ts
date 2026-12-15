@@ -21,6 +21,9 @@ const KEY_GROUPS: Record<PhoneKey, KeyGroup> = {
     '*': 'number', '0': 'number', '#': 'number',
 };
 
+/** Pause between two ring beeps. */
+const RING_PAUSE_MS = 2000;
+
 const GROUPS: KeyGroup[] = ['top', 'bottom', 'dpad', 'select', 'number'];
 
 @Injectable({
@@ -42,6 +45,66 @@ export class AudioService {
                 this.sounds.set(`${group}_${direction}`, el);
             }
         }
+    }
+
+    // --- Tones ---------------------------------------------------------------
+
+    /** Dial tone for a digit, `*` or `#` typed on the home screen. Plays to the end unless the next digit is typed. */
+    playDial(key: string) {
+        const name = key === '*' ? 'dialstar' : key === '#' ? 'dialhash' : /^[0-9]$/.test(key) ? `dial${key}` : '';
+        if (!name) return;
+        // A new digit cuts the previous tone off.
+        this.dialTone?.pause();
+        this.dialTone = this.playOnce(name);
+    }
+
+    private dialTone?: HTMLAudioElement;
+
+    /** The "Alert" sound of the info notices (e.g. "Keypad locked"). */
+    playAlert() {
+        this.playOnce('alert');
+    }
+
+    /** The call-ended sound (5 beeps). Keeps playing after the call screen closes. */
+    playDeclined() {
+        this.playOnce('declined');
+    }
+
+    private ringTimer?: ReturnType<typeof setTimeout>;
+    private ringing?: HTMLAudioElement;
+
+    /** Repeats the (short) ring beep with a pause in between until stopRinging(). */
+    startRinging() {
+        if (!isPlatformBrowser(this.platformId)) return;
+        this.stopRinging();
+
+        const beep = () => {
+            const el = new Audio('assets/audio/ring.mp3');
+            this.ringing = el;
+            el.addEventListener('ended', () => {
+                this.ringTimer = setTimeout(beep, RING_PAUSE_MS);
+            });
+            el.play().catch(err => console.warn('Audio playback failed:', err));
+        };
+        beep();
+    }
+
+    stopRinging() {
+        clearTimeout(this.ringTimer);
+        this.ringTimer = undefined;
+        if (this.ringing) {
+            // Replace the handlers' effect: a paused sound never fires 'ended'.
+            this.ringing.pause();
+            this.ringing = undefined;
+        }
+    }
+
+    /** Plays a sound from the start, in its own element so a short press never cuts it off. */
+    private playOnce(name: string): HTMLAudioElement | undefined {
+        if (!isPlatformBrowser(this.platformId)) return undefined;
+        const el = new Audio(`assets/audio/${name}.mp3`);
+        el.play().catch(err => console.warn('Audio playback failed:', err));
+        return el;
     }
 
     playKeyDown(key: PhoneKey | '') {

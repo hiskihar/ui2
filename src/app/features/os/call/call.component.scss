@@ -17,6 +17,7 @@ $call-gradient: radial-gradient(
 }
 
 .call {
+    position: relative; // the "Call ended" notice covers this area
     flex: 1 1 0;
     min-height: 0;
     display: flex;
@@ -25,6 +26,17 @@ $call-gradient: radial-gradient(
     justify-content: center;
     gap: dpx(5);
     text-align: center;
+}
+
+.name,
+.phone {
+    // Too long for the screen: cut with "..."
+    max-width: 100%;
+    box-sizing: border-box;
+    padding-inline: dpx(6);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
 }
 
 .name {

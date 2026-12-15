@@ -1,4 +1,5 @@
 import { SettingsService } from '../../../services/settings.service';
+import { AudioService } from '../../../services/audio.service';
 import { wallpaperUrl } from '../../../models/theme.models';
 import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
 import { KeyboardService } from '../../../services/keyboard.service';
@@ -36,6 +37,7 @@ export class HomeComponent implements OnInit, OnDestroy {
     private messages = inject(MessagesService);
     protected dialer = inject(DialerService);
     private settings = inject(SettingsService);
+    private audio = inject(AudioService);
 
     protected readonly wallpaper = computed(() => wallpaperUrl(this.settings.theme()));
     private sub!: Subscription;
@@ -84,6 +86,7 @@ export class HomeComponent implements OnInit, OnDestroy {
 
             if (event.id.length === 1 && (event.id >= '0' && event.id <= '9' || event.id === '*' || event.id === '#')) {
                 this.dialer.append(event.id);
+                this.audio.playDial(event.id);
                 return;
             }
 
@@ -122,6 +125,7 @@ export class HomeComponent implements OnInit, OnDestroy {
 
         if (id.length === 1 && (id >= '0' && id <= '9' || id === '*' || id === '#')) {
             this.dialer.append(id);
+            this.audio.playDial(id);
         } else if (isLongPress) {
             return;
         } else if (id === 'back') {

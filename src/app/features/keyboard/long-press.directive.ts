@@ -48,11 +48,10 @@ export class LongPressDirective {
         this.longPressActive = false;
         this.extraLongPressActive = false;
 
-        // Enter doesn't trigger :active on a button, so mark the press ourselves
+        // Enter doesn't trigger :active on a button, and neither does a touch
+        // (touchstart is preventDefault-ed above), so mark every press ourselves
         // for the pressed styles (they match both :active and .pressed).
-        if (event.type === 'keydown') {
-            this.host.nativeElement.classList.add('pressed');
-        }
+        this.host.nativeElement.classList.add('pressed');
 
         this.lock.wake(); // lights the screen (and keys) the moment a key goes down
         this.audioService.playKeyDown(this.key);

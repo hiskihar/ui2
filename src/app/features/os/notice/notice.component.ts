@@ -1,4 +1,5 @@
-import { Component, input } from '@angular/core';
+import { Component, OnInit, inject, input } from '@angular/core';
+import { AudioService } from '../../../services/audio.service';
 
 /**
  * A short message over an app, shown by the app for a moment (e.g. "Nothing to
@@ -12,6 +13,14 @@ import { Component, input } from '@angular/core';
     template: '<div class="box">{{ text() }}</div>',
     styleUrl: './notice.component.scss',
 })
-export class NoticeComponent {
+export class NoticeComponent implements OnInit {
+    private audio = inject(AudioService);
+
     readonly text = input.required<string>();
+    /** Plays the alert sound when it appears (off when the host has a sound of its own). */
+    readonly sound = input(true);
+
+    ngOnInit() {
+        if (this.sound()) this.audio.playAlert();
+    }
 }

@@ -52,7 +52,8 @@ export class OsComponent implements OnInit, OnDestroy {
 		}, 5000);
 
 		this.keySub = this.keyboardService.keyEvents$.subscribe((event) => {
-            if (event.id === 'decline') {
+            // (the call screen ends the call first and then goes home itself)
+            if (event.id === 'decline' && this.osState.activeApp() !== 'call') {
                 // Global "Back to Home" button
                 this.osState.openApp('home');
             }

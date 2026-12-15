@@ -1,4 +1,5 @@
-import { Component, input } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
+import { AudioService } from '../../../services/audio.service';
 
 /**
  * The "Keypad locked" / "Keypad unlocked" notice: dims the screen under the
@@ -11,5 +12,9 @@ import { Component, input } from '@angular/core';
     styleUrl: './lock-notice.component.scss',
 })
 export class LockNoticeComponent {
+    constructor() {
+        inject(AudioService).playAlert(); // shown only when it appears
+    }
+
     readonly notice = input.required<'locked' | 'unlocked'>();
 }

@@ -27,5 +27,8 @@
     padding: dpx(1) dpx(5);
     font-size: dp(12);
     opacity: 0.7;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis; // a long name or number is cut with "..."
     border-bottom: $pixel solid var(--os-track);
 }
