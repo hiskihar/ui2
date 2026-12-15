@@ -1,5 +1,19 @@
 @use 'sizing' as *;
 @use 'keyboard-layout' as *;
+@use 'sass:list';
+
+// Per theme: selection gradient (from, to) and the dark accent, taken from the
+// theme's wallpaper. The wallpapers themselves are set in the home and lock
+// screens (see models/theme.models.ts).
+$themes: (
+    "morning_dew":  (#aae467, #84cf58, #2e5c0f),
+    "architecture": (#c3ccd6, #9aa7b5, #2f3a46),
+    "droplets":     (#8ab8f5, #5f95e0, #123d78),
+    "gold":         (#ffecb6, #d8b579, #523d20),
+    "lavender":     (#cdbcf2, #a58be0, #4921a5),
+    "ocean":        (#6fe0d8, #3cc4c4, #0a5a62),
+    "savannah":     (#ff9d70, #f06a48, #7a220c),
+);
 
 :host {
     display: block;
@@ -19,7 +33,7 @@
     background-color: #000;
     corner-shape: $corner-shape;
     border-radius: dp($inner-radius-top);
-    box-shadow: 0 dp(2) dp(1) dp(-0.5) #ddd;
+    box-shadow: 0 dp(2) dp(1) dp(-0.5) var(--sd);
 }
 
 .os {
@@ -37,17 +51,19 @@
     --os-track: #bbb;
     --os-thumb: #777;
     --os-field: #ddd; // text fields
-    // Selected row / menu cell gradient (themes override these).
+    // Selected row / menu cell gradient and the dimmed accent (see $themes).
     --os-select-from: #7ce467;
     --os-select-to: #6ccf58;
     --os-dim: #1c5c0f;
     // Height of the soft-key bar; modals sit right above it.
     --nav-bar-height: #{dpx(22)};
 
-    &.theme-lavender {
-        --os-select-from: #cdbcf2;
-        --os-select-to: #a58be0;
-        --os-dim: #4921a5;
+    @each $id, $colors in $themes {
+        &.theme-#{$id} {
+            --os-select-from: #{list.nth($colors, 1)};
+            --os-select-to: #{list.nth($colors, 2)};
+            --os-dim: #{list.nth($colors, 3)};
+        }
     }
 
     &.dark {
@@ -81,7 +97,7 @@
 .status-bar {
     height: dpx(20);
     flex: 0 0 auto; 
-    background-color: #161616;
+    background-color: #000000;
     color: #fff;
     display: flex;
     align-items: center;
@@ -179,7 +195,7 @@
             box-sizing: border-box;
             width: 100%;
             height: 100%;
-            border: var(--u) solid #161616;
+            border: var(--u) solid #000000;
             background-color: #fff;
             background-clip: padding-box;
         }

@@ -45,6 +45,10 @@
         <app-call #call></app-call>
         } @else if (osState.activeApp() === 'gallery') {
         <app-gallery #gallery></app-gallery>
+        } @else if (osState.activeApp() === 'store') {
+        <app-no-connection title="Store" app="store"></app-no-connection>
+        } @else if (osState.activeApp() === 'internet') {
+        <app-no-connection title="Internet" app="internet"></app-no-connection>
         } @else if (osState.activeApp() === 'themes') {
         <app-themes #themes></app-themes>
         }

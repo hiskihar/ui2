@@ -31,6 +31,11 @@ export class SettingsComponent implements OnInit, OnDestroy {
             value: this.settings.backlight() ? 'On' : 'Off',
             actions: { select: () => this.settings.toggleBacklight() },
         },
+        {
+            title: 'Match phone color',
+            value: this.settings.matchPhoneColor() ? 'On' : 'Off',
+            actions: { select: () => this.settings.toggleMatchPhoneColor() },
+        },
     ]);
 
     ngOnInit() {

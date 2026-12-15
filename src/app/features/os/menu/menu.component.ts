@@ -32,8 +32,8 @@ export class MenuComponent implements OnInit, OnDestroy {
         { name: 'Contacts', opens: 'contacts' },
         { name: 'Gallery', opens: 'gallery' },
         { name: 'Messages', opens: 'messages' },
-        { name: 'Store' },
-        { name: 'Internet' },
+        { name: 'Store', opens: 'store' },
+        { name: 'Internet', opens: 'internet' },
     ];
 
     selectedIndex = signal(0);

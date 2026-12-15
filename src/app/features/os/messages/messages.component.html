@@ -1,5 +1,7 @@
 @if (messages.composing(); as request) {
     <app-message-compose [recipient]="request.recipient" />
+} @else if (viewing(); as message) {
+    <app-message-view [message]="message" (closed)="viewing.set(null)" />
 } @else {
     <div class="app-container">
         <div class="messages">

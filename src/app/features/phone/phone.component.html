@@ -1,4 +1,4 @@
-<div class="shell">
+<div class="shell" [attr.data-phone-theme]="settings.matchPhoneColor() ? settings.theme() : null">
     <app-os></app-os>
     <app-keyboard></app-keyboard>
 </div>

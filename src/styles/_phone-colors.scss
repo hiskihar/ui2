@@ -1,0 +1,162 @@
+@use 'sass:list';
+@use 'sass:map';
+@use 'sass:string';
+
+// Phone colours for the "Match phone color" setting.
+//
+// Each theme has up to three groups of colours, each made of three colours:
+//
+//   shell      the phone's body
+//   keyboard   the keypad: keys, soft keys, the d-pad's dark border and Select button
+//   metal      the d-pad's metallic ring (optional: neutral gray when left out)
+//
+// and every group is
+//
+//   shadow     the dark tone (frame lines, shading, inner shadows)
+//   midtone    the plastic itself (keys, shell)
+//   highlight  the light tone just below white (edges, highlights)
+//
+// Each group is drawn in sixteen grays #000 ... #fff, named after the gray they
+// replace: --s5 (shell), --k5 (keyboard) and --m5 (metal) all stand for #555.
+// A theme fills them by blending: black -> shadow (2) -> midtone (5) ->
+// highlight (e) -> white, mixed in OKLCH so lightness, chroma and hue all move
+// smoothly, e.g. the hue drifting towards blue in the darks. Black and white
+// are never tinted.
+//
+// To change a theme, edit its colours below. Any CSS colour works.
+// Architecture is plain gray: its sixteen grays are used as they are.
+
+$phone-colors: (
+    "lavender": (
+        shell: (
+            shadow: #201644, 
+            midtone: #5a3aa7, 
+            highlight: #f4e4ff),
+        keyboard: (
+            shadow: #1d1735, 
+            midtone: #483c75, 
+            highlight: #f4e4ff),
+    ),
+    "morning_dew": (
+        shell:(
+            shadow: #182c0f, 
+            midtone: #628826, 
+            highlight: #e6ffce),
+        keyboard: (
+            shadow: #11200d, 
+            midtone: #507541, 
+            highlight: #e6ffce),
+    ),
+    "droplets": (
+        shell: (
+            shadow: #0f1f46, 
+            midtone: #4173cf, 
+            highlight: #dbf1ff),
+        keyboard: (
+            shadow: #171e3f, 
+            midtone: #3e5db4, 
+            highlight: #dbf1ff),
+    ),
+    "gold": (
+        shell: (
+            shadow: #3f2f16, 
+            midtone: #bfab87, 
+            highlight: #fff8d7),
+        keyboard: (
+            shadow: #3f2f16, 
+            midtone: #bfab87, 
+            highlight: #fff8d7),
+        metal:    (
+            shadow: #482c00, 
+            midtone: #bdaf8e, 
+            highlight: #f8eed0),
+    ),
+    "ocean": (
+        shell: (
+            shadow: #1a3342, 
+            midtone: #67a2ac, 
+            highlight: #dff3f1),
+        keyboard: (
+            shadow: #25303a, 
+            midtone: #57879b, 
+            highlight: #edf3f2),
+    ),
+    "savannah": (
+        shell: (
+            shadow: #3c1311, 
+            midtone: #912f27, 
+            highlight: #ffe9db),
+        keyboard: (
+            shadow: #3c1111, 
+            midtone: #913c39, 
+            highlight: #ffe9db),
+    ),
+);
+
+$gray-ramp: (#000, #111, #222, #333, #444, #555, #666, #777, #888, #999, #aaa, #bbb, #ccc, #ddd, #eee, #fff);
+
+$digits: '0123456789abcdef';
+
+@function step-name($prefix, $n) {
+    @return --#{$prefix}#{string.slice($digits, $n + 1, $n + 1)};
+}
+
+/// The grays #000 ... #fff as --<prefix>0 ... --<prefix>f.
+@mixin gray-ramp($prefix) {
+    @for $n from 0 through 15 {
+        #{step-name($prefix, $n)}: #{list.nth($gray-ramp, $n + 1)};
+    }
+}
+
+/// Blends two of the colours: `to-percent` of $to over $from.
+@function blend($from, $to, $to-percent) {
+    @return color-mix(in oklch, var(#{$from}) #{100% - $to-percent}, var(#{$to}));
+}
+
+/// --<prefix>1 ... --<prefix>e from a group's shadow, midtone and highlight.
+@mixin tinted-ramp($prefix, $colors) {
+    $shadow: --#{$prefix}-shadow;
+    $mid: --#{$prefix}-midtone;
+    $high: --#{$prefix}-highlight;
+
+    #{$shadow}: #{map.get($colors, shadow)};
+    #{$mid}: #{map.get($colors, midtone)};
+    #{$high}: #{map.get($colors, highlight)};
+
+    // Black ... shadow: step 1 is halfway.
+    #{step-name($prefix, 1)}: color-mix(in oklch, #000 50%, var(#{$shadow}));
+    #{step-name($prefix, 2)}: var(#{$shadow});
+    // Shadow ... midtone.
+    #{step-name($prefix, 3)}: #{blend($shadow, $mid, 33.333%)};
+    #{step-name($prefix, 4)}: #{blend($shadow, $mid, 66.667%)};
+    #{step-name($prefix, 5)}: var(#{$mid});
+    // Midtone ... highlight.
+    @for $n from 6 through 13 {
+        #{step-name($prefix, $n)}: #{blend($mid, $high, ($n - 5) * 100% / 9)};
+    }
+    #{step-name($prefix, 14)}: var(#{$high});
+}
+
+@mixin phone-colors {
+    // The default: plain grays.
+    @include gray-ramp(s);
+    @include gray-ramp(k);
+    @include gray-ramp(m);
+    // The see-through black and white of the keyboard's shading and highlights.
+    --k-shade: #000;
+    --k-shine: #fff;
+
+    @each $theme, $groups in $phone-colors {
+        &[data-phone-theme="#{$theme}"] {
+            @include tinted-ramp(s, map.get($groups, shell));
+            @include tinted-ramp(k, map.get($groups, keyboard));
+            @if map.has-key($groups, metal) {
+                @include tinted-ramp(m, map.get($groups, metal));
+            }
+
+            // Tinted shading instead of pure black and white, which would turn it gray.
+            --k-shade: var(--k1);
+            --k-shine: var(--ke);
+        }
+    }
+}

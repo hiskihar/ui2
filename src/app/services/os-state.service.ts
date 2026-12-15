@@ -3,7 +3,7 @@ import { Contact } from '../models/contact.models';
 
 export type CallTarget = Contact;
 
-export type AppState = 'home' | 'menu' | 'settings' | 'themes' | 'contacts' | 'gallery' | 'messages' | 'call' | 'shutdown';
+export type AppState = 'home' | 'menu' | 'settings' | 'themes' | 'contacts' | 'gallery' | 'store' | 'internet' | 'messages' | 'call' | 'shutdown';
 
 @Injectable({
     providedIn: 'root'

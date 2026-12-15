@@ -8,14 +8,8 @@
 }
 
 .app-container {
-    background-image: url('../wallpaper.jpg');
     background-size: cover;
     background-position: center;
-}
-
-// Each theme brings its own wallpaper (`.theme-<id>` is set on the OS screen).
-:host-context(.theme-lavender) .app-container {
-    background-image: url('../lavender.jpg');
 }
 
 .lock {

@@ -8,6 +8,7 @@ interface StoredSettings {
     darkMode: boolean;
     theme: ThemeId;
     backlight: boolean;
+    matchPhoneColor: boolean;
 }
 
 /**
@@ -29,8 +30,21 @@ export class SettingsService {
     private readonly _backlight = signal(this.load().backlight);
     readonly backlight = this._backlight.asReadonly();
 
+    /** Whether the phone's shell and keys are tinted to match the theme (otherwise gray). */
+    private readonly _matchPhoneColor = signal(this.load().matchPhoneColor);
+    readonly matchPhoneColor = this._matchPhoneColor.asReadonly();
+
     constructor() {
-        effect(() => this.save({ darkMode: this._darkMode(), theme: this._theme(), backlight: this._backlight() }));
+        effect(() => this.save({
+            darkMode: this._darkMode(),
+            theme: this._theme(),
+            backlight: this._backlight(),
+            matchPhoneColor: this._matchPhoneColor(),
+        }));
+    }
+
+    toggleMatchPhoneColor() {
+        this._matchPhoneColor.update(on => !on);
     }
 
     toggleBacklight() {
@@ -46,7 +60,7 @@ export class SettingsService {
     }
 
     private load(): StoredSettings {
-        const defaults: StoredSettings = { darkMode: false, theme: DEFAULT_THEME, backlight: true };
+        const defaults: StoredSettings = { darkMode: false, theme: DEFAULT_THEME, backlight: true, matchPhoneColor: false };
         if (!this.isBrowser) return defaults;
 
         try {
@@ -55,6 +69,7 @@ export class SettingsService {
                 darkMode: stored.darkMode === true,
                 theme: isThemeId(stored.theme) ? stored.theme : DEFAULT_THEME,
                 backlight: stored.backlight !== false,
+                matchPhoneColor: stored.matchPhoneColor === true,
             };
         } catch {
             return defaults; // unreadable or storage unavailable

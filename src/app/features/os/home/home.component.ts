@@ -1,3 +1,5 @@
+import { SettingsService } from '../../../services/settings.service';
+import { wallpaperUrl } from '../../../models/theme.models';
 import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
 import { KeyboardService } from '../../../services/keyboard.service';
 import { OsStateService } from '../../../services/os-state.service';
@@ -33,6 +35,9 @@ export class HomeComponent implements OnInit, OnDestroy {
     private contacts = inject(ContactsService);
     private messages = inject(MessagesService);
     protected dialer = inject(DialerService);
+    private settings = inject(SettingsService);
+
+    protected readonly wallpaper = computed(() => wallpaperUrl(this.settings.theme()));
     private sub!: Subscription;
 
     protected readonly optionsOpen = signal(false);

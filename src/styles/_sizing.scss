@@ -42,7 +42,7 @@
 /// as a gap showing through. (--dp and --px are set by PhoneComponent.)
 $pixel: max(var(--px), round(nearest, var(--dp), var(--px)));
 $hairline: $pixel;
-$hairline-color: #222;
+$hairline-color: var(--k2);
 
 /// Design canvas. The phone keeps this aspect ratio at every size.
 $design-width: 264;

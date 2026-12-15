@@ -1,5 +1,6 @@
 @use 'sizing' as *;
 @use 'keyboard-layout' as *;
+@use 'phone-colors' as *;
 
 // The host fills the viewport and is a size container: the phone sizes itself
 // from the room the host gives it (100cqw / 100cqh), so the viewport padding
@@ -32,6 +33,9 @@
     --phone-height: #{px-floor(calc(var(--phone-width) * #{$design-height} / #{$design-width}))};
 
     @include keyboard-layout;
+    // The grays the shell and keyboard are drawn in (--c0 ... --cf), tinted
+    // when the "Match phone colour" setting is on (see styles/_phone-colors.scss).
+    @include phone-colors;
 
     width: var(--phone-width);
     height: var(--phone-height);
@@ -46,7 +50,8 @@
     gap: dpx($shell-padding);
     padding: dpx($shell-padding);
 
-    background: #666;
+    background: var(--s6);
+
     overflow: hidden;
     // The bottom corners hug the keyboard, which hugs the * and # keys: the
     // keyboard's radius plus the shell padding plus the keyboard's frame.
@@ -58,8 +63,8 @@
         dp($shell-radius-top) dp($shell-radius-top) var(--r-bottom-y) var(--r-bottom-y);
     box-shadow: 
         0 dp(30) dp(60) rgba(0, 0, 0, 0.2),
-        inset 0 dp(4) dp(2) dp(-2) #555,
-        inset 0 dp(4) dp(1) dp( 0) #bbb,
-        inset 0 dp(2) dp(3) dp( 2) #777,
-        inset 0 dp(0) dp(8) dp(12) #222;
+        inset 0 dp(4) dp(2) dp(-2) var(--s5),
+        inset 0 dp(4) dp(1) dp( 0) var(--sb),
+        inset 0 dp(2) dp(3) dp( 2) var(--s7),
+        inset 0 dp(0) dp(8) dp(12) var(--s2);
 }

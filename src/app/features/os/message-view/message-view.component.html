@@ -1,0 +1,18 @@
+<div class="app-container">
+    <div class="view">
+        <div class="title-area">
+            <h2 class="title">{{ title() }}</h2>
+        </div>
+        <div class="body">
+            <div class="viewport">
+                <div #content class="content" [style.--first-line]="firstLine()">{{ message().text }}</div>
+            </div>
+            @if (thumb(); as thumb) {
+                <div class="scroll-bar" [style.--thumb-size]="thumb.size" [style.--thumb-start]="thumb.start">
+                    <div class="thumb"></div>
+                </div>
+            }
+        </div>
+    </div>
+    <app-nav-bar [option]="''" [select]="''" [back]="'Back'"></app-nav-bar>
+</div>

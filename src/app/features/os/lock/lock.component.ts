@@ -1,4 +1,6 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
+import { wallpaperUrl } from '../../../models/theme.models';
+import { SettingsService } from '../../../services/settings.service';
 import { LockService } from '../../../services/lock.service';
 import { NavBarComponent } from '../nav-bar/nav-bar.component';
 
@@ -11,4 +13,7 @@ import { NavBarComponent } from '../nav-bar/nav-bar.component';
 })
 export class LockComponent {
     protected lock = inject(LockService);
+    private settings = inject(SettingsService);
+
+    protected readonly wallpaper = computed(() => wallpaperUrl(this.settings.theme()));
 }

@@ -1,5 +1,6 @@
 import { Component, DestroyRef, afterNextRender, inject, signal } from '@angular/core';
 import { KeyboardComponent } from "../keyboard/keyboard.component";
+import { SettingsService } from "../../services/settings.service";
 import { OsComponent } from "../os/os.component";
 
 @Component({
@@ -11,6 +12,8 @@ import { OsComponent } from "../os/os.component";
 	host: { '[style.--px]': 'px()' },
 })
 export class PhoneComponent {
+	protected readonly settings = inject(SettingsService);
+
 	/**
 	 * One physical (device) pixel as a CSS length, published as `--px`.
 	 *

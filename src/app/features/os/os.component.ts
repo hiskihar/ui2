@@ -9,6 +9,7 @@ import { ContactsComponent } from './contacts/contacts.component';
 import { SettingsComponent } from './settings/settings.component';
 import { ThemesComponent } from './themes/themes.component';
 import { GalleryComponent } from './gallery/gallery.component';
+import { NoConnectionComponent } from './no-connection/no-connection.component';
 import { CallComponent } from './call/call.component';
 import { MessagesComponent } from './messages/messages.component';
 import { LockComponent } from './lock/lock.component';
@@ -21,7 +22,7 @@ import { SettingsService } from '../../services/settings.service';
 	selector: 'app-os',
 	templateUrl: './os.component.html',
 	styleUrls: ['./os.component.scss'],
-	imports: [HomeComponent, MenuComponent, ContactsComponent, SettingsComponent, ThemesComponent, GalleryComponent, CallComponent, MessagesComponent, LockComponent, LockNoticeComponent],
+	imports: [HomeComponent, MenuComponent, ContactsComponent, SettingsComponent, ThemesComponent, GalleryComponent, NoConnectionComponent, CallComponent, MessagesComponent, LockComponent, LockNoticeComponent],
 })
 export class OsComponent implements OnInit, OnDestroy {
 

@@ -50,7 +50,7 @@ svg {
     display: grid;
     box-sizing: border-box;
     font-size: dp(18);
-    background: #555;
+    background: var(--k5);
 
     // Track sizes come from the shared keyboard geometry set on .shell
     // (styles/_keyboard-layout.scss).
@@ -69,15 +69,15 @@ svg {
         var(--r-top) var(--r-top) var(--r-bottom-y) var(--r-bottom-y);
 
     box-shadow: 
-        0 dp(1.5) dp(1.5) dp(-0.5) #bbb,
-        0 dp(-1) dp(1) 0 #888,
-        inset 0 dp(-12) dp(32) 0 #222;
+        0 dp(1.5) dp(1.5) dp(-0.5) var(--sb),
+        0 dp(-1) dp(1) 0 var(--s8),
+        inset 0 dp(-12) dp(32) 0 var(--k2);
 
     // Pressing Option or Back shades the keyboard's matching top corner, fading
     // out towards the bottom middle. Gradients can't be transitioned, so the
     // shading is a layer that fades in and out (ease-out) instead. The layer is
     // see-through black (not a solid colour) so the inset shadow stays visible
-    // under it. 40% black over #555 is the same as #333.
+    // under it. 40% black over the #555 gray is the same as #333.
     position: relative;
     isolation: isolate; // keeps the shading above the background but below the keys
 
@@ -96,12 +96,12 @@ svg {
 
     // From the top left corner towards the bottom middle.
     &::before {
-        background: linear-gradient(160deg, rgb(0 0 0 / 30%) 0%, transparent 20%);
+        background: linear-gradient(160deg, color-mix(in srgb, var(--k-shade) 30%, transparent) 0%, transparent 20%);
     }
 
     // From the top right corner towards the bottom middle.
     &::after {
-        background: linear-gradient(200deg, rgb(0 0 0 / 30%) 0%, transparent 20%);
+        background: linear-gradient(200deg, color-mix(in srgb, var(--k-shade) 30%, transparent) 0%, transparent 20%);
     }
 
     &:has(.special > .option > button:is(:active, .pressed))::before,
@@ -163,28 +163,36 @@ svg {
     }
 }
 
-/* STANDARD BUTTONS: Hover (only if no focus) & Focus */
-.keyboard:not(:has(button:focus-visible)) .button-container:has(> button:hover) > .visual,
-.button-container:has(> button:focus-visible) > .visual {
+/* Hover glows only where the primary input can really hover: on touch screens
+   a tap leaves :hover stuck on the last key touched. */
+@mixin glow-shadow {
     box-shadow: 
               0px 0px 4px  0px oklch(80.779% 0.10904 239.132),
               0px 0px 16px 0px oklch(67.325% 0.1765 254.146),
         inset 0px 0px 2px  0px oklch(81.134% 0.10683 239.183),
         inset 0px 0px 8px  0px oklch(67.325% 0.1765 254.146);
 }
-/* D-PAD: Hover (only if no focus) */
+
+/* STANDARD BUTTONS: Hover (only if no focus) & Focus */
+@media (hover: hover) {
+    .keyboard:not(:has(button:focus-visible)) .button-container:has(> button:hover) > .visual {
+        @include glow-shadow;
+    }
+}
+.button-container:has(> button:focus-visible) > .visual {
+    @include glow-shadow;
+}
+/* D-PAD: Hover (only if no focus, and only where hovering exists) */
+@media (hover: hover) {
 .keyboard:not(:has(button:focus-visible)) .special {
     &:has(> .dpad-buttons > button.up:hover) .dpad-visuals > .visual.up,
     &:has(> .dpad-buttons > button.left:hover) .dpad-visuals > .visual.left,
     &:has(> .dpad-buttons > button.select:hover) .dpad-visuals > .visual.select,
     &:has(> .dpad-buttons > button.right:hover) .dpad-visuals > .visual.right,
     &:has(> .dpad-buttons > button.down:hover) .dpad-visuals > .visual.down {
-        box-shadow: 
-                  0px 0px 4px  0px oklch(80.779% 0.10904 239.132),
-                  0px 0px 16px 0px oklch(67.325% 0.1765 254.146),
-            inset 0px 0px 2px  0px oklch(81.134% 0.10683 239.183),
-            inset 0px 0px 8px  0px oklch(67.325% 0.1765 254.146);
+        @include glow-shadow;
     }
+}
 }
 /* D-PAD: Focus */
 .special {
@@ -242,12 +250,12 @@ svg {
         height: dpx(17);
         border-radius: 999px;
         margin-top: dpx(5);
-        background: #555;
-        border: $pixel solid #333;
+        background: var(--k5);
+        border: $pixel solid var(--k3);
         border-bottom-width: calc(2 * #{$pixel});
         box-shadow: 
-            inset 0 dp(0.25) dp(1) dp(0.25) #bbb,
-            0 dp(2) dp(5) 0 #444;
+            inset 0 dp(0.25) dp(1) dp(0.25) var(--kb),
+            0 dp(2) dp(5) 0 var(--k4);
 
     }
 
@@ -298,7 +306,7 @@ button {
 }
 
 .line-icon {
-    background-color: #222; // the keypad light is off
+    background-color: var(--k2); // the keypad light is off
     transition: background-color 80ms ease-out, filter 80ms ease-out;
     width: px-inset(37.5%);
     height: $pixel;
@@ -322,8 +330,8 @@ button {
 .button-container.number > .appearance {
     position: relative;
     box-shadow: 
-        inset 0 dp(1) dp(1) 0 #fff3,
-        inset 0 dp(-8) dp(12) dp(-4) #0004;
+        inset 0 dp(1) dp(1) 0 color-mix(in srgb, var(--k-shine) 20%, transparent),
+        inset 0 dp(-8) dp(12) dp(-4) color-mix(in srgb, var(--k-shade) 27%, transparent);
 
     // The pressed look: a layer that fades in, like on the Select button. It's
     // behind the text (z-index -1 inside the .appearance's own stacking
@@ -335,7 +343,7 @@ button {
         z-index: -1;
         border-radius: inherit;
         corner-shape: inherit;
-        box-shadow: inset 0 dp(8) dp(16) dp(-4) rgb(34 34 34 / 50%);
+        box-shadow: inset 0 dp(8) dp(16) dp(-4) color-mix(in srgb, var(--k2) 50%, transparent);
         opacity: 0;
         transition: opacity 80ms ease-out;
     }
@@ -348,18 +356,18 @@ button {
 .button-container.number.center-col > .appearance {
     
     box-shadow: 
-        inset dp(4) dp(10) dp(8) dp(-6) #777,
-        inset dp(-6) dp(-12) dp(8) dp(-6) #444;
+        inset dp(4) dp(10) dp(8) dp(-6) var(--k7),
+        inset dp(-6) dp(-12) dp(8) dp(-6) var(--k4);
         
 }
 
 .button-container.number.star > .appearance,
 .button-container.number.zero > .appearance,
 .button-container.number.hash > .appearance {
-    background: #555;
+    background: var(--k5);
     box-shadow: 
-        inset dp(4) dp(10) dp(8) dp(-6) #777,
-        inset dp(-6) dp(-20) dp(14) dp(-6) #333;
+        inset dp(4) dp(10) dp(8) dp(-6) var(--k7),
+        inset dp(-6) dp(-20) dp(14) dp(-6) var(--k3);
 }*/
 
 .option  { grid-area: option;  }
@@ -405,16 +413,16 @@ button {
     --left:  0;
     --right: 0;
     border-radius: 38%;
-    border: $pixel solid #222;
+    border: $pixel solid var(--k2);
     display: flex;
     align-items: center;
     justify-content: center;
     padding: dpx(5);
     box-sizing: border-box;
-    background: linear-gradient(to bottom, #aaa, #777, #888);
+    background: linear-gradient(to bottom, var(--ma), var(--m7), var(--m8));
     box-shadow:
-        inset calc((2 * var(--left) - 2 * var(--right)) * var(--dp)) calc((2 * var(--up) - 2 * var(--down)) * var(--dp)) dp(3) 0 #444c, 
-        inset 0 dp(-1) dp(3) 0 #444;
+        inset calc((2 * var(--left) - 2 * var(--right)) * var(--dp)) calc((2 * var(--up) - 2 * var(--down)) * var(--dp)) dp(3) 0 color-mix(in srgb, var(--m4) 80%, transparent), 
+        inset 0 dp(-1) dp(3) 0 var(--m4);
     transition: --up 50ms ease-out, --down 50ms ease-out, --left 50ms ease-out, --right 50ms ease-out;
 }
 
@@ -476,18 +484,18 @@ button {
             #fff0 calc( 1.00turn ),
         ),
         conic-gradient(
-            #777 0.00turn,
-            #666 0.06turn,
-            #222 0.11turn,
-            #444 0.18turn,
-            #555 0.39turn,
-            #666 0.44turn,
-            #666 0.56turn,
-            #555 0.61turn,
-            #444 0.82turn,
-            #222 0.89turn,
-            #666 0.94turn,
-            #777 1.00turn,
+            var(--m7) 0.00turn,
+            var(--m6) 0.06turn,
+            var(--m2) 0.11turn,
+            var(--m4) 0.18turn,
+            var(--m5) 0.39turn,
+            var(--m6) 0.44turn,
+            var(--m6) 0.56turn,
+            var(--m5) 0.61turn,
+            var(--m4) 0.82turn,
+            var(--m2) 0.89turn,
+            var(--m6) 0.94turn,
+            var(--m7) 1.00turn,
         )
     ;
 
@@ -495,12 +503,12 @@ button {
         width: px-inset(10%);
         height: px-inset(10%);
         position: relative;
-        background: #555;
-        border: $pixel solid #222;
+        background: var(--k5);
+        border: $pixel solid var(--k2);
         border-radius: 28%;
         box-shadow: 
-            0 0 dp(5) dp(2.5) #999,
-            inset 0 dp(0.5) dp(1) dp(0.5) #fff4;
+            0 0 dp(5) dp(2.5) var(--m9),
+            inset 0 dp(0.5) dp(1) dp(0.5) color-mix(in srgb, var(--k-shine) 27%, transparent);
 
         // The pressed look is a layer on top that fades in (gradients can't be
         // transitioned). Being on top, it also covers the inset highlight, as
@@ -510,7 +518,7 @@ button {
             position: absolute;
             inset: 0;
             border-radius: inherit;
-            background: radial-gradient(circle farthest-side at bottom, #555, #444);
+            background: radial-gradient(circle farthest-side at bottom, var(--k5), var(--k4));
             opacity: 0;
             transition: opacity 80ms ease-out;
         }
@@ -524,7 +532,7 @@ button {
     gap: dp(6);
 
     // The key's light: dim text when it's off, white with a faint glow when on.
-    color: #111;
+    color: var(--k1);
     transition: color 50ms ease-out, text-shadow 50ms ease-out;
 
     &.reverse { flex-direction: row-reverse; }

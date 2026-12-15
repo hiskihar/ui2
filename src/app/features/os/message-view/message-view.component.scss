@@ -1,0 +1,64 @@
+@use 'sizing' as *;
+@use 'app-screen' as *;
+
+@include app-screen;
+
+$line-height: dpx(18);
+$lines: 9;
+
+.view {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0;
+    min-height: 0;
+}
+
+// The name or number is the title: one line, cut with "..." when too long.
+.title {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.body {
+    position: relative;
+    display: flex;
+    padding: 0 0 0 dpx(5);
+}
+
+// Exactly `$lines` lines tall, so scrolling never shows half a line.
+.viewport {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: calc(#{$lines} * #{$line-height});
+    margin-right: dpx(5);
+    overflow: hidden;
+}
+
+.content {
+    font-size: dp(14);
+    line-height: $line-height;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    transform: translateY(calc(var(--first-line) * #{$line-height} * -1));
+}
+
+.scroll-bar {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: dpx(5);
+    background-color: var(--os-track);
+    overflow: hidden;
+}
+
+.thumb {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: #{px-floor(calc(var(--thumb-start) * 100%))};
+    height: #{px-floor(calc(var(--thumb-size) * 100%))};
+    background-color: var(--os-thumb);
+}
