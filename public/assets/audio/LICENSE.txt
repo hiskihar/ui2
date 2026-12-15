@@ -1,0 +1,14 @@
+Audio files in this folder (*.mp3)
+
+Created by Hiski Härkönen, made in FL Studio.
+
+These sound files are licensed under the Creative Commons Attribution 4.0
+International License (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+You are free to share and adapt these files for any purpose, including
+commercially, as long as you give appropriate credit to Hiski Härkönen, link
+to the licence, and indicate if changes were made.
+
+The rest of this project is licensed under the MIT License (see LICENSE in the
+project root). That licence does not apply to these audio files.

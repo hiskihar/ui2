@@ -2,11 +2,12 @@ import { Component, OnDestroy, OnInit, computed, inject, input, signal } from '@
 import { Subscription } from 'rxjs';
 import { Contact, contactTitle, contactSubtext } from '../../../models/contact.models';
 import { ContactsService } from '../../../services/contacts.service';
-import { KeyboardService } from '../../../services/keyboard.service';
+import { KeyboardService, dismissesNotice } from '../../../services/keyboard.service';
 import { MessagesService } from '../../../services/messages.service';
 import { OsStateService } from '../../../services/os-state.service';
 import { ListItem } from '../list/list.component';
 import { ModalComponent } from '../modal/modal.component';
+import { NoticeComponent } from '../notice/notice.component';
 import { NavBarComponent } from '../nav-bar/nav-bar.component';
 import { TextFieldComponent } from '../text-field/text-field.component';
 
@@ -23,7 +24,7 @@ type Focus = 'to' | 'text';
     standalone: true,
     templateUrl: './message-compose.component.html',
     styleUrl: './message-compose.component.scss',
-    imports: [NavBarComponent, TextFieldComponent, ModalComponent],
+    imports: [NavBarComponent, TextFieldComponent, ModalComponent, NoticeComponent],
 })
 export class MessageComposeComponent implements OnInit, OnDestroy {
     private keyboardService = inject(KeyboardService);
@@ -39,6 +40,10 @@ export class MessageComposeComponent implements OnInit, OnDestroy {
     protected readonly text = signal('');
     protected readonly focus = signal<Focus>('to');
     protected readonly picking = signal(false);
+    /** Showing "Message sent" (for 2 s, or until Back / Decline) before leaving. */
+    protected readonly sent = signal(false);
+    private sentTimer?: ReturnType<typeof setTimeout>;
+    private releaseCapture?: () => void;
 
     protected readonly title = contactTitle;
     protected readonly subtext = contactSubtext;
@@ -88,6 +93,8 @@ export class MessageComposeComponent implements OnInit, OnDestroy {
     }
 
     ngOnDestroy() {
+        clearTimeout(this.sentTimer);
+        this.releaseCapture?.();
         this.sub.unsubscribe();
     }
 
@@ -107,6 +114,23 @@ export class MessageComposeComponent implements OnInit, OnDestroy {
             this.focus.set('to');
         } else if (text) {
             this.messages.send(to, text);
+            this.showSent();
         }
+    }
+
+    /** A modal "Message sent": no key does anything else until it is gone. */
+    private showSent() {
+        this.sent.set(true);
+        this.sentTimer = setTimeout(() => this.leave(), 2000);
+        this.releaseCapture = this.keyboardService.capture(event => {
+            if (dismissesNotice(event)) this.leave();
+        });
+    }
+
+    private leave() {
+        clearTimeout(this.sentTimer);
+        this.releaseCapture?.();
+        this.releaseCapture = undefined;
+        this.messages.finishCompose();
     }
 }

@@ -1,9 +1,13 @@
-# Dumbphone
+# UI squared
 
-A browser-based dumbphone: a phone UI you operate with a physical-style keypad, built to explore how far a deliberately limited device can go before it stops being usable.
+A browser-based dumbphone: a UI inside a UI operated with a physical-style keypad. Built to explore how far a deliberately limited device can go before it stops being usable.
 
-<!-- TODO: add a GIF of a call and a text message here (keep it under 5 MB). -->
-<!-- TODO: add screenshots of the home screen, contacts and settings. -->
+![Sending a text message](docs/media/message-small.gif)
+
+| Home | Call | Contacts | Settings |
+| --- | --- | --- | --- |
+| ![Home screen](docs/media/home.jpg) | ![Call screen](docs/media/call.jpg) | ![Contacts](docs/media/contacts.jpg) | ![Settings](docs/media/settings.jpg) |
+
 
 **Live demo:** https://hiskihar.github.io/ui2/
 
@@ -21,7 +25,41 @@ The answer here is a keypad-first interface. Every function is reachable with th
 - **Feedback.** Key presses have short audio cues, which stand in for the tactile click of a real keypad.
 - **Limited, consistent themes.** Seven themes change the wallpaper and the selection colour. They are the only visual customisation, so the phone never drifts into the clutter of a customisable smartphone.
 
-<!-- TODO: link the usability study write-up here once it exists, with the task results. -->
+## Keyboard mapping
+
+You can use the phone with a physical keyboard, or with the on-screen keypad using a mouse or touch.
+
+### Keys
+
+| Physical key | Phone key | Notes |
+| --- | --- | --- |
+| `0`–`9` (top row) | `0`–`9` | |
+| Numpad `7` `8` `9` / `4` `5` `6` / `1` `2` `3` | `1` `2` `3` / `4` `5` `6` / `7` `8` `9` | Mirrored vertically, so the numpad's top row presses the phone's top row |
+| Numpad `0` | `0` | |
+| `*` (or numpad `*`) | `*` | |
+| `#` | `#` | |
+| Numpad `.` or `,` | `#` | |
+| `W` `A` `S` `D` | Up, Left, Down, Right | D-pad |
+| `Space` | Select | Centre of the D-pad |
+| `Insert` | Option | Top-left soft key |
+| `Delete` | Accept | Call key |
+| `Page Up` | Back | Top-right soft key |
+| `Page Down` | Decline | End-call key |
+
+With NumLock off, the numpad sends navigation keys (such as `Delete` and `Page Up`), so these act as the keys in the table.
+
+### Moving between keys
+
+| Physical key | Action |
+| --- | --- |
+| Arrow keys | Move focus between the keys on the on-screen keypad, without pressing them |
+| `Enter` | Press the focused key |
+| Hold `Enter` for 0.5 s | Long press (for example, types a digit in a text field) |
+| Hold `Enter` for 2.5 s | Extra long press |
+
+### Source
+
+The mappings are defined in [physical-keymap.ts](src/app/models/physical-keymap.ts) (physical keys to phone keys) and [keyboard-navigation.ts](src/app/models/keyboard-navigation.ts) (arrow-key movement between on-screen keys).
 
 ## Features
 
@@ -80,27 +118,14 @@ Then open http://localhost:4200/.
 
 Every push to `master` builds the app and deploys it to GitHub Pages using `.github/workflows/deploy.yml`.
 
-## Accessibility
-
-<!-- TODO: fill in after the accessibility pass (screen-reader testing with NVDA, contrast check, reduced-motion support). -->
-
-The interface is designed to be used entirely from the keyboard. Screen-reader support and contrast checks are in progress.
-
-## Research
-
-<!-- TODO: summarise the usability study here: participants, tasks, measures (completion, time, errors) and SUS score, plus what changed as a result. -->
-
-## Roadmap
-
-- Usability study of the main tasks (call, text, find a contact, change theme)
-- Screen-reader labels and contrast audit
-- Performance measurements (Lighthouse, input latency)
-- Symbol picker for the `*` key
-
 ## Acknowledgements
 
 Built with [Angular CLI](https://github.com/angular/angular-cli).
 
 ## Licence
 
-<!-- TODO: choose a licence (MIT is a common choice for portfolio projects). -->
+The code is licensed under the MIT License. See [LICENSE](LICENSE).
+
+The sound effects in `public/assets/audio/` were created by Hiski Härkönen and are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [public/assets/audio/LICENSE.txt](public/assets/audio/LICENSE.txt).
+
+The interface uses Scada by The Scada Project Authors, licensed under the [SIL Open Font License 1.1](public/assets/fonts/Scada-OFL.txt).

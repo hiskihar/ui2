@@ -47,10 +47,10 @@ export class MessagesService {
         this.osState.openApp('messages');
     }
 
+    /** Remembers the message. The compose screen then shows "Message sent" and calls finishCompose(). */
     send(to: Contact, text: string) {
         console.log(`Sending message to ${to.name} at ${to.phone}: ${text}`);
         this._sent.update(list => [{ to, text, sentAt: new Date() }, ...list]);
-        this.finishCompose();
     }
 
     /** Leaves the compose screen (after sending, or when cancelled). */

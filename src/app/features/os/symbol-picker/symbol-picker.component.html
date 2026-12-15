@@ -1,0 +1,12 @@
+<div class="sheet">
+    @for (cells of grid(); track $index; let r = $index) {
+        <div class="row" [style.--columns]="columns">
+            @for (c of cells; track $index; let i = $index) {
+                <div class="cell" [class.word]="c.value === ' ' || c.value === '\n'" [class.space]="c.value === ' '" [class.selected]="r === row() && i === cell()" [style.grid-column]="'span ' + c.span">{{ c.label }}</div>
+            }
+        </div>
+    }
+</div>
+<div class="bar">
+    <app-nav-bar [option]="''" [select]="'Select'" [back]="'Back'"></app-nav-bar>
+</div>

@@ -5,8 +5,8 @@
  * `commit()`) cycles through its characters; pressing another key, moving the
  * cursor or waiting commits the character. A long press of a key types the key
  * itself (1 => "1", * => "*", # => "#"). `#` cycles lowercase > Capitalized >
- * ALL CAPS, and `*` is for a symbol picker that doesn't exist yet (the text
- * field just reports it).
+ * ALL CAPS, and `*` opens the symbol picker (the text
+ * field handles that).
  *
  * This class only holds the text, the cursor and the cycling state, so it has
  * no timers or Angular in it; see TextFieldComponent for the UI around it.

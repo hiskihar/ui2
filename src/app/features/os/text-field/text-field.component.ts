@@ -3,6 +3,7 @@ import { Subscription } from 'rxjs';
 import { KeyboardService } from '../../../services/keyboard.service';
 import { KeyEvent } from '../../../models/keypress.models';
 import { CaseMode, T9Engine } from '../../../models/t9';
+import { SymbolPickerComponent } from '../symbol-picker/symbol-picker.component';
 import { TextModeService } from '../../../services/text-mode.service';
 
 /** How long a typed character stays changeable by pressing the same key again. */
@@ -20,7 +21,8 @@ const CASE_LABELS: Record<CaseMode, string> = { lower: 'abc', capitalized: 'Abc'
  * - 0-9: type (press again to cycle through the key's characters); long press
  *   types the digit itself.
  * - #: lowercase > Capitalized > ALL CAPS. Long press types "#".
- * - *: asks for the symbol picker (`symbolsRequested`). Long press types "*".
+ * - *: opens the symbol picker (see SymbolPickerComponent; the host area must be
+ *   `position: relative`). Long press types "*".
  * - Left / right: move the cursor.
  * - Back: deletes a character; long press deletes everything. On an empty
  *   field it emits `exit` instead, so the host can leave the screen. A host
@@ -32,6 +34,7 @@ const CASE_LABELS: Record<CaseMode, string> = { lower: 'abc', capitalized: 'Abc'
 @Component({
     selector: 'app-text-field',
     standalone: true,
+    imports: [SymbolPickerComponent],
     host: { '[class.inactive]': '!active()', '[class.numeric]': 'numeric()' },
     templateUrl: './text-field.component.html',
     styleUrl: './text-field.component.scss',
@@ -52,7 +55,7 @@ export class TextFieldComponent implements OnInit, OnDestroy {
     readonly numeric = input(false);
     readonly initialCase = input<CaseMode>('capitalized');
 
-    readonly symbolsRequested = output<void>();
+    protected readonly pickingSymbol = signal(false);
     readonly exit = output<void>();
 
     /** A snapshot of the engine for the template. */
@@ -129,7 +132,7 @@ export class TextFieldComponent implements OnInit, OnDestroy {
         } else if (id === '*') {
             if (!isLongPress) {
                 this.engine.commit();
-                this.symbolsRequested.emit();
+                this.pickingSymbol.set(true);
             } else {
                 this.engine.typeLiteral('*');
             }
@@ -159,6 +162,12 @@ export class TextFieldComponent implements OnInit, OnDestroy {
                 this.refresh();
             }, COMMIT_MS);
         }
+    }
+
+    protected insertSymbol(symbol: string) {
+        this.engine.typeLiteral(symbol);
+        this.refresh();
+        this.text.set(this.engine.text);
     }
 
     private refresh() {

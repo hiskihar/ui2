@@ -1,0 +1,57 @@
+@use 'sizing' as *;
+
+// Covers the app's content area and its soft-key bar: dims the app, pins the
+// sheet right above the bar and draws its own bar (over the app's labels).
+:host {
+    position: absolute;
+    inset: 0 0 calc(-1 * var(--nav-bar-height)) 0;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background-color: #0008;
+}
+
+.sheet {
+    background-color: var(--os-bg);
+    color: var(--os-fg);
+    border-top: $pixel solid var(--os-track);
+}
+
+.row {
+    display: grid;
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+}
+
+.cell {
+    box-sizing: border-box;
+    height: dpx(26);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: dp(18);
+    white-space: nowrap;
+
+    // The ␣ and ⏎ glyphs are small for their size, so they get a bigger font
+    // (like the ␣ on the 0 key).
+    &.word {
+        font-size: dp(27);
+        line-height: 0;
+    }
+
+    // ␣ sits on the baseline, so lift it to the middle.
+    &.space {
+        padding-bottom: dp(9);
+    }
+
+    &.selected {
+        background: linear-gradient(to bottom, var(--os-select-from), var(--os-select-to));
+        color: #000; // stays readable on the green in the dark theme too
+        border-radius: dp(4);
+    }
+}
+
+.bar {
+    height: var(--nav-bar-height);
+    background-color: var(--os-bg);
+}

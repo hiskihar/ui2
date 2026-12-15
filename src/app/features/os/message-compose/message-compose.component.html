@@ -20,6 +20,9 @@
                 [active]="focus() === 'text' && !picking()"
                 (exit)="cancel()" />
         </div>
+        @if (sent()) {
+            <app-notice text="Message sent" />
+        }
         @if (picking()) {
             <app-modal [items]="choices()" title="Contacts" (closed)="picking.set(false)" />
         }

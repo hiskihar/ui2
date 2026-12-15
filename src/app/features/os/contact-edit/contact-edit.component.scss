@@ -4,6 +4,7 @@
 @include app-screen;
 
 .edit {
+    position: relative; // the symbol picker covers this area
     width: 100%;
     display: flex;
     flex-direction: column;
