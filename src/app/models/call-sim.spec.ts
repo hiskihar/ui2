@@ -42,7 +42,7 @@ describe('call simulation', () => {
         for (const extreme of [0, 0.000001, 0.5, 0.999999]) {
             const delay = sampleAnswerDelay(() => extreme);
             expect(delay).toBeGreaterThanOrEqual(2);
-            expect(delay).toBeLessThanOrEqual(45);
+            expect(delay).toBeLessThanOrEqual(20);
         }
     });
 });

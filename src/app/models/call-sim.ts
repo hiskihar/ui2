@@ -5,14 +5,14 @@
  */
 
 /** A call that isn't answered rings this long, then times out. */
-export const RING_TIMEOUT_SECONDS = 60;
+export const RING_TIMEOUT_SECONDS = 30;
 
 /** Calls are usually answered after about this many seconds. */
 const TYPICAL_ANSWER_SECONDS = 10;
 const ANSWER_SPREAD_SECONDS = 3;
 const MIN_ANSWER_SECONDS = 2;
 /** Always well inside the ring timeout. */
-const MAX_ANSWER_SECONDS = 45;
+const MAX_ANSWER_SECONDS = 20;
 
 /** Whether a contact with this chance (0-1) answers this call. */
 export function willAnswer(chance: number, random: () => number = Math.random): boolean {

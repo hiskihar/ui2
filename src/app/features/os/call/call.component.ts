@@ -13,7 +13,7 @@ type Phase = 'ringing' | 'connected' | 'no-answer' | 'ended';
 /** How long "No answer" stays on screen before returning to the contacts. */
 const NO_ANSWER_SCREEN_MS = 2500;
 
-/** How long "Call ended" stays on screen (the 5 declined beeps play meanwhile) before going home. */
+/** How long "Call ended" stays on screen before leaving the call screen. */
 const ENDED_SCREEN_MS = 2500;
 
 /**
@@ -109,7 +109,6 @@ export class CallComponent implements OnInit, OnDestroy {
         clearInterval(this.timer);
         clearTimeout(this.leaveTimer);
         this.audio.stopRinging();
-        this.audio.playDeclined();
         this.phase.set('ended');
         this.leaveTimer = setTimeout(
             () => then === 'home' ? this.osState.goHome() : this.osState.openApp('contacts'),
@@ -127,6 +126,7 @@ export class CallComponent implements OnInit, OnDestroy {
             } else if (this.answerAt === null && this.elapsed() >= RING_TIMEOUT_SECONDS) {
                 this.phase.set('no-answer');
                 this.audio.stopRinging();
+                this.audio.playDeclined();
                 clearInterval(this.timer);
                 this.leaveTimer = setTimeout(() => this.osState.openApp('contacts'), NO_ANSWER_SCREEN_MS);
             }
